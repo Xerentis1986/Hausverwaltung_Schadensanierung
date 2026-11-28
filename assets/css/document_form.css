@@ -1,0 +1,30 @@
+.customer-search-container { position: relative; }
+.customer-search-input { width: 100%; }
+.customer-suggestions {
+    position: absolute; top: 100%; left: 0; right: 0; background: #fff;
+    border: 1px solid #ddd; border-top: none; border-radius: 0 0 4px 4px;
+    max-height: 240px; overflow-y: auto; z-index: 1100; display: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.customer-suggestion {
+    padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #eee;
+}
+.customer-suggestion:hover { background: #f0f8ff; }
+.new-customer-btn, .new-unit-btn {
+    padding: 10px 12px; background: #28a745; color: #fff; text-align: center;
+    cursor: pointer; border-top: 1px solid #eee;
+}
+.new-customer-btn:hover, .new-unit-btn:hover { background: #218838; }
+
+.unit-input-container { position: relative; }
+.unit-suggestions {
+    position: absolute; top: 100%; left: 0; right: 0; background: #fff;
+    border: 1px solid #ddd; border-top: none; border-radius: 0 0 4px 4px;
+    max-height: 180px; overflow-y: auto; z-index: 1000; display: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.unit-suggestion { padding: 8px 10px; cursor: pointer; border-bottom: 1px solid #eee; }
+.unit-suggestion:hover { background: #f0f8ff; }
+.unit-suggestion small { color: #666; margin-left: 6px; }
+
+.bearbeiter-field label { display: block; }

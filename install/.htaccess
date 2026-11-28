@@ -1,0 +1,10 @@
+# AUTO-GENERATED – Installer abgeschlossen
+# Zugriff nur noch per PHP-Guard (kein Apache-Block, verhindert 403-Fehler auf manchen Hostern)
+Options -Indexes
+
+# Statische Installer-Assets weiterhin erlauben (CSS)
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(css|png|jpg|jpeg|gif|svg|webp|ico)$">
+        Require all granted
+    </FilesMatch>
+</IfModule>

@@ -1,0 +1,15 @@
+{
+  "slug": "fenster_konfigurator",
+  "name": "Fenster & Beschattung",
+  "version": "1.0.0",
+  "description": "Konfiguration von Fenstern, Türen und Beschattung mit Grafikvorschau und Übernahme in Belege",
+  "permission_key": "fenster_konfigurator",
+  "bundled": false,
+  "menu": {
+    "label": "Fenster & Beschattung",
+    "icon": "🪟",
+    "route": "modules/addons/fenster_konfigurator/index.php",
+    "order": 145,
+    "admin_only": false
+  }
+}

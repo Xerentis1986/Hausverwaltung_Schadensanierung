@@ -1,0 +1,4 @@
+<?php declare(strict_types=1);
+function servicevertraege_bootstrap():void{require_once __DIR__.'/../../auth.php';require_once __DIR__.'/../../../db/database.php';require_once __DIR__.'/../../../includes/License.php';require_once __DIR__.'/../servicevertraege.service.class.php';initDatabase();Auth::requireLogin();License::enforceModule('servicevertraege');}
+function servicevertraege_trial_banner():void{$s=License::getModuleTrialStatus('servicevertraege');if(($s['state']??'')==='active')echo '<div class="alert alert-info">Serviceverträge-Testzeitraum: noch '.(int)($s['days_left']??0).' Tage · <a href="../settings/index.php?tab=licenses&amp;module=servicevertraege">Lizenz aktivieren</a></div>';}
+function servicevertraege_is_pro():bool{return License::isModuleLicensed('servicevertraege');}function servicevertraege_user_id():int{return(int)($_SESSION['user_id']??0);}

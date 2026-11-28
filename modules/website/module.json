@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "website",
+    "permission_key":  "website",
+    "description":  "Website CMS fuer MasterDesk Pro",
+    "name":  "Website CMS",
+    "bundled":  true
+}

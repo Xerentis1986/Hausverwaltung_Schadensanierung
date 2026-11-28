@@ -1,0 +1,49 @@
+# CRM & ERP System - Apache Konfiguration
+
+# RewriteEngine aktivieren
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    
+    # HTTPS erzwingen (optional - auskommentieren wenn nicht gewünscht)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # URL Rewriting für saubere URLs (optional)
+    # RewriteCond %{REQUEST_FILENAME} !-f
+    # RewriteCond %{REQUEST_FILENAME} !-d
+    # RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Sicherstellen, dass beim Domain-Root index.php geladen wird
+DirectoryIndex index.php index.html
+
+# PHP Einstellungen
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value memory_limit 256M
+</IfModule>
+
+# Schutz sensibler Dateien
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "^(db_config\.php|database\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Verzeichnisauflistung deaktivieren
+Options -Indexes
+
+# Standard-Charset
+AddDefaultCharset UTF-8
+
+# MIME Types
+AddType application/javascript .js
+AddType text/css .css

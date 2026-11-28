@@ -1,0 +1,12 @@
+{
+    "name": "zm/crm-erp",
+    "description": "CRM/ERP – Abhängigkeiten (PDF u. a.)",
+    "require": {
+        "php": ">=7.4",
+        "dompdf/dompdf": "^2.0"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

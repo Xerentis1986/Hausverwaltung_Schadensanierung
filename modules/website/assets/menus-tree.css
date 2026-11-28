@@ -1,0 +1,30 @@
+.menu-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+}
+.menu-tree__children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu-tree__item {
+  display: grid;
+  grid-template-columns: 28px 1fr 1.2fr 70px auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  cursor: grab;
+  background: #fff;
+}
+.menu-tree__item.dragging { opacity: 0.45; }
+.menu-tree__item.drop-target { background: #eef9fb; outline: 2px dashed #1994aa; }
+.menu-tree__handle { color: #999; user-select: none; }
+.menu-tree__label { font-weight: 600; }
+.menu-tree__meta { font-size: 0.85rem; color: #666; }
+.menu-tree__status { font-size: 0.8rem; color: #888; }
+.menu-tree__actions { font-size: 0.85rem; white-space: nowrap; }

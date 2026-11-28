@@ -1,0 +1,333 @@
+/* Preispflege-Modul – Indigo Akzent */
+:root {
+    --pp-accent: #4338ca;
+    --pp-accent-dark: #3730a3;
+    --pp-accent-soft: #e0e7ff;
+    --pp-accent-mid: #6366f1;
+    --pp-warn: #c2410c;
+    --pp-ok: #047857;
+    --pp-border: #c7d2fe;
+    --pp-bg: #eef2ff;
+}
+
+.preispflege-module .preispflege-main {
+    max-width: 1280px;
+}
+
+.preispflege-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.preispflege-page-header h1 {
+    color: var(--pp-accent-dark);
+    margin: 0;
+}
+
+.preispflege-subnav {
+    display: flex;
+    gap: 8px;
+}
+
+.preispflege-subnav a {
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--pp-accent-dark);
+    background: var(--pp-bg);
+    border: 1px solid var(--pp-border);
+    font-weight: 600;
+}
+
+.preispflege-subnav a.is-active,
+.preispflege-subnav a:hover {
+    background: var(--pp-accent);
+    border-color: var(--pp-accent);
+    color: #fff;
+}
+
+.preispflege-page-sub {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.preispflege-mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 0 0 16px;
+    border-bottom: 2px solid var(--pp-border);
+}
+
+.preispflege-mode-tab {
+    padding: 10px 18px;
+    text-decoration: none;
+    color: var(--pp-accent-dark);
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    background: transparent;
+}
+
+.preispflege-mode-tab:hover {
+    color: var(--pp-accent);
+    background: var(--pp-bg);
+}
+
+.preispflege-mode-tab.is-active {
+    color: var(--pp-accent);
+    border-bottom-color: var(--pp-accent);
+    background: var(--pp-bg);
+}
+
+.preispflege-btn-primary,
+.preispflege-module .btn.preispflege-btn-primary,
+.preispflege-module .btn-primary.preispflege-btn-primary {
+    background: var(--pp-accent) !important;
+    border-color: var(--pp-accent) !important;
+    color: #fff !important;
+}
+
+.preispflege-btn-primary:hover,
+.preispflege-module .btn.preispflege-btn-primary:hover {
+    background: var(--pp-accent-dark) !important;
+    border-color: var(--pp-accent-dark) !important;
+}
+
+.preispflege-trial-banner a {
+    color: var(--pp-accent-dark);
+    font-weight: 600;
+}
+
+.preispflege-card {
+    background: #fff;
+    border: 1px solid var(--pp-border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(180, 83, 9, 0.05);
+}
+
+.preispflege-intro p {
+    margin: 0 0 8px;
+}
+
+.preispflege-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.preispflege-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.preispflege-filters input[type="search"],
+.preispflege-filters select {
+    min-width: 160px;
+}
+
+.preispflege-table {
+    width: 100%;
+}
+
+.preispflege-table-wrap {
+    overflow-x: auto;
+    max-height: 520px;
+    overflow-y: auto;
+}
+
+.preispflege-status {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 600;
+    background: var(--pp-accent-soft);
+    color: var(--pp-accent-dark);
+}
+
+.preispflege-status--previewed {
+    background: var(--pp-accent-soft);
+    color: var(--pp-accent-dark);
+}
+
+.preispflege-status--applied {
+    background: #d1fae5;
+    color: var(--pp-ok);
+}
+
+.preispflege-status--undone {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.preispflege-status--cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.preispflege-status--draft {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.preispflege-status--scheduled {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.preispflege-status--active {
+    background: #d1fae5;
+    color: var(--pp-ok);
+}
+
+.preispflege-status--ended {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.preispflege-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.8em;
+    background: #f3f4f6;
+}
+
+.preispflege-badge--warn {
+    background: #ffedd5;
+    color: var(--pp-warn);
+}
+
+.preispflege-badge--ok {
+    background: #d1fae5;
+    color: var(--pp-ok);
+}
+
+.preispflege-form fieldset {
+    border: 1px solid var(--pp-border);
+    border-radius: 10px;
+    padding: 12px 14px 4px;
+    margin: 0 0 14px;
+}
+
+.preispflege-form legend {
+    padding: 0 6px;
+    color: var(--pp-accent-dark);
+    font-weight: 700;
+}
+
+.preispflege-form .form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.preispflege-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.preispflege-preview-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.preispflege-preview-head h2 {
+    margin: 0;
+    color: var(--pp-accent-dark);
+}
+
+.preispflege-summary {
+    background: var(--pp-bg);
+    border: 1px solid var(--pp-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.95em;
+}
+
+.preispflege-summary strong {
+    color: var(--pp-accent-dark);
+}
+
+.preispflege-detail-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .preispflege-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.preispflege-dl {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 6px 12px;
+    margin: 12px 0 0;
+}
+
+.preispflege-dl dt {
+    color: #6b7280;
+    font-weight: 600;
+}
+
+.preispflege-dl dd {
+    margin: 0;
+}
+
+.preispflege-side-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.preispflege-confirm-box {
+    background: var(--pp-bg);
+    border: 1px solid var(--pp-border);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.preispflege-confirm-box label {
+    font-weight: 600;
+    color: var(--pp-accent-dark);
+}
+
+tr.is-skipped td {
+    background: #fff7ed;
+    color: #9a3412;
+}
+
+.preispflege-module .alert-warning {
+    background: #ffedd5;
+    border: 1px solid #fdba74;
+    color: #9a3412;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}

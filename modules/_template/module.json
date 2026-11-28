@@ -1,0 +1,15 @@
+{
+  "slug": "mein_modul",
+  "name": "Mein Modul",
+  "version": "1.0.0",
+  "description": "Vorlage für ein installierbares Add-on",
+  "permission_key": "mein_modul",
+  "bundled": false,
+  "menu": {
+    "label": "Mein Modul",
+    "icon": "📦",
+    "route": "modules/addons/mein_modul/index.php",
+    "order": 500,
+    "admin_only": false
+  }
+}

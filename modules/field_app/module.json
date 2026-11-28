@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "field_app",
+    "permission_key":  "field_app",
+    "description":  "Field App fuer MasterDesk Pro",
+    "name":  "Field App",
+    "bundled":  true
+}

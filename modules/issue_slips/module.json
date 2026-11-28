@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "issue_slips",
+    "permission_key":  "issue_slips",
+    "description":  "Ausfolgescheine fuer MasterDesk Pro",
+    "name":  "Ausfolgescheine",
+    "bundled":  true
+}

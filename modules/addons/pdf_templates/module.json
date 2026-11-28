@@ -1,0 +1,15 @@
+{
+  "slug": "pdf_templates",
+  "name": "PDF-Vorlagen",
+  "version": "1.0.0",
+  "description": "Drag-and-Drop Editor für PDF- und Druckvorlagen (pdf.php, print.php)",
+  "permission_key": "pdf_templates",
+  "bundled": false,
+  "menu": {
+    "label": "PDF-Vorlagen",
+    "icon": "📄",
+    "route": "modules/addons/pdf_templates/index.php",
+    "order": 120,
+    "admin_only": true
+  }
+}

@@ -1,0 +1,139 @@
+/* Neuerungen-Dialog nach Login (Modal-Basis wie Mail-Modul) */
+.erp-mail-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.erp-mail-modal[hidden] {
+  display: none !important;
+}
+
+.erp-mail-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.erp-mail-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 94vw);
+  max-height: 92vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 0;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.erp-mail-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #eef2f5;
+}
+
+.erp-mail-modal-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.erp-mail-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid #eef2f5;
+}
+
+.erp-mail-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.release-notes-modal .release-notes-dialog {
+  width: min(640px, 94vw);
+}
+
+.release-notes-date {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.release-notes-body {
+  padding: 16px 18px;
+}
+
+.release-notes-intro {
+  margin: 0 0 14px;
+  color: #334155;
+}
+
+.release-notes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: min(52vh, 420px);
+  overflow: auto;
+}
+
+.release-notes-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.release-notes-item strong {
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.release-notes-item-version {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.release-notes-item span {
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.release-notes-footer {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.release-notes-dismiss {
+  margin: 0;
+  flex: 1 1 220px;
+}

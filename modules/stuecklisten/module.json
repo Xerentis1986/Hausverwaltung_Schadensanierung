@@ -1,0 +1,9 @@
+{
+  "slug": "stuecklisten",
+  "name": "Stücklisten & Set-Artikel",
+  "version": "1.0.0",
+  "description": "Stücklisten, Komponenten und Set-Kalkulation",
+  "permission_key": "stuecklisten",
+  "bundled": true,
+  "menu": {"placement": "none", "label": "Stücklisten", "route": "modules/stuecklisten/index.php", "order": 90}
+}

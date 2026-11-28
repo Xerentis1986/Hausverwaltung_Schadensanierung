@@ -1,0 +1,9 @@
+{
+  "slug": "servicevertraege",
+  "name": "Wartungs- & Serviceverträge",
+  "version": "1.0.0",
+  "description": "Wiederkehrende Serviceverträge und Fälligkeiten",
+  "permission_key": "servicevertraege",
+  "bundled": true,
+  "menu": {"placement": "none", "label": "Serviceverträge", "route": "modules/servicevertraege/index.php", "order": 91}
+}

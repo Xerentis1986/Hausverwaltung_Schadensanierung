@@ -1,0 +1,9 @@
+{
+  "slug": "aussendienst_pro",
+  "name": "Außendienst Pro",
+  "version": "2.0.0",
+  "description": "Einsatzzentrale und Field-Workflow: Status, Checklisten, Zeit, Material, Fotos, Signatur, Protokolle",
+  "permission_key": "aussendienst_pro",
+  "bundled": true,
+  "menu": {"placement": "none", "label": "Außendienst Pro", "route": "modules/aussendienst_pro/index.php", "order": 92}
+}

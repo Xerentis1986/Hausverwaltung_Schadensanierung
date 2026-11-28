@@ -1,0 +1,34 @@
+# OneDrive-Zugangsdaten und Schlüssel, nur auf dem Server
+config/onedrive.local.php
+config/onedrive.local.php.tmp
+config/onedrive.key
+config/onedrive.key.tmp
+
+# Secrets / local config — never commit
+.env
+.env.*
+*.local.php
+*.local.*
+config/db_config.php
+config/license_config.php
+config/onedrive.local.php*
+config/onedrive.key*
+db_config.php
+modules/db_config.php
+**/db_config.php
+!**/db_config.example.php
+vendor/
+**/vendor/
+composer.phar
+uploads/
+stats/
+*.log
+webshop/images/
+poolshop/images/
+install/assets/
+modules/website/seed_brand/
+modules/shop/seed_photos/
+modules/offers/assets/images/
+modules/offers/config/at_postal_codes.json
+config/at_postal_codes.json
+assets/images/

@@ -1,0 +1,199 @@
+/* Eigene Spaltenüberschriften und Reihenfolge in .data-table */
+.col-layout-tools {
+    position: sticky;
+    left: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 0;
+}
+
+button.col-layout-reset,
+button.col-layout-menu-btn {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    color: var(--text-muted, #6b7280);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+button.col-layout-reset:hover,
+button.col-layout-reset:focus,
+button.col-layout-menu-btn:hover,
+button.col-layout-menu-btn:focus {
+    color: var(--primary-color, #2563eb);
+}
+
+.col-layout-popover {
+    position: fixed;
+    z-index: 80;
+    min-width: 240px;
+    max-width: 340px;
+    max-height: min(70vh, 480px);
+    overflow: auto;
+    background: #fff;
+    color: var(--text-color, #111827);
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    padding: 8px 10px 10px;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.col-layout-popover[hidden] {
+    display: none !important;
+}
+
+.col-layout-compact,
+.col-layout-menu-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    padding: 4px 2px;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--text-color, #111827);
+}
+
+.col-layout-compact {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.col-layout-compact input,
+.col-layout-menu-item input {
+    margin: 2px 0 0;
+    flex: 0 0 auto;
+}
+
+.col-layout-menu-section {
+    margin: 10px 0 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted, #6b7280);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.col-layout-status {
+    font-size: 12px;
+    color: var(--text-muted, #6b7280);
+}
+
+.col-layout-status.is-error {
+    color: #b91c1c;
+}
+
+table.data-table th.col-layout-th {
+    position: relative;
+    padding-left: 18px !important;
+    padding-right: 22px !important;
+}
+
+table.data-table th.sortable-th.col-layout-th {
+    padding-right: 40px !important;
+}
+
+table.data-table th.col-layout-th .col-drag-handle {
+    position: absolute;
+    left: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: grab;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1;
+    user-select: none;
+    touch-action: none;
+    letter-spacing: 0;
+    text-transform: none;
+    z-index: 2;
+}
+
+table.data-table th.col-dragging .col-drag-handle {
+    cursor: grabbing;
+}
+
+table.data-table th.col-layout-th .col-rename-btn {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0 2px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+table.data-table th.sortable-th.col-layout-th .col-rename-btn {
+    right: 16px;
+}
+
+table.data-table th.col-layout-th .col-rename-btn:hover,
+table.data-table th.col-layout-th .col-rename-btn:focus {
+    color: var(--primary-color, #2563eb);
+}
+
+table.data-table th.col-layout-th .col-rename-input {
+    width: 100%;
+    min-width: 4.5rem;
+    max-width: 14rem;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-color, #111827);
+    text-transform: none;
+    letter-spacing: normal;
+    border: 1px solid #93c5fd;
+    border-radius: 4px;
+    padding: 2px 4px;
+    background: #fff;
+}
+
+table.data-table th.col-layout-th .is-hidden-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+table.data-table th.col-drop-before {
+    box-shadow: inset 3px 0 0 #2563eb;
+}
+
+table.data-table th.col-drop-after {
+    box-shadow: inset -3px 0 0 #2563eb;
+}
+
+table.data-table th.col-dragging {
+    opacity: 0.55;
+}

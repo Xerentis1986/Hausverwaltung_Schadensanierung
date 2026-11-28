@@ -1,0 +1,29 @@
+MasterDeskPro Preispflege 1.0.0 – Modulinstaller-Paket
+=====================================================
+
+Installation
+------------
+1. Lutrax CRM → Einstellungen → Erweiterungen / Module
+2. ZIP hochladen (Modulinstaller)
+3. Modul wird nach modules/addons/preispflege/ entpackt
+4. install.php legt Tabellen an, Modul wird aktiviert
+5. Menuepunkt erscheint ueber das Addon-Menue (module.json)
+
+Voraussetzungen (Core)
+----------------------
+- License-Katalog-Eintrag MasterDeskPro-Preispflege in includes/License.php
+- Modul-Lizenz-Theme in includes/module_license.php
+- PHP ZipArchive
+
+Nach der Installation
+---------------------
+- Lizenz/Test: Einstellungen → Lizenzen → Preispflege
+- License-Server-Produkt: MasterDeskPro-Preispflege (499 EUR)
+- Rollenrecht "preispflege" wird bei Install gesetzt
+
+Hinweis
+-------
+Der Installer schreibt immer nach modules/addons/{slug}/.
+Dieses Paket ist dafuer ausgelegt (bundled=false, Addon-Routen).
+Wenn das Modul bereits als Kernmodul unter modules/preispflege/
+installiert ist, schlaegt der ZIP-Upload mit "bereits installiert" fehl.

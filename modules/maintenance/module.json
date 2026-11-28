@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "maintenance",
+    "permission_key":  "maintenance",
+    "description":  "Wartung fuer MasterDesk Pro",
+    "name":  "Wartung",
+    "bundled":  true
+}

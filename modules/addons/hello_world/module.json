@@ -1,0 +1,15 @@
+{
+  "slug": "hello_world",
+  "name": "Hello World",
+  "version": "1.0.0",
+  "description": "Beispiel-Add-on für das Modulsystem",
+  "permission_key": "hello_world",
+  "bundled": false,
+  "menu": {
+    "label": "Hello World",
+    "icon": "👋",
+    "route": "modules/addons/hello_world/index.php",
+    "order": 900,
+    "admin_only": false
+  }
+}

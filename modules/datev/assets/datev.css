@@ -1,0 +1,283 @@
+.datev-module {
+    --datev-olive: #65a30d;
+    --datev-olive-dark: #4d7c0f;
+    --datev-olive-soft: #ecfccb;
+    --datev-ink: #1a2e05;
+    --datev-muted: #4b5563;
+    --datev-line: #d9e4c5;
+    --datev-warn: #b45309;
+    --datev-err: #b91c1c;
+}
+
+.datev-module .btn-primary,
+.datev-module .page-header h1 {
+    background: var(--datev-olive);
+    color: #fff;
+}
+.datev-module .btn-primary:hover {
+    background: var(--datev-olive-dark);
+}
+.datev-module .btn-secondary {
+    border-color: var(--datev-olive);
+    color: var(--datev-olive-dark);
+}
+.datev-module a {
+    color: var(--datev-olive-dark);
+}
+
+.datev-main {
+    background:
+        radial-gradient(ellipse 80% 50% at 100% 0%, rgba(101, 163, 13, 0.08), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 0% 100%, rgba(77, 124, 15, 0.06), transparent 50%);
+}
+
+.datev-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0 0 1.25rem;
+    padding: 0.35rem;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--datev-line);
+    border-radius: 10px;
+}
+.datev-subnav__link {
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--datev-ink);
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+.datev-subnav__link:hover {
+    background: var(--datev-olive-soft);
+}
+.datev-subnav__link.is-active {
+    background: var(--datev-olive);
+    color: #fff;
+}
+
+.datev-hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+}
+.datev-hero h1 {
+    margin: 0 0 0.35rem;
+    color: var(--datev-ink);
+    font-size: 1.65rem;
+    letter-spacing: -0.02em;
+}
+.datev-hero p {
+    margin: 0;
+    color: var(--datev-muted);
+    max-width: 40rem;
+    line-height: 1.45;
+}
+.datev-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.datev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+.datev-stat {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--datev-line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.85);
+}
+.datev-stat__label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--datev-muted);
+    margin-bottom: 0.25rem;
+}
+.datev-stat__value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--datev-ink);
+}
+
+.datev-panel {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--datev-line);
+    border-radius: 12px;
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1.25rem;
+}
+.datev-panel h2 {
+    margin: 0 0 0.85rem;
+    font-size: 1.1rem;
+    color: var(--datev-ink);
+}
+.datev-panel__hint {
+    color: var(--datev-muted);
+    font-size: 0.9rem;
+    margin: -0.4rem 0 1rem;
+}
+
+.datev-form {
+    display: grid;
+    gap: 1rem;
+}
+.datev-form--2 {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.datev-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: var(--datev-ink);
+    font-size: 0.92rem;
+}
+.datev-form input[type="text"],
+.datev-form input[type="date"],
+.datev-form input[type="number"],
+.datev-form select,
+.datev-form textarea {
+    font-weight: 400;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--datev-line);
+    border-radius: 8px;
+    background: #fff;
+}
+.datev-check {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 0.55rem !important;
+    font-weight: 500 !important;
+}
+.datev-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+.datev-badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--datev-olive-soft);
+    color: var(--datev-olive-dark);
+}
+.datev-badge--warn {
+    background: #fef3c7;
+    color: var(--datev-warn);
+}
+.datev-badge--err {
+    background: #fee2e2;
+    color: var(--datev-err);
+}
+.datev-badge--ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.datev-issues {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    list-style: disc;
+    padding-left: 1.5rem;
+}
+.datev-issues--error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: var(--datev-err);
+}
+.datev-issues--warn {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+}
+
+.datev-preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+.datev-preview-table th,
+.datev-preview-table td {
+    border-bottom: 1px solid var(--datev-line);
+    padding: 0.45rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+}
+.datev-preview-table th {
+    color: var(--datev-muted);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.datev-preview-scroll {
+    overflow-x: auto;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.datev-note {
+    font-size: 0.85rem;
+    color: var(--datev-muted);
+    margin-top: 0.75rem;
+}
+
+.datev-trial-banner {
+    margin-bottom: 1rem;
+}
+
+.datev-upload-scroll {
+    max-height: 560px;
+}
+.datev-col-check {
+    width: 2.2rem;
+}
+.datev-upload-table tr.is-uploaded td {
+    color: var(--datev-muted);
+}
+.datev-upload-filter h2 {
+    margin-bottom: 0.75rem;
+}
+
+@media print {
+    .datev-module .main-navigation,
+    .datev-module .header,
+    .datev-subnav,
+    .datev-hero__actions,
+    .datev-form-actions,
+    .datev-trial-banner,
+    .datev-upload-filter,
+    footer {
+        display: none !important;
+    }
+    .datev-main {
+        background: #fff;
+    }
+    .datev-preview-scroll {
+        max-height: none;
+        overflow: visible;
+    }
+    .datev-panel {
+        border: none;
+        padding: 0;
+    }
+}
+
+@media (max-width: 720px) {
+    .datev-hero h1 {
+        font-size: 1.35rem;
+    }
+}

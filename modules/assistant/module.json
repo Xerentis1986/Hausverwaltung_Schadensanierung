@@ -1,0 +1,10 @@
+{
+  "slug": "assistant",
+  "name": "Helix",
+  "label": "Helix – ERP-Agent",
+  "description": "ERP-Agent mit Chat-Sessions, Artikel-Recherche, Systemwissen, Agent-Loop, Beleg-Lernen und Human-in-the-loop.",
+  "version": "2.1.0",
+  "permission_key": "assistant",
+  "license_product": "MasterDeskPro-Helix",
+  "tagline": "Helix – ERP-Agent mit Gedächtnis"
+}

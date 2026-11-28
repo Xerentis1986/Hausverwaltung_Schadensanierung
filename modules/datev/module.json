@@ -1,0 +1,9 @@
+{
+  "slug": "datev",
+  "name": "DATEV- & BMD-Export",
+  "version": "1.2.0",
+  "description": "Transfer MasterDesk → BMD NTCS: Uploadliste, Buchungen, Personenkonten sowie DATEV EXTF",
+  "permission_key": "datev",
+  "bundled": true,
+  "menu": {"placement": "none", "label": "BMD-Export", "route": "modules/datev/index.php", "order": 93}
+}

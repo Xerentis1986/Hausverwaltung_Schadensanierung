@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "delivery_notes",
+    "permission_key":  "delivery_notes",
+    "description":  "Lieferscheine fuer MasterDesk Pro",
+    "name":  "Lieferscheine",
+    "bundled":  true
+}

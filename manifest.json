@@ -1,0 +1,32 @@
+{
+  "name": "MasterDesk Pro",
+  "short_name": "MasterDesk",
+  "description": "CRM für Haustechnik – installierbar im Browser, ohne App-Store.",
+  "start_url": "./index.php",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d2352",
+  "theme_color": "#2563eb",
+  "lang": "de",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/images/masterdesk-pro-logo.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/images/masterdesk-pro-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/images/masterdesk-pro-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
