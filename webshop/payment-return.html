@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zahlungsstatus – Quellwerk</title>
+  <link rel="icon" href="images/quellwerk-logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="ws-shell">
+    <header class="ws-header">
+      <div class="ws-header__inner">
+        <a href="./" class="ws-logo"><img src="images/quellwerk-logo.svg" alt="Quellwerk" /></a>
+      </div>
+    </header>
+    <main class="ws-main">
+      <div class="ws-panel" id="status-box" style="max-width:640px;margin:0 auto;">
+        <h1>Zahlungsstatus</h1>
+        <p class="ws-muted">Bitte warten…</p>
+      </div>
+      <p style="text-align:center;margin-top:1.25rem;">
+        <a href="./#/" id="ws-back-shop">← Zurück zum Shop</a>
+      </p>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var cfg = window.WEBSHOP || {};
+      var apiUrl = cfg.apiUrl || "../api/shop/v1.php";
+      var apiKey = cfg.apiKey || "";
+      var params = new URLSearchParams(location.search);
+      var offerId = parseInt(params.get("offer_id") || "0", 10);
+      var orderId = parseInt(params.get("order_id") || "0", 10);
+      var box = document.getElementById("status-box");
+      var isShop = orderId > 0;
+      var back = document.getElementById("ws-back-shop");
+      if (back && !isShop && offerId > 0) {
+        var path = location.pathname || "/";
+        var prefix = "";
+        if (path.indexOf("/masterdesk/") === 0 || path === "/masterdesk") prefix = "/masterdesk";
+        back.href = prefix + "/poolshop/";
+        back.textContent = "← Zurück zum Konfigurator";
+      }
+
+      function esc(s) {
+        var d = document.createElement("div");
+        d.textContent = s == null ? "" : String(s);
+        return d.innerHTML;
+      }
+      function fmtEUR(n) {
+        return new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR" }).format(n);
+      }
+
+      if (!offerId && !orderId) {
+        box.innerHTML = "<h1>Zahlungsstatus</h1><div class=\"ws-alert ws-alert--err\">Keine Referenz in der URL (order_id oder offer_id).</div>";
+        return;
+      }
+
+      var action = isShop ? "shop_payment_status" : "payment_status";
+      var body = isShop ? { action: action, order_id: orderId } : { action: action, offer_id: offerId };
+
+      fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Shop-Api-Key": apiKey },
+        body: JSON.stringify(body),
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data.ok || !data.payment || !data.payment.found) {
+            box.innerHTML =
+              "<h1>Zahlungsstatus</h1><div class=\"ws-alert ws-alert--warn\">Für " +
+              (isShop ? "Auftrag #" + orderId : "Angebot #" + offerId) +
+              " wurde noch keine Online-Zahlung gefunden.</div>";
+            return;
+          }
+          var p = data.payment;
+          var st = p.status || "open";
+          var cls = "ws-alert--warn";
+          var title = "Zahlung ausstehend";
+          var text = "Ihre Zahlung wurde noch nicht abgeschlossen.";
+          if (st === "paid") {
+            cls = "ws-alert--ok";
+            title = "Zahlung erfolgreich";
+            text = isShop
+              ? "Vielen Dank! Ihre Zahlung ist eingegangen. Sie erhalten eine Bestätigung per E-Mail."
+              : "Vielen Dank! Ihre Anzahlung über Mollie ist eingegangen. Wir melden uns bei Ihnen.";
+            try { localStorage.removeItem("pl_shop_cart"); } catch (_e) {}
+          } else if (st === "failed" || st === "expired" || st === "canceled") {
+            cls = "ws-alert--err";
+            title = "Zahlung nicht abgeschlossen";
+            text = "Die Zahlung wurde abgebrochen oder ist fehlgeschlagen.";
+          }
+          var refLabel = isShop ? "Auftrag #" + orderId : "Angebot #" + offerId;
+          box.innerHTML =
+            "<h1>" + esc(title) + "</h1><div class=\"ws-alert " + cls + "\">" +
+            esc(text) + "<br><br>" + refLabel + " · Betrag: <strong>" +
+            esc(fmtEUR(parseFloat(p.amount || 0))) + "</strong></div>";
+        })
+        .catch(function (e) {
+          box.innerHTML = "<h1>Fehler</h1><div class=\"ws-alert ws-alert--err\">" + esc(e.message) + "</div>";
+        });
+    })();
+  </script>
+</body>
+</html>

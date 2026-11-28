@@ -1,0 +1,45 @@
+# CRM & ERP System - Apache Konfiguration
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # RewriteBase nicht auf / setzen – bei Installation in Unterordner (z. B. /crm/) sonst Fehler
+</IfModule>
+
+DirectoryIndex index.php index.html
+
+# PHP-Limits nur bei mod_php – bei PHP-FPM verursachen php_value-Zeilen oft 403 Forbidden
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value memory_limit 256M
+</IfModule>
+
+# Versteckte Dateien im Root schützen (nicht ganze Unterordner)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Direktzugriff auf DB-Konfiguration im config-Ordner verhindern
+<IfModule mod_authz_core.c>
+    <Files "db_config.php">
+        Require all denied
+    </Files>
+</IfModule>
+
+Options -Indexes
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+    RewriteRule ^favicon\.ico$ favicon.php [L]
+</IfModule>
+
+AddType application/javascript .js
+AddType text/css .css

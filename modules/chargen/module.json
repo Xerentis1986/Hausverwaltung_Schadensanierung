@@ -1,0 +1,9 @@
+{
+  "slug": "chargen",
+  "name": "Chargen- & Seriennummern",
+  "version": "1.0.0",
+  "description": "Chargen- und Seriennummernverwaltung mit Bewegungsprotokoll",
+  "permission_key": "chargen",
+  "bundled": true,
+  "menu": {"placement": "none", "label": "Chargen", "route": "modules/chargen/index.php", "order": 90}
+}

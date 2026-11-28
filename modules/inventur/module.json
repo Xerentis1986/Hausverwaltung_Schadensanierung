@@ -1,0 +1,14 @@
+{
+  "slug": "inventur",
+  "name": "Inventur",
+  "version": "1.0.0",
+  "description": "Voll- und Teilinventur mit manueller und digitaler Zählung",
+  "permission_key": "inventur",
+  "bundled": true,
+  "menu": {
+    "placement": "none",
+    "label": "Inventur",
+    "route": "modules/inventur/index.php",
+    "order": 90
+  }
+}

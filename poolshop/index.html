@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html class="light" lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      (function () {
+        if (/[?&]embed=1(?:&|$)/.test(location.search)) {
+          document.documentElement.classList.add("pl-embed");
+        }
+        var p = location.pathname;
+        var base = "/";
+        if (p.endsWith("/index.html")) {
+          base = p.slice(0, -"/index.html".length) || "/";
+        } else {
+          var markers = ["/shop", "/page/", "/news", "/referenzen"];
+          for (var i = 0; i < markers.length; i++) {
+            var idx = p.indexOf(markers[i]);
+            if (idx > 0) {
+              base = p.slice(0, idx);
+              break;
+            }
+          }
+          var parts = p.split("/").filter(Boolean);
+          if (base === "/" && parts.length >= 2 && parts[0] === "poolshop") {
+            base = "/poolshop";
+          }
+        }
+        if (base.charAt(base.length - 1) !== "/") {
+          base += "/";
+        }
+        var el = document.createElement("base");
+        el.href = base;
+        document.head.appendChild(el);
+      })();
+    </script>
+    <meta name="theme-color" content="#000a0d" />
+    <title>MasterDesk – Produktkonfigurator</title>
+    <meta name="description" content="MasterDesk Produktkonfigurator: Bereiche wählen, Maße und Ausstattung festlegen – unverbindliches Angebot direkt ins CRM." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Work+Sans:wght@600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="images/masterdesk-logo.svg" type="image/svg+xml" id="pl-favicon" />
+    <link rel="apple-touch-icon" href="images/masterdesk-logo.svg" id="pl-apple-icon" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="stitch-ui">
+    <div class="pl-header-site">
+      <header class="pl-topbar pl-topbar--stitch">
+        <div class="pl-wrap pl-topbar__inner">
+          <button type="button" class="pl-topbar__menu" id="pl-topbar-menu" aria-expanded="false" aria-controls="pl-header-nav" aria-label="Menü öffnen">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <a href="#" class="pl-logo pl-logo--brand" id="nav-home" aria-label="Zur Startseite">
+            <img src="images/masterdesk-logo.svg" alt="MasterDesk" class="pl-logo__brand-img" id="pl-site-logo" width="220" height="72" decoding="async" />
+          </a>
+          <nav class="pl-topnav pl-topnav--stitch" id="pl-header-nav" aria-label="Hauptnavigation"></nav>
+          <div class="pl-topbar__actions">
+            <div class="pl-locale-switcher" id="pl-locale-switcher" hidden aria-label="Sprache wählen"></div>
+            <div class="pl-topbar__shop" id="pl-topbar-shop" aria-label="Shop"></div>
+            <button type="button" class="pl-btn pl-btn--secondary pl-topbar__cta" id="nav-beratung">Beratungstermin</button>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <div id="app">
+      <p class="pl-wrap pl-loading">Lade Konfiguration…</p>
+    </div>
+
+    <footer class="pl-footer" id="pl-site-footer">
+      <div class="pl-wrap pl-footer__grid" id="pl-footer-grid"></div>
+      <div class="pl-wrap pl-footer__legal" id="pl-footer-legal"></div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="router.js"></script>
+    <script src="shop-web.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

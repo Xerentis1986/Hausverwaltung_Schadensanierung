@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" fill="none" role="img" aria-label="codekreativ">
+  <defs>
+    <linearGradient id="kGrad" x1="220" y1="40" x2="390" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2EA8FF"/>
+      <stop offset="0.45" stop-color="#5B6BFF"/>
+      <stop offset="1" stop-color="#8B3DFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- construction -->
+  <rect x="28" y="28" width="168" height="214" rx="4" stroke="#5BB0FF" stroke-width="1.4" stroke-dasharray="7 6" opacity="0.45"/>
+  <line x1="112" y1="28" x2="112" y2="242" stroke="#5BB0FF" stroke-width="1" stroke-dasharray="5 6" opacity="0.28"/>
+  <line x1="28" y1="135" x2="196" y2="135" stroke="#5BB0FF" stroke-width="1" stroke-dasharray="5 6" opacity="0.28"/>
+  <line x1="48" y1="48" x2="176" y2="222" stroke="#5BB0FF" stroke-width="0.8" stroke-dasharray="4 6" opacity="0.2"/>
+
+  <!-- C bounding handles -->
+  <rect x="24" y="24" width="9" height="9" fill="#3BA3FF"/>
+  <rect x="191" y="24" width="9" height="9" fill="#3BA3FF"/>
+  <rect x="24" y="237" width="9" height="9" fill="#3BA3FF"/>
+  <rect x="191" y="237" width="9" height="9" fill="#3BA3FF"/>
+
+  <!-- C: concentric arcs -->
+  <path d="M170 56 A88 88 0 1 0 170 214" stroke="#3BA3FF" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M158 74 A66 66 0 1 0 158 196" stroke="#3BA3FF" stroke-width="7.5" stroke-linecap="round"/>
+
+  <!-- C terminals -->
+  <circle cx="168" cy="62" r="7" fill="#020408" stroke="#E8F4FF" stroke-width="2.2"/>
+  <circle cx="168" cy="208" r="7" fill="#020408" stroke="#E8F4FF" stroke-width="2.2"/>
+
+  <!-- K stem -->
+  <path d="M232 46 V224" stroke="url(#kGrad)" stroke-width="16" stroke-linecap="round"/>
+  <!-- K arms -->
+  <path d="M232 135 L368 52" stroke="url(#kGrad)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M232 135 L368 218" stroke="url(#kGrad)" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- K nodes -->
+  <rect x="224" y="38" width="16" height="16" fill="#3BA3FF"/>
+  <rect x="224" y="127" width="16" height="16" fill="#5B6BFF"/>
+  <rect x="224" y="216" width="16" height="16" fill="#7A4BFF"/>
+  <rect x="360" y="44" width="16" height="16" fill="#8B3DFF"/>
+  <rect x="360" y="210" width="16" height="16" fill="#8B3DFF"/>
+</svg>

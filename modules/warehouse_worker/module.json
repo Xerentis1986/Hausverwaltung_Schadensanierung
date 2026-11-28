@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "warehouse_worker",
+    "permission_key":  "warehouse_worker",
+    "description":  "Lagerarbeiter fuer MasterDesk Pro",
+    "name":  "Lagerarbeiter",
+    "bundled":  true
+}

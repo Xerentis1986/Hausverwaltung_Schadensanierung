@@ -1,0 +1,16 @@
+{
+  "slug": "contact_import",
+  "name": "Kontakt-Import",
+  "version": "1.0.3",
+  "description": "CSV-Import für Kunden, Lieferanten und Partner (Semikolon, UTF-8)",
+  "permission_key": "contact_import",
+  "bundled": false,
+  "menu": {
+    "label": "Kontakt-Import",
+    "icon": "📥",
+    "route": "modules/addons/contact_import/index.php",
+    "order": 125,
+    "admin_only": true,
+    "placement": "admin"
+  }
+}

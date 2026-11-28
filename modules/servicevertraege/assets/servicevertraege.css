@@ -1,0 +1,5 @@
+.servicevertraege-module{--module-accent:#a16207;--module-accent-dark:#854d0e}.servicevertraege-module .page-header h1,.servicevertraege-module a{color:var(--module-accent-dark)}.servicevertraege-module .btn-primary{background:var(--module-accent);border-color:var(--module-accent)}.module-subnav{display:flex;gap:1rem}.module-form{display:grid;gap:1rem;max-width:760px}.module-form label{display:grid;gap:.35rem}.inline-form{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}.data-table{width:100%;border-collapse:collapse}.data-table td,.data-table th{padding:.65rem;border-bottom:1px solid #e5e7eb;text-align:left}
+.servicevertraege-panel .svc-contract-form .form-group{min-width:160px}
+.servicevertraege-panel .svc-templates .btn.active{border-color:#0f766e;color:#0f766e;font-weight:600}
+.servicevertraege-panel .svc-body-preview{max-height:420px;overflow:auto}
+.servicevertraege-panel #svc-items-table input{width:100%;max-width:100%}

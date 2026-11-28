@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "mail",
+    "permission_key":  "mail",
+    "description":  "E-Mail Belegversand fuer MasterDesk Pro",
+    "name":  "E-Mail Belegversand",
+    "bundled":  true
+}

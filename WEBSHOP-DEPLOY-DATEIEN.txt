@@ -1,0 +1,88 @@
+# Webshop – Dateien zum Hochladen (FTP/KAS)
+# Stand: Subdomain poolshop.lutrax.at, Clean URLs, Gast-Checkout, Mein Konto
+# Nach Upload: CRM einmal öffnen (DB-Update 2.45.0)
+
+## Konfiguration
+config/shop_api.php          → SHOP_BASE_URL, CRM_PUBLIC_URL, SHOP_CORS_ORIGIN
+poolshop/config.js           → apiUrl (CRM-Host), basePath: ""
+
+## Datenbank & Installer
+db/WebShopDatabaseUpdates.php
+db/database.php
+install/includes/InstallEnvironmentSetup.php
+
+## Shop-API
+api/shop/v1.php
+api/shop/webshop_actions.inc.php
+api/shop/mollie_webhook.php
+
+## Shop-Module (Backend)
+modules/shop/shop_account.class.php
+modules/shop/shop_catalog.class.php
+modules/shop/shop_pricing.class.php
+modules/shop/shop_order.class.php
+modules/shop/shop_order_mailer.php
+modules/shop/shop_mollie.class.php
+modules/shop/price_lists.php
+modules/shop/accounts.php
+modules/shop/settings.php
+modules/shop/article_search.php
+
+## Website / CMS
+modules/website/website.class.php
+modules/website/menu_item_form.php
+
+## Artikelstamm & Kunden
+modules/articles/article.class.php
+modules/articles/form.php
+modules/articles/categories.php
+modules/customers/view.php
+
+## CRM-Aufgaben
+modules/crm_tasks/crm_task.class.php
+
+## Pool-Konfigurator (Mollie API-Key)
+modules/pool_shop/mollie.class.php
+modules/pool_shop/pool_shop_quote_mailer.php
+modules/documents/pdf_export.php
+modules/documents/pdf_binary.php
+
+## Navigation
+templates/navigation.php
+
+## Poolshop (Frontend – DocumentRoot Subdomain)
+poolshop/.htaccess
+poolshop/index.html
+poolshop/router.js
+poolshop/app.js
+poolshop/shop-web.js
+poolshop/styles.css
+poolshop/payment-return.html
+poolshop/POOLSHOP-SUBDOMAIN.md
+
+## Abhängigkeiten (falls noch nicht auf dem Server)
+assets/js/article_picker.js
+modules/offers/article_search.php
+
+---
+# Subdomain poolshop.lutrax.at
+
+1. DocumentRoot = poolshop/
+2. CRM config/shop_api.php:
+   SHOP_BASE_URL=https://poolshop.lutrax.at
+   CRM_PUBLIC_URL=https://erp.lutrax.at
+   SHOP_CORS_ORIGIN=https://poolshop.lutrax.at
+3. CMS Theme → Öffentliche Basis-URL: https://poolshop.lutrax.at
+4. Menü → Link-Typ „Webshop“
+
+# Shop-URLs (ohne Hash)
+https://poolshop.lutrax.at/shop
+https://poolshop.lutrax.at/shop/cart
+https://poolshop.lutrax.at/shop/login
+https://poolshop.lutrax.at/shop/register
+https://poolshop.lutrax.at/shop/account
+
+# Features
+- Gast-Checkout im Warenkorb (Adresse ohne Login)
+- Mein Konto: Bestellungen + Adresse bearbeiten
+- B2B-Registrierung → E-Mail an Admin (Webshop-Einstellungen)

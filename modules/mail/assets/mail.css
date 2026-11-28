@@ -1,0 +1,197 @@
+.erp-mail-main { max-width: none; }
+.erp-mail-app {
+  display: grid;
+  grid-template-columns: 220px 320px 1fr;
+  gap: 0;
+  min-height: 68vh;
+  border: 1px solid #dde3e8;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+.erp-mail-folders {
+  background: #f4f7f9;
+  border-right: 1px solid #dde3e8;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.erp-mail-compose-btn { width: 100%; }
+.erp-mail-folder-nav { display: flex; flex-direction: column; gap: 4px; }
+.erp-mail-folder {
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+.erp-mail-folder.is-active,
+.erp-mail-folder:hover { background: #e3edf5; }
+.erp-mail-sidebar-actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.erp-mail-list-wrap { border-right: 1px solid #dde3e8; display: flex; flex-direction: column; }
+.erp-mail-list-toolbar { padding: 10px; border-bottom: 1px solid #eef2f5; }
+.erp-mail-list-toolbar input { width: 100%; padding: 8px 10px; }
+.erp-mail-list { overflow-y: auto; flex: 1; }
+.erp-mail-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid #eef2f5;
+  background: #fff;
+  padding: 10px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+.erp-mail-item.is-unread { font-weight: 700; background: #f8fbfd; }
+.erp-mail-item.is-active { background: #e8f2fa; }
+.erp-mail-item-subject { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.erp-mail-item-meta { display: block; font-size: 12px; color: #667; margin-top: 2px; }
+.erp-mail-detail { padding: 16px 20px; overflow-y: auto; }
+.erp-mail-empty { color: #667; padding: 40px 20px; text-align: center; }
+.erp-mail-read-header { border-bottom: 1px solid #eef2f5; padding-bottom: 12px; margin-bottom: 12px; }
+.erp-mail-read-header h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.erp-mail-read-meta { font-size: 13px; color: #556; }
+.erp-mail-read-body { line-height: 1.55; white-space: pre-wrap; }
+.erp-mail-modal {
+  position: fixed; inset: 0; z-index: 1200;
+  display: flex; align-items: center; justify-content: center;
+}
+.erp-mail-modal[hidden] { display: none !important; }
+.erp-mail-modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+.erp-mail-modal-dialog {
+  position: relative; z-index: 1;
+  width: min(720px, 94vw); max-height: 92vh; overflow: auto;
+  background: #fff; border-radius: 10px; padding: 0;
+  box-shadow: 0 12px 40px rgba(0,0,0,.18);
+}
+.erp-mail-modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px; border-bottom: 1px solid #eef2f5;
+}
+.erp-mail-modal-header h2 { margin: 0; font-size: 1.1rem; }
+.erp-mail-compose-form { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.erp-mail-compose-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.erp-mail-compose-form input,
+.erp-mail-compose-form textarea { font-weight: 400; padding: 8px 10px; }
+.erp-mail-compose-form .tox-tinymce { border-radius: 8px !important; font-weight: 400; }
+.erp-mail-modal-dialog { max-width: 720px; width: min(720px, 96vw); }
+.erp-mail-sig-note {
+  border: 1px solid #e4e7e9;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #f8fafb;
+}
+.erp-mail-sig-preview {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e4e7e9;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #42484a;
+}
+.erp-mail-sig-preview img { max-width: 100%; height: auto; }
+.erp-mail-check { flex-direction: row !important; align-items: center; gap: 8px !important; font-weight: 500 !important; }
+.erp-mail-modal-footer { display: flex; gap: 10px; justify-content: flex-end; padding-top: 8px; }
+.erp-mail-license-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.erp-mail-attach-section {
+  border: 1px solid #e4e7e9;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #f8fafb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.erp-mail-attach-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.erp-mail-attach-header strong { font-size: 13px; }
+.erp-mail-attach-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.erp-mail-file-label { cursor: pointer; margin: 0; font-weight: 500; }
+.erp-mail-attach-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.erp-mail-attach-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  background: #fff;
+  border: 1px solid #e4e7e9;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 400;
+}
+.erp-mail-attach-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.erp-mail-attach-meta { color: #667; font-size: 12px; white-space: nowrap; }
+
+.erp-mail-erp-picker-dialog { width: min(640px, 96vw); }
+.erp-mail-erp-picker-body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+.erp-mail-erp-picker-toolbar {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 10px;
+}
+.erp-mail-erp-picker-toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.erp-mail-erp-picker-toolbar select,
+.erp-mail-erp-picker-toolbar input {
+  font-weight: 400;
+  padding: 8px 10px;
+}
+.erp-mail-erp-results {
+  max-height: 48vh;
+  overflow-y: auto;
+  border: 1px solid #eef2f5;
+  border-radius: 8px;
+  background: #fff;
+}
+.erp-mail-erp-result {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid #eef2f5;
+  background: #fff;
+  padding: 10px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+.erp-mail-erp-result:hover { background: #e8f2fa; }
+.erp-mail-erp-result:last-child { border-bottom: none; }
+.erp-mail-erp-result-title { display: block; font-weight: 600; font-size: 13px; }
+.erp-mail-erp-result-meta { display: block; font-size: 12px; color: #667; margin-top: 2px; }
+
+@media (max-width: 1100px) {
+  .erp-mail-app { grid-template-columns: 1fr; min-height: auto; }
+  .erp-mail-list-wrap { max-height: 280px; }
+  .erp-mail-license-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .erp-mail-erp-picker-toolbar { grid-template-columns: 1fr; }
+  .erp-mail-attach-item { grid-template-columns: 1fr auto; }
+  .erp-mail-attach-meta { grid-column: 1 / -1; }
+}

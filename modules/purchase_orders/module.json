@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "purchase_orders",
+    "permission_key":  "purchase_orders",
+    "description":  "Bestellungen fuer MasterDesk Pro",
+    "name":  "Bestellungen",
+    "bundled":  true
+}

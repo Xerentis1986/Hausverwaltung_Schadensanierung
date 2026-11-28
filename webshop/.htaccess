@@ -1,0 +1,17 @@
+# Webshop SPA – Clean URLs (kein HTTPS-Zwang, Demo läuft über HTTP)
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^favicon\.ico$ images/masterdesk-logo.svg [L]
+RewriteRule ^ index.html [L]
+</IfModule>
+
+<FilesMatch "^(config\.example\.js|\.htaccess)$">
+  Require all denied
+</FilesMatch>

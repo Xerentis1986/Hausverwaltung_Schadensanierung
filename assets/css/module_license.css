@@ -1,0 +1,192 @@
+/**
+ * Lizenzseiten für Kaufmodule (POS, Mail, …) – gemeinsames Layout, modulspezifische Farben
+ */
+.module-license-page .main-content {
+    max-width: 960px;
+}
+.module-license-page {
+    --ml-accent: #1e60d5;
+    --ml-accent-dark: #1547a0;
+}
+
+.module-license-wrap {
+    margin: 0 auto;
+}
+
+.module-license-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, var(--ml-accent) 0%, var(--ml-accent-dark) 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+}
+
+.module-license-brand .ml-brand-light {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+}
+
+.module-license-brand .ml-brand-bold {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.module-license-brand small {
+    display: block;
+    margin-top: 4px;
+    opacity: 0.92;
+    font-size: 0.95rem;
+}
+
+.module-license-price-value {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.module-license-price-note {
+    font-size: 0.9rem;
+    opacity: 0.92;
+}
+
+.module-license-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.module-license-card {
+    background: #fff;
+    border: 1px solid #d8dee6;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.module-license-card h3 {
+    margin-top: 0;
+}
+
+.module-license-list {
+    margin: 12px 0 16px;
+    padding-left: 18px;
+    color: #6b7280;
+}
+
+.module-license-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.module-license-btn-accent {
+    background: var(--ml-accent) !important;
+    border-color: var(--ml-accent-dark) !important;
+    color: #fff !important;
+}
+
+.module-license-btn-accent:hover {
+    background: var(--ml-accent-dark) !important;
+    color: #fff !important;
+}
+
+.module-license-btn-lg {
+    padding: 12px 20px !important;
+    font-size: 1rem !important;
+}
+
+/* POS / HelloCash – Grün */
+.module-license-page--pos {
+    --ml-accent: #8bc53f;
+    --ml-accent-dark: #6da826;
+}
+
+/* E-Mail / Belegversand – Blau */
+.module-license-page--mail {
+    --ml-accent: #2563eb;
+    --ml-accent-dark: #1d4ed8;
+}
+
+/* Inventur – Petrol/Teal */
+.module-license-page--inventur {
+    --ml-accent: #0f766e;
+    --ml-accent-dark: #0d5f59;
+}
+
+/* Preispflege – Indigo */
+.module-license-page--preispflege {
+    --ml-accent: #4338ca;
+    --ml-accent-dark: #3730a3;
+}
+
+/* Stücklisten – Amber */
+.module-license-page--stuecklisten {
+    --ml-accent: #d97706;
+    --ml-accent-dark: #b45309;
+}
+
+/* Mehrlager – Slate */
+.module-license-page--mehrlager {
+    --ml-accent: #475569;
+    --ml-accent-dark: #334155;
+}
+
+/* Kundenpreise – Rose */
+.module-license-page--kundenpreise {
+    --ml-accent: #e11d48;
+    --ml-accent-dark: #be123c;
+}
+
+/* DATEV – Olive */
+.module-license-page--datev {
+    --ml-accent: #65a30d;
+    --ml-accent-dark: #4d7c0f;
+}
+
+/* Chargen – Coral */
+.module-license-page--chargen {
+    --ml-accent: #ea580c;
+    --ml-accent-dark: #c2410c;
+}
+
+/* Serviceverträge – Copper */
+.module-license-page--servicevertraege {
+    --ml-accent: #a16207;
+    --ml-accent-dark: #854d0e;
+}
+
+/* Außendienst Pro – Magenta */
+.module-license-page--aussendienst_pro {
+    --ml-accent: #db2777;
+    --ml-accent-dark: #be185d;
+}
+
+/* Disposition – Brown */
+.module-license-page--disposition {
+    --ml-accent: #78350f;
+    --ml-accent-dark: #451a03;
+}
+
+/* Helix – selbstlernende ERP-KI – Violett */
+.module-license-page--assistant {
+    --ml-accent: #7c3aed;
+    --ml-accent-dark: #5b21b6;
+}
+
+@media (max-width: 768px) {
+    .module-license-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .module-license-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

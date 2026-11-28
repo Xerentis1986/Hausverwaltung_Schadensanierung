@@ -1,0 +1,9 @@
+{
+  "slug": "disposition",
+  "name": "Disposition & Bestellungen",
+  "version": "1.1.0",
+  "description": "Professionelles Upgrade des Bestellwesens: Min/Max, Lieferanten, Bestellvorschläge und Engpass-Disposition",
+  "permission_key": "disposition",
+  "bundled": true,
+  "menu": {"placement": "none", "label": "Disposition & Bestellungen", "route": "modules/disposition/index.php", "order": 93}
+}

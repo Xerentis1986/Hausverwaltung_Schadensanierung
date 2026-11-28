@@ -1,0 +1,14 @@
+{
+  "slug": "preispflege",
+  "name": "Preispflege",
+  "version": "1.0.0",
+  "description": "Massenhafte EK-/VK-Anpassungen mit Filtern, Vorschau, Audit und Rückgängig",
+  "permission_key": "preispflege",
+  "bundled": true,
+  "menu": {
+    "placement": "none",
+    "label": "Preispflege",
+    "route": "modules/preispflege/index.php",
+    "order": 55
+  }
+}

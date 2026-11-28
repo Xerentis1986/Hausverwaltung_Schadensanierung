@@ -1,0 +1,9 @@
+{
+  "slug": "mehrlager",
+  "name": "Mehrlager & Umlagerung",
+  "version": "1.0.0",
+  "description": "Mehrere Lagerorte, Bestände und Umlagerungen",
+  "permission_key": "mehrlager",
+  "bundled": true,
+  "menu": {"placement": "none", "label": "Mehrlager", "route": "modules/mehrlager/index.php", "order": 91}
+}

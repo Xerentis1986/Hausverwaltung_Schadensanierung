@@ -1,0 +1,104 @@
+html[data-ws-skin="classic"] {
+  --void: #f5f6f8;
+  --slag: #ffffff;
+  --plate: #ffffff;
+  --copper: #1a56db;
+  --copper-2: #1e40af;
+  --ember: #dc2626;
+  --ice: #1a56db;
+  --mist: #4b5563;
+  --paper: #111827;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --ok: #047857;
+  --err: #b91c1c;
+  --warn: #b45309;
+  --radius: 8px;
+  --font: "IBM Plex Sans", "Source Sans 3", Arial, sans-serif;
+  --display: "IBM Plex Sans", Arial, sans-serif;
+  --serif: "IBM Plex Sans", Arial, sans-serif;
+}
+html[data-ws-skin="classic"] body { background: var(--void); color: var(--ink); }
+html[data-ws-skin="classic"] a { color: var(--copper); }
+html[data-ws-skin="classic"] a:hover { text-decoration: underline; color: var(--copper-2); }
+html[data-ws-skin="classic"] .ws-atmosphere { display: none; }
+html[data-ws-skin="classic"] .ws-header { top: 0; margin: 0; }
+html[data-ws-skin="classic"] .ws-header__inner {
+  max-width: 1200px; border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.04);
+  backdrop-filter: none; padding: 12px 16px;
+}
+html[data-ws-skin="classic"] .ws-logo { color: var(--ink) !important; }
+html[data-ws-skin="classic"] .ws-logo img { filter: none; }
+html[data-ws-skin="classic"] .ws-nav a,
+html[data-ws-skin="classic"] .ws-nav .ws-drop > summary { color: #1f2937; border-radius: 6px; font-weight: 600; }
+html[data-ws-skin="classic"] .ws-nav a:hover,
+html[data-ws-skin="classic"] .ws-nav a.is-active { background: #eef2ff; color: var(--copper); box-shadow: none; }
+html[data-ws-skin="classic"] .ws-nav__cart {
+  background: var(--copper) !important; color: #fff !important; border-radius: 6px !important;
+}
+html[data-ws-skin="classic"] .ws-badge { background: #fff; color: var(--copper); }
+html[data-ws-skin="classic"] .ws-nav-toggle span { background: #111; }
+html[data-ws-skin="classic"] .ws-drop__list { background: #fff; border-radius: 8px; }
+html[data-ws-skin="classic"] .ws-main { max-width: 1200px; padding-top: 24px; }
+html[data-ws-skin="classic"] .ws-stage {
+  min-height: 0; grid-template-columns: 1fr 1fr; background: #fff; border: 1px solid var(--line);
+  border-radius: 8px; padding: 28px; margin-bottom: 20px; align-items: center;
+}
+html[data-ws-skin="classic"] .ws-stage::before { display: none; }
+html[data-ws-skin="classic"] .ws-kicker { color: var(--copper); letter-spacing: .12em; }
+html[data-ws-skin="classic"] .ws-display {
+  font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700;
+}
+html[data-ws-skin="classic"] .ws-display__ghost { -webkit-text-stroke: 0; color: inherit; }
+html[data-ws-skin="classic"] .ws-display em { color: var(--copper); font-style: normal; }
+html[data-ws-skin="classic"] .ws-lede { color: var(--mist); font-size: 16px; }
+html[data-ws-skin="classic"] .ws-stage__aside {
+  transform: none; border-radius: 8px; box-shadow: none; border: 1px solid var(--line);
+}
+html[data-ws-skin="classic"] .ws-stage__stamp { border-radius: 6px; background: rgba(17,24,39,.75); color: #fff; }
+html[data-ws-skin="classic"] .ws-search { background: #fff; border-radius: 8px; }
+html[data-ws-skin="classic"] .ws-search input { color: var(--ink); }
+html[data-ws-skin="classic"] .ws-chip { clip-path: none; border-radius: 6px; background: #fff; color: var(--ink); }
+html[data-ws-skin="classic"] .ws-chip.is-active,
+html[data-ws-skin="classic"] .ws-chip:hover { background: var(--copper); color: #fff; border-color: var(--copper); }
+html[data-ws-skin="classic"] .ws-bento { gap: 16px; }
+html[data-ws-skin="classic"] .ws-card {
+  grid-column: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px;
+}
+html[data-ws-skin="classic"] .ws-card::after { display: none; }
+html[data-ws-skin="classic"] .ws-card:hover { transform: none; box-shadow: 0 8px 24px rgba(17,24,39,.08); border-color: #c7d2fe; }
+html[data-ws-skin="classic"] .ws-card__img { height: 220px; flex-basis: 220px; background: #f3f4f6; }
+html[data-ws-skin="classic"] .ws-card__cat { color: var(--copper); }
+html[data-ws-skin="classic"] .ws-card h3 { font-size: 16px; font-weight: 650; }
+html[data-ws-skin="classic"] .ws-card__price { font-family: var(--font); font-size: 18px; color: var(--ink); }
+html[data-ws-skin="classic"] .ws-btn { border-radius: 6px; }
+html[data-ws-skin="classic"] .ws-btn--primary { background: var(--copper); color: #fff !important; box-shadow: none; }
+html[data-ws-skin="classic"] .ws-btn--ghost { background: #fff; color: var(--ink) !important; border: 1px solid var(--line); }
+html[data-ws-skin="classic"] .ws-detail,
+html[data-ws-skin="classic"] .ws-panel,
+html[data-ws-skin="classic"] .ws-success,
+html[data-ws-skin="classic"] .ws-page {
+  background: #fff; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); box-shadow: none;
+}
+html[data-ws-skin="classic"] .ws-form input,
+html[data-ws-skin="classic"] .ws-form select,
+html[data-ws-skin="classic"] .ws-form textarea,
+html[data-ws-skin="classic"] .ws-qty,
+html[data-ws-skin="classic"] .ws-row input { background: #fff; color: var(--ink); border-radius: 6px; }
+html[data-ws-skin="classic"] .ws-detail__img { background: #f3f4f6; border-radius: 8px; }
+html[data-ws-skin="classic"] .ws-footer { background: #111827; color: #d1d5db; border: 0; }
+html[data-ws-skin="classic"] .ws-footer h3 { color: #fff; letter-spacing: .08em; }
+html[data-ws-skin="classic"] .ws-footer a { color: #93c5fd; }
+html[data-ws-skin="classic"] .ws-news-card,
+html[data-ws-skin="classic"] .ws-ref-card { background: #fff; color: var(--ink) !important; border-radius: 8px; }
+html[data-ws-skin="classic"] .ws-toast { background: #111827; color: #fff; border-radius: 8px; }
+@media (max-width: 1100px) {
+  html[data-ws-skin="classic"] .ws-card { grid-column: auto; }
+}
+@media (max-width: 860px) {
+  html[data-ws-skin="classic"] .ws-header__inner { border-radius: 0; }
+  html[data-ws-skin="classic"] .ws-nav { background: #fff; }
+  html[data-ws-skin="classic"] .ws-card { grid-column: auto; }
+}

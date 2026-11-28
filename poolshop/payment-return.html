@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zahlungsstatus – Shop</title>
+  <link rel="icon" href="images/masterdesk-logo.svg" type="image/svg+xml" id="pl-favicon" />
+  <link rel="apple-touch-icon" href="images/masterdesk-logo.svg" id="pl-apple-icon" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="pl-wrap" style="max-width:640px;margin:2rem auto;padding:0 1rem;">
+    <div class="pl-panel" id="status-box">
+      <h1 class="pl-section-title">Zahlungsstatus</h1>
+      <p class="pl-muted">Bitte warten…</p>
+    </div>
+    <p style="margin-top:1rem;">
+      <a href="#" id="pl-back-shop">← Zurück zum Shop</a>
+    </p>
+  </div>
+  <script>
+    (function () {
+      const back = document.getElementById("pl-back-shop");
+      if (back) {
+        const base = location.pathname.replace(/\/payment-return\.html$/i, "") || "";
+        back.href = base + "/shop";
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      const cfg = window.POOLSHOP || {};
+      const apiUrl = cfg.apiUrl || "../api/shop/v1.php";
+      const apiKey = cfg.apiKey || "";
+      const params = new URLSearchParams(location.search);
+      const offerId = parseInt(params.get("offer_id") || "0", 10);
+      const orderId = parseInt(params.get("order_id") || "0", 10);
+      const box = document.getElementById("status-box");
+      const isShop = orderId > 0;
+
+      function esc(s) {
+        const d = document.createElement("div");
+        d.textContent = s == null ? "" : String(s);
+        return d.innerHTML;
+      }
+
+      function fmtEUR(n) {
+        return new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR" }).format(n);
+      }
+
+      if (!offerId && !orderId) {
+        box.innerHTML = '<h1 class="pl-section-title">Zahlungsstatus</h1><div class="pl-alert pl-alert--err">Keine Referenz in der URL (order_id oder offer_id).</div>';
+        return;
+      }
+
+      const action = isShop ? "shop_payment_status" : "payment_status";
+      const body = isShop ? { action, order_id: orderId } : { action, offer_id: offerId };
+
+      fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Shop-Api-Key": apiKey },
+        body: JSON.stringify(body),
+      })
+        .then((r) => r.json())
+        .then((data) => {
+          if (!data.ok || !data.payment || !data.payment.found) {
+            box.innerHTML =
+              '<h1 class="pl-section-title">Zahlungsstatus</h1><div class="pl-alert pl-alert--warn">Für ' +
+              (isShop ? "Auftrag #" + orderId : "Angebot #" + offerId) +
+              " wurde noch keine Online-Zahlung gefunden.</div>";
+            return;
+          }
+          const p = data.payment;
+          const st = p.status || "open";
+          let cls = "pl-alert--warn";
+          let title = "Zahlung ausstehend";
+          let text = "Ihre Zahlung wurde noch nicht abgeschlossen.";
+          if (st === "paid") {
+            cls = "pl-alert--ok";
+            title = "Zahlung erfolgreich";
+            text = isShop
+              ? "Vielen Dank! Ihre Zahlung ist eingegangen. Sie erhalten eine Bestätigung per E-Mail."
+              : "Vielen Dank! Ihre Anzahlung über Mollie ist eingegangen. Wir melden uns bei Ihnen.";
+            try {
+              localStorage.removeItem("pl_shop_cart");
+            } catch (_e) {}
+          } else if (st === "failed" || st === "expired" || st === "canceled") {
+            cls = "pl-alert--err";
+            title = "Zahlung nicht abgeschlossen";
+            text = "Die Zahlung wurde abgebrochen oder ist fehlgeschlagen.";
+          }
+          const refLabel = isShop ? "Auftrag #" + orderId : "Angebot #" + offerId;
+          box.innerHTML =
+            '<h1 class="pl-section-title">' +
+            esc(title) +
+            '</h1><div class="pl-alert ' +
+            cls +
+            '">' +
+            esc(text) +
+            "<br><br>" +
+            refLabel +
+            " · Betrag: <strong>" +
+            esc(fmtEUR(parseFloat(p.amount || 0))) +
+            "</strong></div>";
+        })
+        .catch((e) => {
+          box.innerHTML =
+            '<h1 class="pl-section-title">Fehler</h1><div class="pl-alert pl-alert--err">' + esc(e.message) + "</div>";
+        });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "slug": "trockenlegung",
+  "name": "Trockenlegung",
+  "version": "1.0.0",
+  "description": "Trockenlegungsgeräte, Einsätze bei Kunden/Projekten und Versicherungsbericht",
+  "permission_key": "trockenlegung",
+  "bundled": true,
+  "menu": {
+    "placement": "none",
+    "label": "Trockenlegung",
+    "route": "modules/trockenlegung/index.php",
+    "order": 42
+  }
+}

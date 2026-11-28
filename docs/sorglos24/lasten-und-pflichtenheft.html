@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Lastenheft und Pflichtenheft — Sorglos24 — CodeKreativ</title>
+<link rel="icon" href="codekreativ-logo.png" type="image/png"/>
+<style>
+  :root {
+    --primary-color: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --header-height: 70px;
+    --radius: 8px;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .main-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: var(--header-height);
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .logo { display: flex; align-items: center; height: 58px; }
+  .logo img { height: 58px; width: auto; max-width: 240px; object-fit: contain; object-position: left center; }
+  .header-right { display: flex; align-items: center; gap: 16px; color: var(--text-muted); font-size: 13px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 0;
+    background: var(--primary-color);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 25px 20px 64px; }
+  .sheet {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 28px 32px 40px;
+  }
+  .page-header { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border-color); }
+  .page-header h1 { font-size: 24px; font-weight: 600; margin: 8px 0; }
+  .kicker { margin: 0; color: var(--primary-color); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .lede { margin: 0; color: var(--text-muted); max-width: 720px; }
+  .meta { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 12px; margin: 18px 0 0; }
+  .meta div { background: #f8fafc; border: 1px solid var(--border-color); border-left: 4px solid var(--primary-color); border-radius: 8px; padding: 10px 12px; }
+  .meta dt { margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+  .meta dd { margin: 0; font-weight: 600; }
+  h2, h3 { scroll-margin-top: 86px; }
+  h2 { font-size: 20px; font-weight: 600; margin: 32px 0 10px; }
+  h2 .nr { color: var(--primary-color); margin-right: 8px; }
+  h3 { font-size: 16px; margin: 22px 0 8px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--primary-color); text-decoration: none; }
+  a:hover { color: var(--primary-dark); }
+  .toc { list-style: none; padding: 0; margin: 0 0 8px; }
+  .toc li { border-bottom: 1px solid var(--border-color); }
+  .toc a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-weight: 600; }
+  .toc a span { color: var(--text-muted); font-weight: 500; font-size: 12px; }
+  .data-table-container { border: 1px solid var(--border-color); border-radius: 8px; overflow: auto; margin: 12px 0 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 15px; border-bottom: 1px solid var(--border-color); }
+  th { background: var(--bg-color); font-weight: 600; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover td { background: #f8fafc; }
+  td.id { color: var(--primary-color); font-weight: 700; white-space: nowrap; width: 72px; }
+  .tag { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .tag.muss { color: #1d4ed8; background: #dbeafe; }
+  .tag.kann { color: #b45309; background: #fef3c7; }
+  ol.steps { margin: 0 0 14px; padding-left: 20px; }
+  ol.steps li { margin: 0 0 6px; }
+  .note { border: 1px solid var(--border-color); border-left: 4px solid var(--primary-color); background: #f8fafc; border-radius: 8px; padding: 12px 14px; margin: 12px 0 18px; }
+  .foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 12px; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+  .foot img { height: 36px; width: auto; }
+  @media (max-width: 800px) {
+    .sheet { padding: 18px 14px 28px; }
+    .meta, .header-right span { display: none; }
+    .meta { display: grid; grid-template-columns: 1fr; }
+    .header-right span { display: none; }
+  }
+  html.pdf .noprint { display: none !important; }
+  html.pdf body { background: #fff; }
+  html.pdf .main-header { position: static; box-shadow: none; }
+  html.pdf .wrap { max-width: none; padding: 0; }
+  html.pdf .sheet { border: 0; box-shadow: none; border-radius: 0; padding: 8px 0 0; }
+  @page { size: A4; margin: 14mm 12mm 16mm; }
+  @media print {
+    body { background: white; }
+    .noprint { display: none !important; }
+    .main-header { position: static; box-shadow: none; border-bottom: 1px solid #e2e8f0; }
+    .wrap { max-width: none; padding: 0; }
+    .sheet { border: 0; box-shadow: none; border-radius: 0; padding: 0; }
+    h2, h3, .note { break-inside: avoid; }
+    tr { break-inside: avoid; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<header class="main-header">
+  <a class="logo" href="#geltung"><img src="codekreativ-logo.png" alt="codekreativ"/></a>
+  <div class="header-right">
+    <span>CK-SOR24-LHPH-001</span>
+    <button class="btn noprint" type="button" onclick="window.print()">Drucken / PDF</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <article class="sheet">
+    <header class="page-header">
+      <p class="kicker">Angebot AN-2026-0004 · Dokument 1.1 · 30. Oktober 2026</p>
+      <h1>Lastenheft und Pflichtenheft</h1>
+      <p class="lede">Branchenanpassung für Brandschaden, Wasserschaden, Sanierung und Renovierung. Grundlage ist das Angebot AN-2026-0004, gültig bis 13.11.2026. Alle Beträge darin sind netto. Es wird keine Mehrwertsteuer berechnet.</p>
+      <dl class="meta">
+        <div><dt>Auftraggeberin</dt><dd>Sorglos24 Immobilien- und Schadensanierungs GmbH<br>Herr Rüdiger Scharnagl<br>Inkustraße 1-7/8/2.OG<br>3400 Klosterneuburg</dd></div>
+        <div><dt>Auftragnehmer</dt><dd>CodeKreativ e.U.</dd></div>
+        <div><dt>Angebot</dt><dd>AN-2026-0004<br>Summe 10.375,17 € netto<br>MwSt. 0 %</dd></div>
+        <div><dt>Kontakt</dt><dd>office@codekreativ.at</dd></div>
+      </dl>
+    </header>
+    <h2><span class="nr">00</span>Inhalt</h2>
+    <ol class="toc">
+      <li><a href="#geltung">Zweck, Geltung und Dokumentenstand <span>01</span></a></li>
+      <li><a href="#lasten">Lastenheft <span>02</span></a></li>
+      <li><a href="#pflichten">Pflichtenheft <span>03</span></a></li>
+      <li><a href="#abnahme">Abnahme <span>04</span></a></li>
+      <li><a href="#kommerziell">Kommerzieller Rahmen <span>05</span></a></li>
+      <li><a href="#glossar">Glossar <span>06</span></a></li>
+    </ol>
+    <p>Das Lastenheft beschreibt, was der Betrieb braucht. Das Pflichtenheft beschreibt, wie CodeKreativ das auf MasterDesk Pro umsetzt. Bei Widerspruch gilt die neuere, von beiden Seiten bestätigte Fassung dieses Dokuments.</p>
+
+    <h2 id="geltung"><span class="nr">01</span>Zweck, Geltung und Dokumentenstand</h2>
+    <p>Sorglos24 arbeitet überwiegend über Genossenschaften, Wohnungseigentumsgemeinschaften und Versicherungen. Die Fälle sind Brandschäden, Wasserschäden, Sanierungen und Renovierungen. MasterDesk Pro ist das System für Kunden, Projekte, Belege, Einsatz und Baustelle. Dieses Dokument ist die fachliche Grundlage des Angebots und der späteren Abnahme.</p>
+    <table>
+      <thead><tr><th>Feld</th><th>Inhalt</th></tr></thead>
+      <tbody>
+        <tr><td>Dokumentnummer</td><td>CK-SOR24-LHPH-001</td></tr>
+        <tr><td>Version</td><td>1.1, angepasst an Angebot AN-2026-0004</td></tr>
+        <tr><td>Stand</td><td>30. Oktober 2026</td></tr>
+        <tr><td>Status</td><td>Entspricht dem versendeten Angebot. Alle Preise netto, keine Mehrwertsteuer.</td></tr>
+        <tr><td>Sprache der Software</td><td>Deutsch</td></tr>
+        <tr><td>Produkt</td><td>MasterDesk Pro, eine Installation, eine Domain, unbegrenzt Benutzer laut Handwerk-Paket</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      Technische Basis laut Produkt: PHP 8.1 oder neuer, MySQL, Betrieb auf einem Server der Auftraggeberin. CodeKreativ liefert die Software, die Einrichtung und die hier beschriebene Anpassung.
+    </div>
+
+    <h2 id="lasten"><span class="nr">02</span>Lastenheft</h2>
+    <h3>2.1 Ziel</h3>
+    <p>Der Betrieb soll Genossenschaft, Haus und einzelne Tops als zusammenhängenden Kundenstamm führen. Ein Schaden oder eine Sanierung wird zum Projekt mit sprechender Nummer, automatischer Adresse und sichtbarem Fortschritt. Auf der Baustelle erfassen Mitarbeiter Bericht, Fotos, Stunden und Geräte. Im Büro bleiben Belege, E-Mails und die damaligen Mieter nachvollziehbar.</p>
+
+    <h3>2.2 Rollen</h3>
+    <table>
+      <thead><tr><th>Rolle</th><th>Aufgabe im System</th></tr></thead>
+      <tbody>
+        <tr><td>Büro / Disposition</td><td>Stammdaten, Projekte, Belege, Einsatzplanung, Freigabe von Urlaub</td></tr>
+        <tr><td>Mitarbeiter auf der Baustelle</td><td>Field App: Arbeitsbericht, Fotos, Stunden, Scan der Trockengeräte, Abwesenheiten</td></tr>
+        <tr><td>Administrator oder Chef</td><td>Empfänger von Urlaub, Krankmeldung und Gesundmeldung. Der Empfänger ist frei einstellbar.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.3 Funktionale Anforderungen</h3>
+    <p>Alle folgenden Punkte sind Muss-Anforderungen. Priorität ist durchgängig <span class="tag muss">Muss</span>.</p>
+
+    <h3>Kundenstamm</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Anforderung</th><th>Abnahme</th></tr></thead>
+      <tbody>
+        <tr><td class="id">LA-01</td><td>Eine Genossenschaft, zum Beispiel die WEVIG, kann angelegt werden. Darunter liegen die Objektadressen der Wohnungseigentumsgemeinschaften. Darunter liegen die einzelnen Tops mit ihren Stammdaten.</td><td>Drei Ebenen sind anlegbar und in der Ansicht als Baum erkennbar.</td></tr>
+        <tr><td class="id">LA-02</td><td>Jede Genossenschaft, jede WEG und jedes Top erhält ein eigenes Präfix.</td><td>Das Präfix ist je Datensatz speicherbar und wird angezeigt.</td></tr>
+        <tr><td class="id">LA-03</td><td>Auf jeder Ebene können Ansprechpartner und Mieter angelegt werden.</td><td>Kontaktart Ansprechpartner oder Mieter ist auf Genossenschaft, WEG und Top möglich.</td></tr>
+        <tr><td class="id">LA-04</td><td>Ein Mieter oder Ansprechpartner kann inaktiv gesetzt werden, ohne den Datensatz zu löschen. Alte Dokumente zeigen weiterhin, wer damals Mieter war. Inaktive Kontakte erscheinen in einer eigenen Liste.</td><td>Nach dem Inaktivsetzen bleibt der Name auf einem bestehenden Dokument. Die Liste „Inaktiv“ enthält den Kontakt. Neue Auswahlen bieten ihn nicht mehr an.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Projekte</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Anforderung</th><th>Abnahme</th></tr></thead>
+      <tbody>
+        <tr><td class="id">LA-05</td><td>Bei der Projektanlage wird die Art abgefragt: Brandschaden (B), Wasserschaden (W), Sanierung (S) oder Renovierung (R).</td><td>Ohne Art lässt sich das Projekt nicht speichern. Die vier Kürzel sind auswählbar.</td></tr>
+        <tr><td class="id">LA-06</td><td>Die Projektnummer wird als Kürzel, Jahr und laufende Nummer aufgebaut.</td><td>Beispiel für den ersten Brandschaden 2026: B-2026-0001. Die nächste Nummer derselben Art im selben Jahr folgt darauf. Jede Art zählt für sich.</td></tr>
+        <tr><td class="id">LA-07</td><td>Der Projektname setzt sich aus Straße, Hausnummer, Top, PLZ und Ort zusammen. Er wird automatisch gefüllt und bleibt änderbar.</td><td>Nach der Auswahl eines Tops steht der Name im Feld und kann vor dem Speichern geändert werden.</td></tr>
+        <tr><td class="id">LA-08</td><td>Die Projektadresse wird aus derselben Auswahl automatisch gefüllt und bleibt änderbar.</td><td>Straße, PLZ und Ort des gewählten Objekts stehen in der Projektadresse.</td></tr>
+        <tr><td class="id">LA-09</td><td>Unter Kunde können der Hauptkunde, eine WEG oder einzelne Tops gewählt werden. Mehrfachauswahl erfolgt per Häkchen.</td><td>Ein Projekt kann mehrere Tops derselben WEG gleichzeitig tragen.</td></tr>
+        <tr><td class="id">LA-10</td><td>Statt eines einzelnen Projektleiters werden Mitarbeiter per Häkchen zugeordnet. Mehrfachauswahl ist möglich.</td><td>Mindestens zwei Mitarbeiter sind demselben Projekt zuordenbar und danach sichtbar.</td></tr>
+        <tr><td class="id">LA-11</td><td>In der Projektliste ist eine Kurzbeschreibung sichtbar.</td><td>Die Kurzbeschreibung erscheint in der Zeile, ohne das Projekt zu öffnen.</td></tr>
+        <tr><td class="id">LA-12</td><td>Der Fortschritt steht in der Liste in acht Spalten nebeneinander: Anfrage, Erstkontakt, Besichtigung, Freigabe, in Ausführung, Prüfung, Mängel, Fertiggestellt. Trifft ein Schritt zu, ist in der Zeile ein Häkchen gesetzt. Mehrere Schritte können gleichzeitig zutreffen.</td><td>An einem Testprojekt sind Besichtigung und in Ausführung gleichzeitig gesetzt. Die Zeile zeigt beide Häkchen.</td></tr>
+        <tr><td class="id">LA-13</td><td>Die Projektliste hat über den Status hinaus weitere Filtermöglichkeiten.</td><td>Filter mindestens nach Art, Kunde, Mitarbeiter und einem Text in Nummer, Name oder Kurzbeschreibung.</td></tr>
+        <tr><td class="id">LA-14</td><td>Eine KI-gestützte Volltextsuche durchsucht Einträge und Dokumente.</td><td>Ein Wort aus einem Projektdokument und ein Wort aus einer Projektbeschreibung werden gefunden. Der Treffer öffnet den Datensatz oder die Datei.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Trockenlegung und Einsatz</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Anforderung</th><th>Abnahme</th></tr></thead>
+      <tbody>
+        <tr><td class="id">LA-15</td><td>Pro Projekt können mehrere Geräte eingeplant werden. Geräte liegen in Kategorien, zum Beispiel Kondensattrockner. Unter einer Kategorie können mehrere Geräte angelegt werden. Jedes Gerät hat eine Nummer. Für jedes Gerät kann ein Etikett mit QR-Code gedruckt werden.</td><td>Zwei Kondensattrockner mit verschiedenen Nummern existieren. Das Etikett eines Geräts enthält einen scanbaren QR-Code.</td></tr>
+        <tr><td class="id">LA-16</td><td>Bei der Einsatzplanung wird nur die Kategorie genannt. Das konkrete Gerät gilt erst als gebucht, wenn ein Mitarbeiter es in der Field App scannt.</td><td>Ein geplanter Kondensattrockner hat vor dem Scan keine Gerätenummer. Nach dem Scan des Etiketts ist genau dieses Gerät gebucht und für einen zweiten Einsatz gesperrt.</td></tr>
+        <tr><td class="id">LA-17</td><td>Die Einsatzplanung lässt sich nach Projekt, Bezirk, Kunde, Mitarbeiter und weiteren gleichartigen Merkmalen filtern.</td><td>Ein Filter auf einen Bezirk zeigt nur Einsätze von Objekten dieses Bezirks.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Baustelle, Belege, Post</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Anforderung</th><th>Abnahme</th></tr></thead>
+      <tbody>
+        <tr><td class="id">LA-18</td><td>Es gibt einen Arbeitsbericht für Brandschaden, Wasserschaden, Sanierung und Renovierung. Der zuständige Mitarbeiter füllt ihn auf der Baustelle aus, mit Fotoupload und einer Beschreibung zu den Fotos.</td><td>Ein Mitarbeiter erfasst in der Field App einen Bericht mit mindestens einem Foto und einer Bildbeschreibung.</td></tr>
+        <tr><td class="id">LA-19</td><td>Die im Arbeitsbericht eingetragenen Stunden fließen in die Stundenauswertungen.</td><td>Dieselbe Stunde erscheint im Bericht und in der Stundenauswertung des Projekts.</td></tr>
+        <tr><td class="id">LA-20</td><td>Die Auftragspositionen können in den Arbeitsbericht geladen werden. Jede Position kann auf erledigt, in Arbeit, offen oder Mängel gesetzt werden. Zu jeder Position sind eine Bemerkung und Fotos möglich.</td><td>Eine Auftragsposition wechselt auf Mängel, trägt eine Bemerkung und ein Foto. Die übrigen Positionen behalten ihren eigenen Status.</td></tr>
+        <tr><td class="id">LA-21</td><td>Der Arbeitsbericht kann als PDF ausgegeben werden.</td><td>Das PDF enthält Kopfdaten des Projekts, Positionen mit Status, Stunden, Fotos und Beschreibungen.</td></tr>
+        <tr><td class="id">LA-22</td><td>Die Trockenlegung ist mit dem Arbeitsbericht verknüpft. Daten der eingesetzten Geräte werden angezeigt und angedruckt.</td><td>Ein per Scan gebuchtes Gerät erscheint im Bericht am Bildschirm und im PDF.</td></tr>
+        <tr><td class="id">LA-23</td><td>In Angebot, Auftrag und Rechnung können Zwischensummen eingefügt werden.</td><td>Dieselbe Zwischensummenzeile erscheint in allen drei Belegarten und im jeweiligen PDF.</td></tr>
+        <tr><td class="id">LA-24</td><td>E-Mails können dem zugehörigen Projekt zugeordnet werden. Sie liegen im Projekt unter Dokumente in einem eigenen Ordner und sind dort sichtbar, zu öffnen, zu bearbeiten, weiterzuleiten und herunterzuladen.</td><td>Eine zugeordnete E-Mail liegt im Ordner E-Mail und lässt sich öffnen, inhaltlich ändern, weiterleiten und als Datei speichern.</td></tr>
+        <tr><td class="id">LA-25</td><td>Dokumente eines Projekts landen automatisch als Dateien im Dokumentenordner, jeweils im passenden Ordner.</td><td>Nach dem Erzeugen von Angebot, Auftrag, Rechnung und Arbeitsbericht liegt je eine Datei im zugehörigen Ordner.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Abwesenheit</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Anforderung</th><th>Abnahme</th></tr></thead>
+      <tbody>
+        <tr><td class="id">LA-26</td><td>Mitarbeiter stellen über die Field App einen Urlaubsantrag. Der Antrag geht an einen frei festlegbaren Empfänger, zum Beispiel Administrator oder Chef. Nach der Freigabe ist der Mitarbeiter in der Einsatzplanung für diesen Zeitraum gesperrt.</td><td>Ohne Freigabe bleibt der Mitarbeiter einplanbar. Nach Freigabe lässt sich in dem Zeitraum kein Einsatz für ihn anlegen.</td></tr>
+        <tr><td class="id">LA-27</td><td>Eine Krankmeldung sperrt den Mitarbeiter ab dem Versand in der Einsatzplanung. Die Sperre endet mit der Gesundmeldung. Maßgeblich ist das Datum „Arbeitsbeginn ab“.</td><td>Nach der Krankmeldung ist der Mitarbeiter gesperrt. Eine Gesundmeldung mit Arbeitsbeginn am 12. des Monats macht ihn ab diesem Tag wieder einplanbar.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.4 Rahmenbedingungen der Auftraggeberin</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Wunsch</th><th>Einordnung</th></tr></thead>
+      <tbody>
+        <tr><td class="id">LA-28</td><td>Betrieb auf einem eigenen Server, erreichbar über HTTPS, mit einer Schutzschicht vor dem Server.</td><td><span class="tag kann">Kann</span> Empfehlung, Buchung durch die Auftraggeberin</td></tr>
+        <tr><td class="id">LA-29</td><td>Sicherung der Daten, auch lokal auf NAS oder PC.</td><td><span class="tag muss">Muss</span> Einrichtung der Windows-Backup-App, ohne Aufpreis</td></tr>
+        <tr><td class="id">LA-30</td><td>Erreichbarkeit bei Betriebsproblemen und Hilfe zu fachlichen Fragen.</td><td><span class="tag kann">Kann</span> Optionaler Betrieb, siehe Kapitel 5</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="pflichten"><span class="nr">03</span>Pflichtenheft</h2>
+    <h3>3.1 Lösung</h3>
+    <p>CodeKreativ richtet eine MasterDesk-Pro-Instanz ein und erweitert sie um den Stammbaum, die Schadenprojekte, die Baustellenberichte, die Trockenlegung mit Scan-Buchung und die Abwesenheiten. Fertige Module bleiben im Produktstandard. Die Muss-Anforderungen LA-01 bis LA-27 und LA-29 werden individuell umgesetzt oder an den vorhandenen Produktkern angebunden.</p>
+
+    <h3>3.2 Lizenzumfang, Produktstandard</h3>
+    <p>Diese Module werden lizenziert und im jeweiligen Produktstand ausgeliefert. Sie werden für Sorglos24 nicht neu konstruiert.</p>
+    <table>
+      <thead><tr><th>Baustein</th><th>Lieferinhalt im Produktstandard</th><th>Bezug</th></tr></thead>
+      <tbody>
+        <tr><td>Handwerk-Paket</td><td>Hauptlizenz mit Dashboard, Kunden, Angeboten, Aufträgen, Rechnungen, Finanzen, Projekten, Artikeln, Lieferanten, Terminen und Benutzern. Enthalten sind außerdem Field App, Wartung, Einsatzplanung, Lieferscheine und E-Mail.</td><td>Plattform für LA-01 bis LA-27</td></tr>
+        <tr><td>Außendienst Pro</td><td>Einsatzzentrale mit Zuweisung, Priorität und Status. Technikerführung in der Field App.</td><td>Ergänzt die Einsatzplanung. Der Arbeitsbericht nach LA-18 ist die zusätzliche Branchenfunktion.</td></tr>
+        <tr><td>Helix KI</td><td>Assistent im ERP für Chat und Aktionen auf Belegen und Stammdaten. Volle Sprachleistung mit hinterlegtem API-Schlüssel.</td><td>Getrennt von der Dokumentensuche LA-14</td></tr>
+        <tr><td>Mahnungen</td><td>Mahnwesen des Produkts.</td><td>Lizenz, keine Sonderanpassung</td></tr>
+        <tr><td>Mobile Zeiterfassung</td><td>Zeiterfassung unterwegs, angebunden an die Stunden des Projekts.</td><td>LA-19 schreibt die Berichtsstunden in diese Auswertung</td></tr>
+        <tr><td>DATEV-Export</td><td>Übergabe im DATEV-kompatiblen EXTF-Format, mit Einstellungen für Berater- und Mandantennummer sowie SKR.</td><td>Keine DATEV-Zertifizierung</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.3 Individualleistung</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Umsetzung</th><th>Deckt ab</th></tr></thead>
+      <tbody>
+        <tr><td class="id">PF-01</td><td>Kunden erhalten eine Ebene: Genossenschaft, WEG oder Top. Eine WEG hängt an genau einer Genossenschaft, ein Top an genau einer WEG. Präfix, Adresse und Bezirk liegen am Datensatz. Der Bezirk der WEG speist den Einsatzfilter.</td><td>LA-01, LA-02, LA-17</td></tr>
+        <tr><td class="id">PF-02</td><td>Kontakte hängen an einer beliebigen Ebene. Die Art ist Ansprechpartner oder Mieter. Status aktiv oder inaktiv. Die Ansicht Inaktiv listet nur inaktive Kontakte. Auswahlfelder für neue Vorgänge zeigen aktive Kontakte. Bereits gedruckte und gespeicherte Dokumente behalten den Namen zum Zeitpunkt der Erstellung.</td><td>LA-03, LA-04</td></tr>
+        <tr><td class="id">PF-03</td><td>Die Projektanlage erzwingt die Art B, W, S oder R. Die Nummer lautet Kürzel-Jahr-laufende Nummer mit mindestens vier Stellen, je Art und Jahr getrennt, Beispiel B-2026-0001. Das Präfix aus dem Kundenstamm ist eine eigene Kennung und wird nicht in diese Nummer geschrieben.</td><td>LA-05, LA-06</td></tr>
+        <tr><td class="id">PF-04</td><td>Bei genau einem gewählten Top werden Name und Adresse aus Straße, Hausnummer, Top, PLZ und Ort vorgeschlagen. Bei mehreren Tops werden die Top-Bezeichnungen im Namen aneinandergereiht, die Adresse kommt von der gemeinsamen WEG. Beide Felder bleiben bis zum Speichern und danach editierbar. Zugeordnet werden Hauptkunde, WEG und Tops per Häkchen, ebenso mehrere Mitarbeiter. Die Mitarbeiterzuordnung ersetzt die Pflicht auf einen einzelnen Projektleiter.</td><td>LA-07, LA-08, LA-09, LA-10</td></tr>
+        <tr><td class="id">PF-05</td><td>Die Projektliste zeigt Nummer, Name, Kurzbeschreibung, Kunde und acht Meilenstein-Spalten. Jeder Meilenstein ist ein eigenes Häkchen und kann unabhängig von den anderen gesetzt oder zurückgenommen werden. Filter: Art, Kunde, Mitarbeiter, Freitext auf Nummer, Name und Kurzbeschreibung.</td><td>LA-11, LA-12, LA-13</td></tr>
+        <tr><td class="id">PF-06</td><td>Eine Suche indexiert Projektfelder, Notizen, Kundenstamm und den Text der Projektdateien, einschließlich PDF-Text. Treffer öffnen den Datensatz oder die Datei. Liegt ein API-Schlüssel vor, kann zu den Treffern eine ausformulierte Antwort erzeugt werden. Die Treffersuche selbst läuft über den Index und braucht den Schlüssel nicht. Den Verbrauch des Sprachdienstes trägt die Auftraggeberin.</td><td>LA-14</td></tr>
+        <tr><td class="id">PF-07</td><td>Geräte haben Kategorie, Bezeichnung und eindeutige Nummer. Ein Etikett als PDF enthält Nummer und QR-Code. Ein Einsatz am Projekt nennt zunächst nur die Kategorie und die Stückzahl. Der Scan dieses QR-Codes in der Field App, im Kontext des Projekts, bucht das konkrete freie Gerät. Ein gebuchtes Gerät kann nicht gleichzeitig einem zweiten Einsatz zugeordnet werden. Die Rückgabe in der Field App oder im Büro hebt die Buchung auf.</td><td>LA-15, LA-16</td></tr>
+        <tr><td class="id">PF-08</td><td>Die Einsatzplanung filtert nach Projekt, Bezirk, Kunde und Mitarbeiter.</td><td>LA-17</td></tr>
+        <tr><td class="id">PF-09</td><td>Der Arbeitsbericht in der Field App gehört zu einem Projekt und einem Mitarbeiter. Er enthält allgemeine Fotos mit Beschreibung, Stunden und die Positionen des zugehörigen Auftrags. Jede Position hat den Status offen, in Arbeit, erledigt oder Mängel, dazu Bemerkung und eigene Fotos. Stunden werden als Zeitbuchung am Projekt gespeichert und erscheinen in der Stundenauswertung. Gebuchte Trockengeräte des Projekts stehen im Bericht und im PDF.</td><td>LA-18, LA-19, LA-20, LA-21, LA-22</td></tr>
+        <tr><td class="id">PF-10</td><td>Angebot, Auftrag und Rechnung erhalten eine einfügbare Zeile Zwischensumme. Sie summiert die davorliegenden Preiszeilen des aktuellen Blocks und erscheint im PDF. Die Summe des gesamten Belegs bleibt davon unberührt.</td><td>LA-23</td></tr>
+        <tr><td class="id">PF-11</td><td>Eine E-Mail kann einem Projekt zugeordnet werden und liegt dann im Ordner E-Mail der Projektdokumente. Öffnen, Bearbeiten des Inhalts, Weiterleiten und Download sind möglich. Beim Erzeugen des PDFs von Angebot, Auftrag, Rechnung und Arbeitsbericht wird eine Kopie automatisch im passenden Ordner abgelegt: Angebote, Aufträge, Rechnungen, Arbeitsberichte.</td><td>LA-24, LA-25</td></tr>
+        <tr><td class="id">PF-12</td><td>In der Field App gibt es Urlaubsantrag, Krankmeldung und Gesundmeldung. In den Einstellungen wird der Empfänger festgelegt, Benutzer oder Rolle. Urlaub sperrt die Einsatzplanung erst nach Freigabe und nur im beantragten Zeitraum. Eine abgelehnte Anfrage sperrt nicht. Die Krankmeldung sperrt ab dem gemeldeten Beginn im Moment des Versands. Die Gesundmeldung trägt das Datum Arbeitsbeginn ab. Ab diesem Datum ist der Mitarbeiter wieder einplanbar.</td><td>LA-26, LA-27</td></tr>
+        <tr><td class="id">PF-13</td><td>Die Windows-Backup-App wird für eine Sicherung auf ein lokales NAS oder einen PC eingerichtet. Zusätzliche Wege, die die Auftraggeberin selbst buchen kann: nächtlicher Abzug von Datenbank und Dateien auf einen externen Speicher, oder Plesk-Backup ab 10 € je Monat mit Ziel außerhalb derselben SSD.</td><td>LA-29</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.4 Ablauf Trockenlegung</h3>
+    <ol class="steps">
+      <li>Im Büro wird am Projekt ein Bedarf angelegt, nur mit Kategorie und Anzahl, zum Beispiel zwei Kondensattrockner.</li>
+      <li>Das Lageretikett des physischen Geräts wird einmalig gedruckt.</li>
+      <li>Der Mitarbeiter scannt auf der Baustelle den QR-Code in der Field App am richtigen Projekt.</li>
+      <li>Das System prüft, dass das Gerät frei und von der geforderten Kategorie ist, und setzt es auf gebucht.</li>
+      <li>Arbeitsbericht und PDF zeigen Nummer, Kategorie und Einsatzzeitraum.</li>
+      <li>Nach der Rückgabe wird das Gerät wieder frei.</li>
+    </ol>
+
+    <h3>3.5 Ablauf Abwesenheit</h3>
+    <ol class="steps">
+      <li>Der Mitarbeiter sendet Urlaub oder Krankmeldung aus der Field App.</li>
+      <li>Der konfigurierte Empfänger erhält den Vorgang.</li>
+      <li>Urlaub wird freigegeben oder abgelehnt. Nur die Freigabe schreibt die Sperre in die Einsatzplanung.</li>
+      <li>Die Krankmeldung schreibt die Sperre sofort.</li>
+      <li>Die Gesundmeldung mit Arbeitsbeginn ab beendet die Sperre zu diesem Datum.</li>
+    </ol>
+
+    <h3>3.6 Oberflächen</h3>
+    <table>
+      <thead><tr><th>Ort</th><th>Was dazukommt</th></tr></thead>
+      <tbody>
+        <tr><td>Kundenstamm</td><td>Baum Genossenschaft, WEG, Top. Präfix. Kontakte. Schalter Inaktiv und Liste Inaktiv.</td></tr>
+        <tr><td>Projekt anlegen</td><td>Art, automatische Nummer, Namens- und Adressvorschlag, Häkchen für Kunde und Mitarbeiter.</td></tr>
+        <tr><td>Projektliste</td><td>Kurzbeschreibung, acht Meilenstein-Spalten, Filter, Einstieg in die Suche.</td></tr>
+        <tr><td>Einsatzplanung</td><td>Filter Projekt, Bezirk, Kunde, Mitarbeiter. Gesperrte Mitarbeiter sind im Zeitraum nicht zuweisbar.</td></tr>
+        <tr><td>Belege</td><td>Zeilentyp Zwischensumme in Angebot, Auftrag und Rechnung.</td></tr>
+        <tr><td>Projektdokumente</td><td>Ordner Angebote, Aufträge, Rechnungen, Arbeitsberichte, E-Mail. Automatische Ablage und Mailfunktionen.</td></tr>
+        <tr><td>Trockenlegung</td><td>Kategorien, Geräte, Etikett, Bedarfszeile, Buchungsstatus.</td></tr>
+        <tr><td>Field App</td><td>Arbeitsbericht, Fotos, Stunden, Positionshäkchen, QR-Scan, Urlaub, Krankmeldung, Gesundmeldung, Geräterückgabe.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.7 Einrichtung</h3>
+    <p>CodeKreativ installiert die Instanz mit PHP, Datenbank, HTTPS und einem Administrator. Kalkuliert sind 6 Stunden. Inbetriebnahme, Einweisung und Datenimport sind mit 16 Stunden kalkuliert. Üblich sind 8 bis 24 Stunden, abhängig von der vorhandenen Datenlage. Abgerechnet werden die tatsächlichen Stunden dieses Blocks. Die Auftraggeberin liefert exportierbare Stammdaten, eine Ansprechperson und den Zugang zum Server, den sie selbst beauftragt hat.</p>
+
+    <h3>3.8 Nicht enthalten</h3>
+    <table>
+      <thead><tr><th>Thema</th><th>Grenze</th></tr></thead>
+      <tbody>
+        <tr><td>Server und WAF</td><td>World4You und Cloudflare werden von der Auftraggeberin gebucht und bezahlt. CodeKreativ verkauft diese Infrastruktur nicht.</td></tr>
+        <tr><td>Dedicated- oder Managed-Server</td><td>Im World4You-Shop zum Stand 7. Oktober 2026 nicht angeboten. Die Empfehlung bleibt der Linux vServer M.</td></tr>
+        <tr><td>Hardware</td><td>Etikettendrucker, NAS, PCs und Smartphones stellt die Auftraggeberin.</td></tr>
+        <tr><td>Sprachmodell</td><td>API-Verbrauch für Helix und für ausformulierte Suchantworten trägt die Auftraggeberin.</td></tr>
+        <tr><td>DATEV-Gütesiegel</td><td>Der Export ist EXTF-kompatibel im Sinne des Produktmoduls und trägt keine DATEV-Zertifizierung.</td></tr>
+        <tr><td>Laufender Support</td><td>Nur wenn die optionalen Positionen 11 bis 13 beauftragt werden. Sonst Einzelabruf nach Aufwand.</td></tr>
+        <tr><td>Weitere Branchenfunktionen</td><td>Alles, was in LA-01 bis LA-27 und PF-01 bis PF-13 nicht steht, ist ein Änderungswunsch und wird getrennt angeboten.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.9 Infrastruktur-Empfehlung</h3>
+    <p>Stand 7. Oktober 2026 verkauft World4You Linux- und Windows-vServer zur Selbstverwaltung und keine eigene WAF. Für MasterDesk wird ein Linux vServer M mit 4 vCPU, 8 GB Arbeitsspeicher und 240 GB SSD empfohlen, davor Cloudflare Pro.</p>
+    <table>
+      <thead><tr><th>Position</th><th>Leistungsbild</th><th>Richtpreis netto, 12 Monate</th></tr></thead>
+      <tbody>
+        <tr><td>14</td><td>World4You Linux vServer M, self-managed. Nach den Aktionsmonaten regulär 27 € brutto je Monat beim Hoster. Nicht in der Angebotssumme.</td><td>12 × 22,50 € = 270,00 €</td></tr>
+        <tr><td>15</td><td>Cloudflare Pro, jährlich 20 USD, Euro-Richtwert 17,90 € je Monat nach EZB-Kurs vom 7. Oktober 2026. Nicht in der Angebotssumme.</td><td>12 × 17,90 € = 214,80 €</td></tr>
+      </tbody>
+    </table>
+    <p>Der Euro-Betrag von Cloudflare ist ein Kursrichtwert. CodeKreativ installiert MasterDesk auf dem von der Auftraggeberin bereitgestellten Server.</p>
+
+    <h2 id="abnahme"><span class="nr">04</span>Abnahme</h2>
+    <p>Die Abnahme erfolgt an einer eingerichteten Instanz mit einem durchgängigen Testfall: eine Genossenschaft, eine WEG mit Bezirk, zwei Tops, ein inaktiver Mieter, ein Projekt der Art W mit zwei Tops und zwei Mitarbeitern, ein Auftrag mit drei Positionen, ein Kondensattrockner mit Scan, ein Arbeitsbericht mit Foto, Stunde und Mängelstatus, eine Zwischensumme, eine zugeordnete E-Mail, ein freigegebener Urlaub und eine Krankmeldung mit Gesundmeldung.</p>
+    <table>
+      <thead><tr><th>Prüfpunkt</th><th>Erwartetes Ergebnis</th></tr></thead>
+      <tbody>
+        <tr><td>Stammbaum und Präfix</td><td>LA-01 und LA-02 erfüllt, Kontakte auf allen drei Ebenen</td></tr>
+        <tr><td>Inaktiver Mieter</td><td>Liste Inaktiv gefüllt, Name auf dem alten Dokument sichtbar, in der Neuauswahl nicht mehr angeboten</td></tr>
+        <tr><td>Projektnummer und Name</td><td>Nummer im Schema W-Jahr-Laufnummer, Name und Adresse vorgeschlagen und geändert gespeichert</td></tr>
+        <tr><td>Meilensteine</td><td>Mindestens zwei Häkchen gleichzeitig in der Liste sichtbar, Kurzbeschreibung in der Zeile</td></tr>
+        <tr><td>Suche</td><td>Treffer aus Beschreibung und aus einer PDF-Datei</td></tr>
+        <tr><td>Gerät</td><td>Vor dem Scan nur die Kategorie, nach dem Scan die Nummer, zweiter Scan auf ein anderes Projekt wird abgewiesen</td></tr>
+        <tr><td>Bericht</td><td>PDF mit Position Mängel, Foto, Stunde und Gerät. Stunde in der Auswertung</td></tr>
+        <tr><td>Beleg und Mail</td><td>Zwischensumme im Angebots-PDF. Mail im Ordner E-Mail, weiterleitbar. PDFs in den Fachordnern</td></tr>
+        <tr><td>Abwesenheit</td><td>Urlaub sperrt erst nach Freigabe. Krankmeldung sperrt sofort. Arbeitsbeginn ab hebt die Sperre an diesem Tag</td></tr>
+        <tr><td>Einsatzfilter</td><td>Filter Bezirk und Mitarbeiter grenzen die Planung ein. Gesperrte Person ist nicht zuweisbar</td></tr>
+      </tbody>
+    </table>
+    <p>Die Abnahme gilt als erfolgt, wenn die Prüfpunkte erfolgreich sind oder die Auftraggeberin Abweichungen schriftlich als hinnehmbar erklärt. Offene Muss-Punkte bleiben bis zur Nachbesserung abnahmefähig. Die Frist zur Rückmeldung der Auftraggeberin beträgt 10 Werktage nach Bereitstellung der Testinstanz. Ohne Rückmeldung gilt die Abnahme mit Ablauf dieser Frist für die vorgeführten Prüfpunkte als erteilt.</p>
+
+    <h2 id="kommerziell"><span class="nr">05</span>Kommerzieller Rahmen</h2>
+    <p>Dieser Abschnitt entspricht Angebot AN-2026-0004. Alle Beträge sind netto. Es wird keine Mehrwertsteuer berechnet. Die Angebotssumme enthält die Softwarelizenzen, die Implementierungspauschale und die Einrichtung.</p>
+    <table>
+      <thead><tr><th>Pos.</th><th>Leistung</th><th>Gesamt netto</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Handwerk-Paket</td><td>2.990,00 €</td></tr>
+        <tr><td>2</td><td>Außendienst Pro</td><td>699,00 €</td></tr>
+        <tr><td>3</td><td>Helix KI</td><td>499,00 €</td></tr>
+        <tr><td>4</td><td>Mahnungen</td><td>249,17 €</td></tr>
+        <tr><td>5</td><td>Mobile Zeiterfassung</td><td>299,00 €</td></tr>
+        <tr><td>6</td><td>DATEV-Export</td><td>499,00 €</td></tr>
+        <tr><td>7</td><td>Neuimplementierung PF-01 bis PF-13, eine Pauschale</td><td>2.500,00 €</td></tr>
+        <tr><td>8</td><td>Installation, 6 Stunden zu 120,00 €</td><td>720,00 €</td></tr>
+        <tr><td>9</td><td>Inbetriebnahme und Datenimport, kalkuliert 16 Stunden zu 120,00 €, Abrechnung nach Aufwand</td><td>1.920,00 €</td></tr>
+        <tr><td>10</td><td>Lokales Backup auf NAS oder PC</td><td>0,00 €</td></tr>
+        <tr><td></td><td>Angebotssumme netto, MwSt. 0,00 €</td><td>10.375,17 €</td></tr>
+      </tbody>
+    </table>
+    <h3>Optionaler Betrieb, 12 Monate</h3>
+    <table>
+      <thead><tr><th>Pos.</th><th>Leistung</th><th>Gesamt netto</th></tr></thead>
+      <tbody>
+        <tr><td>11</td><td>Betriebsreaktion Mo–Fr 7–17 Uhr, erste Rückmeldung innerhalb von 30 Minuten, Updates und Upgrades enthalten. Die 30 Minuten sind die Rückmeldung, nicht die Wiederherstellung. Störungen bei World4You folgen dem SLA des Hosters. Planungswert zwei bis drei Einspielungen pro Jahr im Wartungsfenster, ohne festes Releaseversprechen. Nicht in der Angebotssumme.</td><td>2.880,00 €</td></tr>
+        <tr><td>12</td><td>Fachfragen zum Stundensatz 120,00 €, nach Abruf. Kein fixer Auftragswert. Nicht in der Angebotssumme.</td><td>120,00 €</td></tr>
+        <tr><td>13</td><td>Stundenkontingent, 4 Stunden je Monat, 48 Stunden im Jahr. Nicht in der Angebotssumme.</td><td>5.760,00 €</td></tr>
+      </tbody>
+    </table>
+    <p>Die Positionen 11 bis 13 sind optional und stehen nicht in den 10.375,17 €. Ohne Beauftragung besteht kein Supportvertrag. Die Positionen 14 bis 16 sind eine Empfehlung zum Selbstbuchen und stehen ebenfalls nicht auf der Rechnung von CodeKreativ.</p>
+
+    <h2 id="glossar"><span class="nr">06</span>Glossar</h2>
+    <table>
+      <thead><tr><th>Begriff</th><th>Bedeutung in diesem Dokument</th></tr></thead>
+      <tbody>
+        <tr><td>Genossenschaft</td><td>Oberster Kunde, zum Beispiel eine Wohnungsgenossenschaft.</td></tr>
+        <tr><td>WEG</td><td>Wohnungseigentumsgemeinschaft, hier die Objektadresse unter der Genossenschaft.</td></tr>
+        <tr><td>Top</td><td>Einzelne Einheit im Haus, mit eigener Adressergänzung und eigenen Kontakten.</td></tr>
+        <tr><td>Präfix</td><td>Kurzkennzeichen am Kunden, an der WEG oder am Top. Unabhängig von der Projektnummer.</td></tr>
+        <tr><td>Meilenstein</td><td>Eines von acht Häkchen in der Projektliste. Mehrere können gleichzeitig gesetzt sein.</td></tr>
+        <tr><td>Field App</td><td>Ansicht für Mitarbeiter auf der Baustelle, Bestandteil des Handwerk-Pakets.</td></tr>
+        <tr><td>Buchung</td><td>Verbindung eines konkreten Geräts mit einem Projekt, ausgelöst durch den QR-Scan.</td></tr>
+        <tr><td>Arbeitsbeginn ab</td><td>Datum der Gesundmeldung, ab dem die Einsatzsperre endet.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="foot">
+      <div>
+        <img src="codekreativ-logo.png" alt="codekreativ"/>
+        <div>CodeKreativ e.U. · Schubertgasse 6c · 3435 Erpersdorf · office@codekreativ.at · +43 660 490 19 08</div>
+      </div>
+      <div>AN-2026-0004 · CK-SOR24-LHPH-001 · Version 1.1</div>
+    </div>
+  </article>
+</div>
+<script>if (location.search.indexOf("pdf=1") !== -1) document.documentElement.classList.add("pdf");</script>
+</body>
+</html>

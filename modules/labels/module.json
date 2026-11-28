@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "labels",
+    "permission_key":  "labels",
+    "description":  "Artikeletiketten fuer MasterDesk Pro",
+    "name":  "Artikeletiketten",
+    "bundled":  true
+}

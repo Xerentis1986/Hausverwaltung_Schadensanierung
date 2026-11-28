@@ -1,0 +1,155 @@
+/* Mehrlager – Slate-Akzent im ERP-Lagerkontext */
+:root {
+    --ml-accent: #475569;
+    --ml-accent-dark: #334155;
+    --ml-accent-soft: #f1f5f9;
+    --ml-border: #cbd5e1;
+    --ml-ok: #0f766e;
+}
+
+.mehrlager-module .mehrlager-main {
+    max-width: 1280px;
+}
+
+.mehrlager-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.mehrlager-page-header h1 {
+    color: var(--ml-accent-dark);
+    margin: 0;
+}
+
+.mehrlager-lead {
+    margin: 4px 0 0;
+    max-width: 42rem;
+}
+
+.mehrlager-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mehrlager-subnav a {
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--ml-accent-dark);
+    background: var(--ml-accent-soft);
+    border: 1px solid var(--ml-border);
+    font-weight: 600;
+}
+
+.mehrlager-subnav a.is-active,
+.mehrlager-subnav a:hover {
+    background: var(--ml-accent);
+    border-color: var(--ml-accent);
+    color: #fff;
+}
+
+.mehrlager-module .btn-primary,
+.mehrlager-module .btn.btn-primary {
+    background: var(--ml-accent) !important;
+    border-color: var(--ml-accent) !important;
+    color: #fff !important;
+}
+
+.mehrlager-module .btn-primary:hover {
+    background: var(--ml-accent-dark) !important;
+    border-color: var(--ml-accent-dark) !important;
+}
+
+.mehrlager-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.mehrlager-card {
+    background: #fff;
+    border: 1px solid var(--ml-border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(51, 65, 85, 0.05);
+}
+
+.mehrlager-card h2,
+.mehrlager-card h3 {
+    margin: 0 0 12px;
+    color: var(--ml-accent-dark);
+    font-size: 1.1rem;
+}
+
+.mehrlager-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.mehrlager-card-head h2 {
+    margin: 0;
+}
+
+.mehrlager-form-inline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    align-items: end;
+    margin-top: 12px;
+}
+
+.mehrlager-form-inline label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9rem;
+}
+
+.mehrlager-form-inline input[type="text"],
+.mehrlager-form-inline input[type="number"],
+.mehrlager-form-inline select,
+.mehrlager-form-inline textarea {
+    padding: 8px 10px;
+    border: 1px solid var(--ml-border);
+    border-radius: 6px;
+}
+
+.mehrlager-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--ml-accent-soft);
+    color: var(--ml-accent-dark);
+}
+
+.mehrlager-badge.is-posted {
+    background: #ccfbf1;
+    color: var(--ml-ok);
+}
+
+.mehrlager-badge.is-draft {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.mehrlager-stock-panel {
+    border-left: 3px solid var(--ml-accent);
+    padding-left: 12px;
+}
+
+.mehrlager-stock-panel table {
+    margin-top: 8px;
+}

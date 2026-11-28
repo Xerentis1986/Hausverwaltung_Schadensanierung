@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "crm_suite",
+    "permission_key":  "crm_suite",
+    "description":  "CRM-Suite fuer MasterDesk Pro",
+    "name":  "CRM-Suite",
+    "bundled":  true
+}

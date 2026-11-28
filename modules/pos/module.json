@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "pos",
+    "permission_key":  "pos",
+    "description":  "Registrierkasse fuer MasterDesk Pro",
+    "name":  "Registrierkasse",
+    "bundled":  true
+}

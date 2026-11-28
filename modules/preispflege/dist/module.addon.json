@@ -1,0 +1,20 @@
+{
+  "slug": "preispflege",
+  "name": "Preispflege",
+  "version": "1.0.0",
+  "description": "Massenhafte EK-/VK-Anpassungen mit Filtern, Vorschau, Audit und Rueckgaengig",
+  "permission_key": "preispflege",
+  "bundled": false,
+  "license_product": "MasterDeskPro-Preispflege",
+  "price_eur": 499,
+  "price_label": "499 EUR einmalig",
+  "trial_days": 14,
+  "menu": {
+    "placement": "main",
+    "label": "Preispflege",
+    "icon": "PP",
+    "route": "modules/addons/preispflege/index.php",
+    "order": 55,
+    "admin_only": false
+  }
+}

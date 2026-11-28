@@ -1,0 +1,38 @@
+/*
+  Quellwerk – eigenes Webshop-Design (Vorlage)
+  --------------------------------------------
+  1. Datei umbenennen, z. B. mein-design.css
+  2. Überall "mein-design" durch Ihren Slug ersetzen (nur a-z, 0-9, Bindestrich)
+  3. Unter Website / CMS → Eigene Designs hochladen
+  4. Design auf der CMS-Übersicht aktivieren
+
+  Sie gestalten die bestehenden Shop-Klassen (.ws-header, .ws-card, .ws-btn …).
+  Der HTML-Aufbau bleibt gleich.
+*/
+html[data-ws-skin="mein-design"] {
+  --void: #f7f5f0;
+  --copper: #0b6e8a;
+  --ink: #172025;
+  --font: "Source Sans 3", Arial, sans-serif;
+  --display: "Syne", sans-serif;
+}
+html[data-ws-skin="mein-design"] body {
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--font);
+}
+html[data-ws-skin="mein-design"] .ws-atmosphere { display: none; }
+html[data-ws-skin="mein-design"] .ws-header__inner {
+  background: #fff;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 3px solid var(--copper);
+}
+html[data-ws-skin="mein-design"] .ws-btn--primary {
+  background: var(--copper);
+  color: #fff !important;
+}
+html[data-ws-skin="mein-design"] .ws-card {
+  background: #fff;
+  border-radius: 12px;
+}

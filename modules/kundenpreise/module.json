@@ -1,0 +1,9 @@
+{
+  "slug": "kundenpreise",
+  "name": "Kundenpreislisten & Konditionen",
+  "version": "1.0.0",
+  "description": "Kundenspezifische Preislisten mit Staffeln und Gültigkeit",
+  "permission_key": "kundenpreise",
+  "bundled": true,
+  "menu": {"placement": "none", "label": "Kundenpreise", "route": "modules/kundenpreise/index.php", "order": 92}
+}

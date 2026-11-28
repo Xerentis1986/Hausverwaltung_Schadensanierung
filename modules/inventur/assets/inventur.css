@@ -1,0 +1,317 @@
+/* Inventur-Modul – Petrol/Teal Akzent */
+:root {
+    --inv-accent: #0f766e;
+    --inv-accent-dark: #0d5f59;
+    --inv-accent-soft: #ccfbf1;
+    --inv-accent-mid: #14b8a6;
+    --inv-warn: #c2410c;
+    --inv-ok: #047857;
+    --inv-border: #d1e5e2;
+    --inv-bg: #f3faf9;
+}
+
+.inventur-module .inventur-main {
+    max-width: 1280px;
+}
+
+.inventur-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.inventur-page-header h1 {
+    color: var(--inv-accent-dark);
+    margin: 0;
+}
+
+.inventur-subnav {
+    display: flex;
+    gap: 8px;
+}
+
+.inventur-subnav a {
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--inv-accent-dark);
+    background: var(--inv-bg);
+    border: 1px solid var(--inv-border);
+    font-weight: 600;
+}
+
+.inventur-subnav a.is-active,
+.inventur-subnav a:hover {
+    background: var(--inv-accent);
+    border-color: var(--inv-accent);
+    color: #fff;
+}
+
+.inventur-btn-primary,
+.inventur-module .btn.inventur-btn-primary,
+.inventur-module .btn-primary.inventur-btn-primary {
+    background: var(--inv-accent) !important;
+    border-color: var(--inv-accent) !important;
+    color: #fff !important;
+}
+
+.inventur-btn-primary:hover,
+.inventur-module .btn.inventur-btn-primary:hover {
+    background: var(--inv-accent-dark) !important;
+    border-color: var(--inv-accent-dark) !important;
+}
+
+.inventur-trial-banner a {
+    color: var(--inv-accent-dark);
+    font-weight: 600;
+}
+
+.inventur-card {
+    background: #fff;
+    border: 1px solid var(--inv-border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(15, 118, 110, 0.04);
+}
+
+.inventur-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.inventur-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.inventur-filters input,
+.inventur-filters select,
+.inventur-form input,
+.inventur-form select,
+.inventur-form textarea,
+.inventur-scan-form input,
+.inventur-scan-form select {
+    padding: 9px 11px;
+    border: 1px solid #c5d5d2;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.inventur-table th {
+    background: var(--inv-bg);
+    color: var(--inv-accent-dark);
+}
+
+.inventur-table td.num,
+.inventur-table th.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.inventur-actions {
+    white-space: nowrap;
+}
+
+.inventur-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.inventur-status--draft { background: #e5e7eb; color: #374151; }
+.inventur-status--running { background: var(--inv-accent-soft); color: var(--inv-accent-dark); }
+.inventur-status--completed { background: #d1fae5; color: var(--inv-ok); }
+.inventur-status--cancelled { background: #fee2e2; color: #991b1b; }
+
+.inventur-progress {
+    height: 8px;
+    background: #e5efed;
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 80px;
+}
+
+.inventur-progress--lg {
+    height: 12px;
+    margin-bottom: 6px;
+}
+
+.inventur-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--inv-accent), var(--inv-accent-mid));
+    border-radius: inherit;
+    transition: width .25s ease;
+}
+
+.inventur-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+}
+
+.inventur-meta-label {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 2px;
+}
+
+.inventur-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.inventur-form .form-group {
+    margin-bottom: 14px;
+}
+
+.inventur-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.inventur-type-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.inventur-radio {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px;
+    border: 1px solid var(--inv-border);
+    border-radius: 10px;
+    cursor: pointer;
+    background: var(--inv-bg);
+}
+
+.inventur-radio input { margin-top: 4px; }
+.inventur-radio small { display: block; color: #64748b; font-weight: 400; }
+
+.inventur-partial-filters {
+    border: 1px dashed var(--inv-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+
+.inventur-partial-filters[data-disabled="1"] {
+    opacity: .55;
+    pointer-events: none;
+}
+
+.inventur-check {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+.inventur-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.inventur-row--diff { background: #fff7ed; }
+.inventur-row--ok { background: #f0fdf9; }
+
+.inventur-count-form {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.inventur-qty-input {
+    width: 78px;
+    padding: 6px 8px;
+    border: 1px solid #c5d5d2;
+    border-radius: 6px;
+}
+
+.inventur-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.inventur-badge--ok {
+    background: #d1fae5;
+    color: var(--inv-ok);
+}
+
+.inventur-audit summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--inv-accent-dark);
+    margin-bottom: 10px;
+}
+
+.inventur-scan-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 420px) 1fr;
+    gap: 16px;
+}
+
+.inventur-scan-feedback {
+    margin-top: 12px;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--inv-bg);
+    border: 1px solid var(--inv-border);
+}
+
+.inventur-scan-feedback.is-ok {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: var(--inv-ok);
+}
+
+.inventur-scan-feedback.is-error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.inventur-scan-log-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.inventur-scan-log-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eef2f5;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .inventur-scan-layout,
+    .inventur-form .form-row,
+    .inventur-type-toggle {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de" data-ws-skin="trade">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Quellwerk Installationen</title>
+  <meta name="description" content="Quellwerk Installationen GmbH, Tulln – Heizung, Sanitär und Poolbau. Fachbetrieb mit eigenem Webshop." />
+  <meta name="theme-color" content="#102227" />
+  <link rel="icon" href="images/quellwerk-logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&family=DM+Sans:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@380;500;600;700&family=Source+Sans+3:wght@400;600;700&family=Syne:wght@600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-showroom.css" />
+  <link rel="stylesheet" href="styles-classic.css" />
+  <link rel="stylesheet" href="styles-playful.css" />
+  <link rel="stylesheet" href="styles-trade.css" />
+  <link rel="stylesheet" href="styles-flare.css" />
+</head>
+<body>
+  <div class="ws-atmosphere" aria-hidden="true">
+    <div class="ws-caustic"></div>
+    <div class="ws-ember"></div>
+    <div class="ws-grain"></div>
+  </div>
+  <div class="ws-shell">
+    <header class="ws-header" id="ws-header">
+      <div class="ws-header__inner">
+        <a href="#/" class="ws-logo" data-nav="/" id="ws-logo-link">
+          <img src="images/quellwerk-logo.svg" alt="Quellwerk Installationen" id="ws-logo-img" />
+          <span class="ws-logo__mark" id="ws-logo-mark">Quellwerk</span>
+        </a>
+        <button type="button" class="ws-nav-toggle" id="ws-nav-toggle" aria-label="Menü" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="ws-nav" id="ws-nav" aria-label="Hauptnavigation">
+          <div class="ws-nav__cms" id="ws-nav-cms"></div>
+          <div class="ws-nav__shop">
+            <a href="#/" data-nav="/" id="ws-nav-shop">Sortiment</a>
+            <a href="#/warenkorb" data-nav="/warenkorb" id="ws-nav-cart" class="ws-nav__cart">
+              Korb <span class="ws-badge" id="ws-cart-badge" hidden>0</span>
+            </a>
+            <a href="#/konto" data-nav="/konto" id="ws-nav-account" hidden>Konto</a>
+            <a href="#/anmelden" data-nav="/anmelden" id="ws-nav-login">Anmelden</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main class="ws-main" id="app">
+      <p class="ws-loading">Shop wird geladen…</p>
+    </main>
+    <footer class="ws-footer" id="ws-footer">
+      <div class="ws-footer__inner" id="ws-footer-inner">
+        <p><strong id="ws-footer-name">Quellwerk Installationen GmbH</strong></p>
+        <p class="ws-footer__links">
+          <a href="mailto:office@quellwerk.at">office@quellwerk.at</a>
+          · <a href="tel:+43227264180">+43 2272 641 80</a>
+        </p>
+        <p class="ws-footer__copy">© 2026 Quellwerk Installationen GmbH · Unverbindliche Demo</p>
+      </div>
+    </footer>
+  </div>
+  <div class="ws-toast" id="ws-toast" hidden></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

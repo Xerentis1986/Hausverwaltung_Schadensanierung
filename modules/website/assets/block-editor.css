@@ -1,0 +1,131 @@
+.cms-block-editor {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fafafa;
+  padding: 12px;
+}
+
+.cms-block-editor__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cms-block-editor__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 48px;
+}
+
+.cms-block-editor__empty {
+  color: #888;
+  font-size: 0.9rem;
+  padding: 16px;
+  text-align: center;
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.cms-block-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cms-block-card.is-dragging {
+  opacity: 0.55;
+}
+
+.cms-block-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f0f4f8;
+  border-bottom: 1px solid #e5e7eb;
+  cursor: grab;
+}
+
+.cms-block-card__type {
+  font-weight: 600;
+  font-size: 0.85rem;
+  flex: 1;
+}
+
+.cms-block-card__actions {
+  display: flex;
+  gap: 4px;
+}
+
+.cms-block-card__body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cms-block-card__body label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cms-block-card__body input,
+.cms-block-card__body textarea,
+.cms-block-card__body select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.cms-block-card__body textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.cms-block-faq-item {
+  border: 1px solid #eee;
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 8px;
+  background: #fafafa;
+}
+
+.cms-block-gallery-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cms-block-gallery-thumbs img {
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.cms-block-editor__advanced {
+  margin-top: 10px;
+}
+
+.cms-block-editor__advanced summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.cms-block-editor__json {
+  width: 100%;
+  font-family: monospace;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}

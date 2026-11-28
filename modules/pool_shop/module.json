@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "pool_shop",
+    "permission_key":  "pool_shop",
+    "description":  "Online-Shop fuer MasterDesk Pro",
+    "name":  "Online-Shop",
+    "bundled":  true
+}

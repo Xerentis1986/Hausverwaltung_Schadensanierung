@@ -1,0 +1,877 @@
+/* HelloCash POS – Layout & Farben angelehnt an hellocash.at */
+:root {
+    --hc-navy: #1a2433;
+    --hc-navy-light: #243044;
+    --hc-blue: #29abe2;
+    --hc-blue-dark: #1e8fc4;
+    --hc-blue-darker: #1578a8;
+    --hc-blue-light: #d9eef8;
+    --hc-blue-tile: #b8e0f4;
+    --hc-gray: #6b7280;
+    --hc-gray-light: #eef1f4;
+    --hc-border: #d8dee6;
+    --hc-bg: #f3f5f7;
+    --hc-white: #ffffff;
+    --hc-danger: #e53935;
+    --hc-green: #8bc53f;
+    --hc-green-dark: #6da826;
+}
+
+/* Lizenzseite (grünes helloCash-Branding) */
+.pos-license-page .main-content {
+    max-width: 960px;
+}
+
+.pos-license-wrap {
+    margin: 0 auto;
+}
+
+.pos-license-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, var(--hc-green) 0%, var(--hc-green-dark) 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+}
+
+.pos-license-brand .pos-brand-hello {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+}
+
+.pos-license-brand .pos-brand-cash {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.pos-license-brand small {
+    display: block;
+    margin-top: 4px;
+    opacity: 0.92;
+    font-size: 0.95rem;
+}
+
+.pos-license-price-value {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.pos-license-price-note {
+    font-size: 0.9rem;
+    opacity: 0.92;
+}
+
+.pos-license-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.pos-license-card {
+    background: var(--hc-white);
+    border: 1px solid var(--hc-border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.pos-license-card h3 {
+    margin-top: 0;
+}
+
+.pos-license-list {
+    margin: 12px 0 16px;
+    padding-left: 18px;
+    color: var(--hc-gray);
+}
+
+.pos-license-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pos-btn-green {
+    background: var(--hc-green) !important;
+    border-color: var(--hc-green-dark) !important;
+    color: #fff !important;
+}
+
+.pos-btn-green:hover {
+    background: var(--hc-green-dark) !important;
+}
+
+.pos-btn-lg {
+    padding: 12px 20px !important;
+    font-size: 1rem !important;
+}
+
+/* Vollbild-Kasse */
+.hc-pos-body {
+    margin: 0;
+    background: var(--hc-bg);
+    font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    color: #1f2937;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.hc-pos-app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.hc-pos-trial-banner {
+    background: #fff7ed;
+    border-bottom: 1px solid #fed7aa;
+    color: #9a3412;
+    padding: 8px 16px;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+}
+
+.hc-pos-trial-banner a {
+    color: #c2410c;
+    font-weight: 600;
+}
+
+.hc-pos-message {
+    margin: 8px 16px 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+}
+
+.hc-pos-message.is-success {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    color: #2e7d32;
+}
+
+.hc-pos-message.is-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+/* 3-Spalten-Layout wie helloCash */
+.hc-pos-shell {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 220px minmax(340px, 420px) 1fr;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.hc-pos-sidebar {
+    background: var(--hc-navy);
+    color: rgba(255, 255, 255, 0.88);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: auto;
+}
+
+.hc-pos-sidebar-brand {
+    padding: 20px 18px 16px;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hc-brand-hello {
+    font-weight: 300;
+}
+
+.hc-brand-cash {
+    color: var(--hc-blue);
+}
+
+.hc-pos-nav {
+    list-style: none;
+    margin: 0;
+    padding: 12px 0;
+    flex: 1;
+}
+
+.hc-pos-nav li {
+    margin: 0;
+}
+
+.hc-pos-nav-link {
+    display: block;
+    padding: 11px 18px;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-left: 3px solid transparent;
+    transition: background 0.15s, color 0.15s;
+}
+
+.hc-pos-nav-link:hover {
+    background: var(--hc-navy-light);
+    color: #fff;
+}
+
+.hc-pos-nav-link.is-active {
+    background: rgba(41, 171, 226, 0.18);
+    color: #fff;
+    border-left-color: var(--hc-blue);
+    font-weight: 600;
+}
+
+.hc-pos-sidebar-foot {
+    padding: 14px 18px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hc-pos-sidebar-meta {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.hc-pos-nav-back {
+    font-size: 0.85rem;
+    padding-left: 0;
+    border-left: none;
+}
+
+.hc-pos-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.hc-pos-badge-test {
+    background: #f59e0b;
+    color: #111;
+    font-weight: 700;
+}
+
+/* Mitte: Warenkorb / Zahlung */
+.hc-pos-checkout {
+    background: var(--hc-white);
+    border-right: 1px solid var(--hc-border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.hc-pos-checkout-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--hc-border);
+}
+
+.hc-pos-checkout-head h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.hc-pos-icon-btn {
+    border: 1px solid var(--hc-border);
+    background: var(--hc-gray-light);
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--hc-gray);
+}
+
+.hc-pos-checkout-toolbar {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--hc-border);
+    background: #fafbfc;
+}
+
+.hc-pos-search-wrap {
+    position: relative;
+}
+
+.hc-pos-search-grow {
+    flex: 1;
+}
+
+.hc-pos-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--hc-gray);
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.hc-pos-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--hc-border);
+    border-radius: 8px;
+    padding: 11px 12px 11px 36px;
+    font-size: 0.95rem;
+    background: var(--hc-white);
+}
+
+.hc-pos-input:focus {
+    outline: none;
+    border-color: var(--hc-blue);
+    box-shadow: 0 0 0 3px rgba(41, 171, 226, 0.22);
+}
+
+.hc-pos-input-sm {
+    padding: 8px 10px;
+}
+
+.hc-pos-cart-lines {
+    flex: 1;
+    overflow: auto;
+    padding: 4px 0;
+    min-height: 80px;
+}
+
+.hc-pos-cart-line {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--hc-border);
+    font-size: 0.92rem;
+}
+
+.hc-pos-cart-line strong {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.25;
+}
+
+.hc-pos-cart-line small {
+    color: var(--hc-gray);
+    font-size: 0.8rem;
+}
+
+.hc-pos-qty-wrap {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--hc-border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--hc-white);
+}
+
+.hc-pos-qty-btn {
+    border: none;
+    background: var(--hc-gray-light);
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    color: #374151;
+    font-weight: 700;
+}
+
+.hc-pos-qty-btn:hover {
+    background: var(--hc-blue-light);
+    color: var(--hc-blue-darker);
+}
+
+.hc-pos-qty-val {
+    min-width: 28px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0 4px;
+}
+
+.hc-pos-line-total {
+    font-weight: 700;
+    color: #111827;
+    min-width: 72px;
+    text-align: right;
+}
+
+.hc-pos-remove {
+    border: none;
+    background: transparent;
+    color: var(--hc-gray);
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.hc-pos-remove:hover {
+    background: #fee2e2;
+    color: var(--hc-danger);
+}
+
+.hc-pos-checkout-foot {
+    border-top: 1px solid var(--hc-border);
+    padding: 14px 16px 16px;
+    background: #fafbfc;
+    flex-shrink: 0;
+}
+
+.hc-pos-sum-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.hc-pos-sum-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--hc-blue-darker);
+}
+
+.hc-pos-sum-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--hc-blue);
+    line-height: 1.1;
+}
+
+.hc-pos-subtotal {
+    text-align: right;
+    font-size: 0.82rem;
+    color: var(--hc-gray);
+    min-height: 1.1em;
+    margin-bottom: 10px;
+}
+
+.hc-pos-extra-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.hc-pos-action-btn {
+    border: 1px solid var(--hc-border);
+    background: var(--hc-white);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #374151;
+}
+
+.hc-pos-action-btn:hover,
+.hc-pos-action-btn.is-active {
+    border-color: var(--hc-blue);
+    background: var(--hc-blue-light);
+    color: var(--hc-blue-darker);
+}
+
+.hc-pos-discount-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: var(--hc-white);
+    border: 1px solid var(--hc-border);
+    border-radius: 8px;
+}
+
+.hc-pos-discount-panel label {
+    font-size: 0.85rem;
+    color: var(--hc-gray);
+    white-space: nowrap;
+}
+
+.hc-pos-payments {
+    margin-bottom: 10px;
+}
+
+.hc-pos-payment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.hc-pos-pay-btn {
+    border: 2px solid var(--hc-border);
+    background: var(--hc-white);
+    border-radius: 8px;
+    padding: 10px 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #374151;
+}
+
+.hc-pos-pay-btn.is-active {
+    border-color: var(--hc-blue);
+    background: var(--hc-blue-light);
+    color: var(--hc-blue-darker);
+}
+
+.hc-pos-checkout-btn {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(180deg, var(--hc-blue) 0%, var(--hc-blue-dark) 100%);
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(41, 171, 226, 0.35);
+}
+
+.hc-pos-checkout-btn:hover {
+    filter: brightness(1.04);
+}
+
+.hc-pos-checkout-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.hc-pos-empty {
+    color: var(--hc-gray);
+    font-size: 0.9rem;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+/* Rechts: Artikelkatalog */
+.hc-pos-catalog {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--hc-bg);
+}
+
+.hc-pos-catalog-toolbar {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--hc-white);
+    border-bottom: 1px solid var(--hc-border);
+    flex-shrink: 0;
+}
+
+.hc-pos-scan-wrap {
+    width: 180px;
+    flex-shrink: 0;
+}
+
+.hc-pos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 10px;
+    overflow: auto;
+    flex: 1;
+    align-content: start;
+    padding: 14px;
+}
+
+.hc-pos-tile {
+    border: 1px solid #9dd4ef;
+    border-radius: 6px;
+    background: var(--hc-blue-tile);
+    padding: 0;
+    text-align: center;
+    cursor: pointer;
+    min-height: 88px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.1s, box-shadow 0.15s;
+}
+
+.hc-pos-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(41, 171, 226, 0.28);
+    border-color: var(--hc-blue);
+}
+
+.hc-pos-tile-price {
+    background: linear-gradient(180deg, var(--hc-blue) 0%, var(--hc-blue-dark) 100%);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 8px;
+    white-space: nowrap;
+}
+
+.hc-pos-tile-name {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #1e3a4f;
+    word-break: break-word;
+}
+
+@media (max-width: 1100px) {
+    .hc-pos-shell {
+        grid-template-columns: 200px minmax(300px, 360px) 1fr;
+    }
+
+    .hc-pos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .hc-pos-body {
+        overflow: auto;
+    }
+
+    .hc-pos-app {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .hc-pos-shell,
+    .hc-pos-shell-page {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    .hc-pos-sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .hc-pos-sidebar-brand {
+        border-bottom: none;
+        padding: 12px 16px;
+    }
+
+    .hc-pos-nav-section {
+        width: 100%;
+        padding: 8px 16px 0;
+    }
+
+    .hc-pos-nav {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 0 8px 8px;
+        flex: unset;
+    }
+
+    .hc-pos-nav-link {
+        padding: 8px 12px;
+        border-left: none;
+        border-radius: 6px;
+    }
+
+    .hc-pos-sidebar-foot {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .hc-pos-checkout {
+        border-right: none;
+        border-bottom: 1px solid var(--hc-border);
+        max-height: 52vh;
+    }
+
+    .hc-pos-scan-wrap {
+        width: 140px;
+    }
+
+    .hc-pos-page {
+        max-height: none;
+    }
+
+    .pos-license-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* POS-Unterseiten (Sidebar + Inhalt) */
+.hc-pos-shell-page {
+    grid-template-columns: 220px 1fr;
+}
+
+.hc-pos-page {
+    overflow: auto;
+    padding: 18px 20px 24px;
+    background: var(--hc-bg);
+    min-height: 0;
+}
+
+.hc-pos-page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.hc-pos-page-head h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    color: #111827;
+}
+
+.hc-pos-page-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.hc-pos-nav-section {
+    padding: 10px 18px 4px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 700;
+}
+
+.hc-pos-nav-sub {
+    font-size: 0.82rem !important;
+    padding: 6px 0 !important;
+    border-left: none !important;
+}
+
+.hc-pos-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.hc-pos-stat-card {
+    background: var(--hc-white);
+    border: 1px solid var(--hc-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.hc-pos-stat-value {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--hc-blue);
+}
+
+.hc-pos-stat-label {
+    font-size: 0.82rem;
+    color: var(--hc-gray);
+    margin-top: 4px;
+}
+
+.hc-pos-form-row {
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.hc-pos-json-preview {
+    background: #f8fafc;
+    border: 1px solid var(--hc-border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.78rem;
+    overflow: auto;
+    max-height: 180px;
+}
+
+.hc-pos-link-list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.hc-pos-extra-actions {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.hc-pos-voucher-panel {
+    margin-bottom: 10px;
+    padding: 10px;
+    background: var(--hc-white);
+    border: 1px solid var(--hc-border);
+    border-radius: 8px;
+}
+
+.hc-pos-voucher-panel label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--hc-gray);
+    margin-bottom: 6px;
+}
+
+.hc-pos-voucher-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.hc-pos-voucher-row .hc-pos-input-sm {
+    flex: 1;
+}
+
+.hc-pos-voucher-msg {
+    font-size: 0.82rem;
+    margin-top: 6px;
+    color: var(--hc-gray);
+}
+
+.hc-pos-voucher-msg.is-ok {
+    color: #2e7d32;
+}
+
+.hc-pos-voucher-msg.is-error {
+    color: #c62828;
+}
+
+.hc-pos-message-float {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 1000;
+    max-width: 420px;
+    margin: 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.hc-pos-body-register .hc-pos-shell {
+    grid-template-columns: 220px minmax(340px, 420px) 1fr;
+}

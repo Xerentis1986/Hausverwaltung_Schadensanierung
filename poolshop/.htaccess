@@ -1,0 +1,24 @@
+# Poolshop SPA – Clean URLs (poolshop.lutrax.at)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# HTTP → HTTPS (vermeidet CORS-Probleme bei Cross-Origin-API)
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Bestehende Dateien und Ordner nicht umschreiben
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^favicon\.ico$ images/lutrax-logo.png [L]
+
+# Alle App-Routen → index.html
+RewriteRule ^ index.html [L]
+</IfModule>
+
+# Sensible Dateien schützen
+<FilesMatch "^(config\.example\.js|\.htaccess)$">
+  Require all denied
+</FilesMatch>

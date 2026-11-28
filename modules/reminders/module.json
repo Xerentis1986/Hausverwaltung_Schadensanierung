@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.0.0",
+    "slug":  "reminders",
+    "permission_key":  "reminders",
+    "description":  "Mahnungen fuer MasterDesk Pro",
+    "name":  "Mahnungen",
+    "bundled":  true
+}
