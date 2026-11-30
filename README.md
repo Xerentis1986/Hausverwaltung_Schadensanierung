@@ -2,7 +2,7 @@
 
 MasterDesk pro bringt die Portale für Mieter, Eigentümer, Professionist (Handwerker), Hausbetreuer und Haustafel-Redaktion als Android-App mit. Der Stand stammt aus dem gelieferten Projektordner und wurde so ergänzt, dass er mit dem mitgelieferten Gradle-Wrapper baubar ist.
 
-Die App ist ein nativer Java-Rahmen (WebView). Vor der Anmeldung prüft sie `https://<domain>/api/mobile/discovery` und öffnet danach `https://<domain>/mobile`. Klartext-HTTP ist abgeschaltet. Zusätzlich liegt eine Offline-Demo in den App-Assets.
+Die App ist ein nativer Java-Rahmen (WebView). Standardportal, Discovery-Prüfung und Start-URL der WebView sind `https://codekreativ.at/Hausverwaltung`. Die Adresse leitet auf `https://www.codekreativ.at/Hausverwaltung/` weiter; die App folgt nur dieser HTTPS-Weiterleitung auf derselben Domain. Klartext-HTTP ist abgeschaltet. Eine reine Host-Adresse ohne Pfad nutzt weiter `https://<host>/api/mobile/discovery` und öffnet danach `https://<host>/mobile`. Zusätzlich liegt eine Offline-Demo in den App-Assets.
 
 ## Android-App bauen
 
@@ -40,4 +40,4 @@ Linux/macOS: `cd server && bash start.sh` (Python 3.11+). Details, Tests und Bet
 
 ## Grenzen
 
-Der Gradle-Build der Debug-APK ist geprüft. Ein Lauf auf einem echten Gerät oder Emulator steht aus. Es gibt keinen Push, keine Offline-Warteschlange und keine Produktivfreigabe. Die fachlichen Grenzen der Portal-Synchronisation beschreibt `server/README.md`.
+„Fertig“ heißt: die Debug-APK baut, startet mit dem Standardportal und lädt nach einer kurzen HTTPS-Prüfung genau diese Adresse in der WebView. Die öffentliche Seite ist eine HTML-Präsentation, keine JSON-Schnittstelle unter `/api/mobile/discovery`. Ein Lauf auf einem echten Gerät oder Emulator steht aus. Die Seite ist sehr groß; ob ein Telefon sie flüssig darstellt, ist damit nicht belegt. Es gibt keinen Push, keine Offline-Warteschlange, keine Release-Signierung und keine Produktivfreigabe. Die fachlichen Grenzen der optionalen Portal-API beschreibt `server/README.md`.
