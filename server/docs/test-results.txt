@@ -1,0 +1,15 @@
+test_01_catalog_roles (test_app.TestMasterDesk.test_01_catalog_roles) ... ok
+test_02_reference_validation (test_app.TestMasterDesk.test_02_reference_validation) ... ok
+test_03_persistence_and_audit (test_app.TestMasterDesk.test_03_persistence_and_audit) ... ok
+test_04_charges_bank (test_app.TestMasterDesk.test_04_charges_bank) ... ok
+test_05_invoice_four_eyes_book (test_app.TestMasterDesk.test_05_invoice_four_eyes_book) ... ok
+test_06_maintenance_proof (test_app.TestMasterDesk.test_06_maintenance_proof) ... ok
+test_07_integrations (test_app.TestMasterDesk.test_07_integrations) ... ok
+test_08_damage_workflow (test_app.TestMasterDesk.test_08_damage_workflow) ... ok
+test_09_area_distribution (test_app.TestMasterDesk.test_09_area_distribution) ... ok
+test_10_csv_preview (test_app.TestMasterDesk.test_10_csv_preview) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.884s
+
+OK

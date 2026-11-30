@@ -1,0 +1,4 @@
+# Muster, nur für einen geprüften Testserver. DNS muss auf den Server zeigen.
+portal.ihre-domain.at {
+    reverse_proxy 127.0.0.1:8765
+}

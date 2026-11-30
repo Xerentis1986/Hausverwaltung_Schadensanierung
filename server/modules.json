@@ -1,0 +1,2031 @@
+[
+  {
+    "id": "BASE-01",
+    "name": "Mandanten & Rechtsträger",
+    "action": "Rechtsträger anlegen",
+    "cols": [
+      "Rechtsträger",
+      "Typ",
+      "Buchungskreis",
+      "Objekte",
+      "Status"
+    ],
+    "tabs": [
+      "Mandant",
+      "Rechtsträger",
+      "Mandate",
+      "Buchungskreise",
+      "Beziehungsgraph"
+    ],
+    "title": "Systemlandkarte und Datenbeziehungen",
+    "path": "Geschäftsführung → Einstellungen → Mandanten & Rechtsträger",
+    "layout": "Objektakte zeigt Rechtsträger, Mandatslaufzeit und Buchungskreis als schreibgeschützte Kopfzeile; Warnung bei widersprüchlicher Zuordnung; Beziehungsdiagramm mit Stichtagsfilter.",
+    "example": "Ein Verwalter betreut Haus A und B für unterschiedliche Gemeinschaften. Eine Reparatur in A darf nie aus B bezahlt werden; der Benutzer sieht den richtigen Buchungskreis bereits vor der Beauftragung.",
+    "limits": "Objekt- und Finanzdaten nicht nach bloßem Namen verknüpfen; eine Zuordnung mit bestehenden Buchungen nur kontrolliert ändern."
+  },
+  {
+    "id": "BASE-02",
+    "name": "Rollen & Freigaben",
+    "action": "Rolle erstellen",
+    "cols": [
+      "Rolle",
+      "Benutzer",
+      "Objektzugriff",
+      "Zahlungsgrenze",
+      "Status"
+    ],
+    "tabs": [
+      "Rollen",
+      "Rechtematrix",
+      "Objektzugriff",
+      "Freigabegrenzen",
+      "Delegationen"
+    ],
+    "title": "Rollen, Freigaben und Stellvertretung",
+    "path": "Einstellungen → Benutzer & Rechte → Rollenmatrix",
+    "layout": "Matrix mit Lesen, Erstellen, Ändern, Freigeben, Exportieren; eigene Register für Objektzugriff, sensible Felder, Delegationen und Zahlungsgrenzen. Erklärung bei gesperrter Aktion.",
+    "example": "Eine Vertretung darf Schäden im Haus A bearbeiten, aber nicht die Bankdaten ändern. Der Zahlungsfreigeber sieht den konkreten Betrag und Empfänger, nicht bloß einen Freigabebutton.",
+    "limits": "Verstecken eines Menüs ersetzt keine serverseitige Autorisierung; abgelaufene Rollen auch aus Suche und Downloads ausschließen."
+  },
+  {
+    "id": "BASE-03",
+    "name": "Ereignisse & Audit",
+    "action": "Ereignisse prüfen",
+    "cols": [
+      "Ereignis",
+      "Auslöser",
+      "Folgeaktion",
+      "Zeitpunkt",
+      "Status"
+    ],
+    "tabs": [
+      "Ereignisse",
+      "Audit",
+      "Fehlerqueue",
+      "Korrelation",
+      "Retry"
+    ],
+    "title": "Ereignisse, Status und Audit",
+    "path": "Einstellungen → System → Ereignis- und Vorgangsprotokoll",
+    "layout": "Zeitachse mit Ereignis-ID, Auslöser, Folgeaktion, Ergebnis und Korrelations-ID; Status Wartet, Erfolgreich, Fehler, Manuell geklärt; Retry nur bei sicherer Idempotenz.",
+    "example": "Der Bankimport wird nach einer Unterbrechung erneut ausgeführt. Die Ereignisübersicht zeigt, dass der Zahlungseingang schon zugeordnet wurde; es entsteht keine zweite Zahlung.",
+    "limits": "Keine Löschung von Auditdaten durch normale Benutzer; keine Geheimnisse im Protokoll."
+  },
+  {
+    "id": "BASE-04",
+    "name": "Navigation & Ansichten",
+    "action": "Ansicht speichern",
+    "cols": [
+      "Ansicht",
+      "Bereich",
+      "Benutzer",
+      "Spalten",
+      "Status"
+    ],
+    "tabs": [
+      "Navigation",
+      "Favoriten",
+      "Ansichten",
+      "Spalten",
+      "Mobile Darstellung"
+    ],
+    "title": "Navigation und gemeinsame Bedienung",
+    "path": "Hauptmenü → Arbeitsbereich → Objektkontext",
+    "layout": "Einheitliche Kopfleiste mit Objekt, Rolle und Suche; feste Aktionsleiste, verständliche Statuschips, Tabellen mit Spaltenwahl, Massenaktionen mit Vorschau, mobile Karten.",
+    "example": "Ein Mitarbeiter öffnet aus einer Rechnung den Auftrag, von dort den Schaden, ohne die aktuelle Liste oder Filter zu verlieren.",
+    "limits": "Gefährliche Aktionen nicht als unscheinbare Schnellaktion; mobile Bedienung mit Tastaturzugänglichkeit und klaren Fehlermeldungen."
+  },
+  {
+    "id": "BASE-05",
+    "name": "Import, Export & Suche",
+    "action": "Import starten",
+    "cols": [
+      "Datei",
+      "Datentyp",
+      "Datensätze",
+      "Fehler",
+      "Status"
+    ],
+    "tabs": [
+      "Import-Assistent",
+      "Mapping",
+      "Dubletten",
+      "Export",
+      "Suchindex"
+    ],
+    "title": "Import, Export, Suche und Dateien",
+    "path": "Werkzeuge → Datenimport / Suche",
+    "layout": "Import-Assistent mit fünf Schritten, Download fehlerhafter Zeilen, Dublettenliste; Suchtreffer nach Objekt, Kontakt, Vertrag, Vorgang und Dokument gruppieren.",
+    "example": "Eine Excel-Liste mit 120 Wohnungen enthält drei unbekannte Eigentümer und eine doppelte Topnummer. Die Fehler werden vor Übernahme sichtbar; bereits valide Daten bleiben erhalten.",
+    "limits": "Kein stilles Überschreiben, kein Export fremder Objekte, Dateityp und Schadsoftware prüfen."
+  },
+  {
+    "id": "BASE-06",
+    "name": "Rechtsregel-Engine",
+    "action": "Regelentwurf anlegen",
+    "cols": [
+      "Regel",
+      "Rechtsraum",
+      "Version",
+      "Gültig ab",
+      "Status"
+    ],
+    "tabs": [
+      "Regeln",
+      "Versionen",
+      "Testfälle",
+      "Bestandswirkung",
+      "Freigabe"
+    ],
+    "title": "Konfiguration und Rechtsregel-Engine",
+    "path": "Einstellungen → Fachregeln → Versionen",
+    "layout": "Versionsvergleich alt/neu, Testfälle mit erwarteten Ergebnissen, betroffene Objekte, Freigabestatus und Sperre bei fehlender Rechtsklassifikation.",
+    "example": "Eine neue Wertsicherungsregel wird zunächst gegen historische und zukünftige Vertragsbeispiele getestet. Alte Abrechnungen bleiben mit der damals gültigen Version nachvollziehbar.",
+    "limits": "Regel nicht rückwirkend überschreiben; KI darf nur Entwürfe liefern, verbindliche Logik wird fachlich bestätigt."
+  },
+  {
+    "id": "OPS-01",
+    "name": "Arbeitszentrale",
+    "action": "Schnellaktion",
+    "cols": [
+      "Aufgabe",
+      "Objekt",
+      "Verantwortlich",
+      "Fällig",
+      "Status"
+    ],
+    "tabs": [
+      "Heute",
+      "Meine Aufgaben",
+      "Freigaben",
+      "Kalender",
+      "Morgenbriefing"
+    ],
+    "title": "Arbeitszentrale und Morgenbriefing",
+    "path": "Start → Mein Tag / Team / Portfolio",
+    "layout": "Oben Objektfilter und Datum; Kennzahlenkarten mit Stichtag, darunter Heute, Wartet auf Dritte, Kritische Fristen, Freigaben und Kalender. Widgets per Rolle konfigurierbar.",
+    "example": "Ein Installateur hat einen dringenden Auftrag noch nicht angenommen. Der Verwalter öffnet aus der Warnung direkt die Auftragsakte und ruft eine Ersatzfirma an.",
+    "limits": "Quittieren darf Pflicht oder SLA nicht beseitigen; Summen müssen auf dieselbe gefilterte Grundgesamtheit führen."
+  },
+  {
+    "id": "OPS-02",
+    "name": "Liegenschaften & Einheiten",
+    "action": "Liegenschaft anlegen",
+    "cols": [
+      "Liegenschaft",
+      "Adresse",
+      "Einheiten",
+      "Rücklage",
+      "Status"
+    ],
+    "tabs": [
+      "Übersicht",
+      "Einheiten",
+      "Eigentümer",
+      "Mieter",
+      "Finanzen",
+      "Technik",
+      "Verträge",
+      "Dokumente",
+      "Vorgänge",
+      "Historie"
+    ],
+    "title": "Digitale Liegenschafts- und Wohnungsakte",
+    "path": "Immobilien → Liegenschaften → Objekt → Einheiten",
+    "layout": "Objektübersicht mit Kennzahlen und Baum; Register Übersicht, Eigentümer, Mieter, Finanzen, Technik, Verträge, Dokumente, Vorgänge, Historie. Einheitendetail: Top, Grundriss, Ausstattung, Kaution, Zähler, Schlüssel, Zahlungen, Übergaben, Schäden. Karte und Vollständigkeitscheck optional.",
+    "example": "Top 08 hat Wohnung, Keller und Parkplatz; ein Eigentümerwechsel am 1. Juli erzeugt eine neue zeitliche Relation statt den Altbesitzer zu überschreiben. Die Wohnungszeitachse zeigt frühere Schäden, Renovierung und Mieterwechsel.",
+    "limits": "Nicht jede Fläche ist Verteilungsfläche. Bei fehlender Nutzwertquelle als ungeprüft anzeigen; keine ungeprüften Rückwirkungen auf Forderungen und Portalrechte."
+  },
+  {
+    "id": "OPS-03",
+    "name": "Kontakte & CRM",
+    "action": "Kontakt anlegen",
+    "cols": [
+      "Kontakt",
+      "Rolle",
+      "Objekt",
+      "Kontaktkanal",
+      "Status"
+    ],
+    "tabs": [
+      "Kontakte",
+      "Firmen",
+      "Rollen",
+      "Beziehungsnetz",
+      "Kommunikation"
+    ],
+    "title": "CRM und Beziehungsnetz",
+    "path": "CRM → Kontakte → Kontaktakte",
+    "layout": "Kontaktliste mit Rollentags; Personenkarte mit Adressen, Ansprechpartnern, Verträgen, Objekten, Vorgängen und Kommunikation; Beziehungsgraph plus barrierefreie Tabelle.",
+    "example": "Eine Person ist Eigentümerin von zwei Tops und Mieterin in einer anderen Liegenschaft. Ein Datensatz, drei Beziehungen und jeweils getrennte Auskunftsrechte.",
+    "limits": "Keine Mehrfachanlage je Rolle, keine automatische Fusion nur nach Namen; sensible Notizen und Bankdaten separat schützen."
+  },
+  {
+    "id": "OPS-04",
+    "name": "Kommunikationszentrale",
+    "action": "Nachricht schreiben",
+    "cols": [
+      "Absender",
+      "Betreff",
+      "Objekt",
+      "Eingang",
+      "Status"
+    ],
+    "tabs": [
+      "Posteingang",
+      "Gesendet",
+      "Telefon",
+      "Briefe",
+      "Textbausteine",
+      "Archiv"
+    ],
+    "title": "Omnichannel-Kommunikation",
+    "path": "Kommunikation → Team-Posteingang",
+    "layout": "Drei Spalten: Posteingang, Thread mit Anhängen, Kontextpanel mit Objekt, Person, offenen Tickets und Textbausteinen. Filter Neu, Mir zugewiesen, Wartet, Überfällig, Gelöst.",
+    "example": "Mieter mailt wegen Lift und ruft später an. Der zweite Kontakt erscheint im gleichen Vorgang, der Mitarbeiter sieht die bisherige Zusage und sendet Status ohne Doppelbearbeitung.",
+    "limits": "Beantwortet ist nicht gelöst. Bei unklarer Identität keine privaten Auskünfte; fehlgeschlagener Versand bleibt offen."
+  },
+  {
+    "id": "OPS-05",
+    "name": "Vorgänge & Aufgaben",
+    "action": "Vorgang erstellen",
+    "cols": [
+      "Vorgang",
+      "Objekt",
+      "Zuständig",
+      "Fällig",
+      "Status"
+    ],
+    "tabs": [
+      "Liste",
+      "Kanban",
+      "Kalender",
+      "Aufgaben",
+      "SLA",
+      "Wiedervorlagen"
+    ],
+    "title": "Aufgaben, Tickets und Vorgänge",
+    "path": "Vorgänge → Liste / Kanban → Neuer Vorgang",
+    "layout": "Spalten Neu, In Bearbeitung, Wartet intern, Wartet extern, Nachkontrolle, Gelöst; Detail mit Aktivitäten, Aufwand, Kosten, Unteraufgaben und Kundenstatus.",
+    "example": "Ein Wasserschaden bleibt trotz erledigtem Installateurauftrag offen, bis Trocknung, Rechnung, Versicherungsrest und Nachkontrolle abgeschlossen sind.",
+    "limits": "Status darf Pflichtschritte nicht umgehen; Wiedereröffnung protokollieren und Wiedervorlage neu berechnen."
+  },
+  {
+    "id": "OPS-06",
+    "name": "Dokumente & DMS",
+    "action": "Dokument hochladen",
+    "cols": [
+      "Dokument",
+      "Typ",
+      "Objekt",
+      "Version",
+      "Status"
+    ],
+    "tabs": [
+      "Dateien",
+      "Posteingang",
+      "Vorlagen",
+      "Freigabelinks",
+      "Versionen",
+      "Archiv"
+    ],
+    "title": "Dokumentenmanagement",
+    "path": "Dokumente → Eingang / Suche → Dokumentakte",
+    "layout": "Geteilte Ansicht Original-PDF und erkannte Felder; Filter Typ, Zeitraum, Objekt, Vertraulichkeit, Version; Vorlageneditor, Freigabelinks und Archiv.",
+    "example": "Ein Prüfbericht wird mit Liftanlage, Wartungsauftrag und Compliance-Nachweis verknüpft, ohne drei Kopien anzulegen. Suche nach Gewährleistung zeigt Fundstellen.",
+    "limits": "Vertrauliche Belege nicht automatisch im Portal publizieren; Löschung unterliegt Aufbewahrung und Legal Hold."
+  },
+  {
+    "id": "OPS-07",
+    "name": "Vertragsmanagement",
+    "action": "Vertrag erstellen",
+    "cols": [
+      "Vertrag",
+      "Partner",
+      "Objekt",
+      "Kündigungsfrist",
+      "Status"
+    ],
+    "tabs": [
+      "Verträge",
+      "Leistungen",
+      "Preisverlauf",
+      "Fristen",
+      "Nachträge",
+      "Versionen"
+    ],
+    "title": "Verträge und Verlängerungen",
+    "path": "Verträge → Vertragsregister → Neuer Vertrag",
+    "layout": "Register Übersicht, Leistungen, Preisentwicklung, Fristen, Nachträge, Historie; Ampel für Frist und Vollständigkeit; Vergleich aktuelle/alte Version.",
+    "example": "Ein Liftwartungsvertrag läuft in vier Monaten aus. Das System zeigt den letzten Kündigungstermin, Jahreskosten, enthaltene Leistungen und erstellt eine Angebotsanfrage als Entwurf.",
+    "limits": "Unklare Kündigungsklausel zur Prüfung; keine automatische Kündigung oder Preisänderung ohne Freigabe."
+  },
+  {
+    "id": "FIN-01",
+    "name": "Mietverwaltung & Wertsicherung",
+    "action": "Mietverhältnis anlegen",
+    "cols": [
+      "Mietverhältnis",
+      "Einheit",
+      "Hauptmietzins",
+      "Anpassung",
+      "Status"
+    ],
+    "tabs": [
+      "Mietverhältnisse",
+      "Mietzinsverlauf",
+      "Indexwerte",
+      "Wertsicherung",
+      "Prüfliste"
+    ],
+    "title": "Mietverwaltung und Wertsicherung",
+    "path": "Finanzen → Mietverhältnisse → Vertrag / Wertsicherungslauf",
+    "layout": "Mietzins-Zeitachse, getrennte Komponenten, Vorschau alter/neuer Betrag, Berechnungsdetails und Regelversion; unklare Fälle in Prüfliste.",
+    "example": "Ein indexierter Mietvertrag mit Schwellenwert wird für einen Stichtag simuliert. System zeigt Basisindex, relevante Änderung und Begrenzung, anstatt pauschal alle Mieten zu erhöhen.",
+    "limits": "Altverträge, Ausnahmen und unterschiedliche Rechtsregime fachlich klassifizieren; keine Anpassung aus unbestätigtem Index."
+  },
+  {
+    "id": "FIN-02",
+    "name": "Vorschreibungen",
+    "action": "Vorschreibungslauf starten",
+    "cols": [
+      "Lauf",
+      "Periode",
+      "Einheiten",
+      "Summe",
+      "Status"
+    ],
+    "tabs": [
+      "Läufe",
+      "Komponenten",
+      "Vorschau",
+      "Fehlerliste",
+      "Versand",
+      "Historie"
+    ],
+    "title": "Vorschreibungen und Sollstellungen",
+    "path": "Finanzen → Vorschreibungen → Monatslauf",
+    "layout": "Vorschreibungslauf mit Summen je Kostenart, Fehlerliste, Änderungsdelta, Einzelvorschau, Zahlungsreferenz und QR-Code. Historie mit Storno-/Korrekturkette.",
+    "example": "Ein Mieter beginnt während des Monats; System nutzt geprüfte Regel für zeitanteilige Forderung und zeigt Berechnungsweg. Ein zweiter Monatslauf erkennt bereits erzeugte Forderungen.",
+    "limits": "Kein doppelter Sollstellungslauf; gesperrte Perioden nur über zulässige Korrekturbuchungen ändern."
+  },
+  {
+    "id": "FIN-03",
+    "name": "Buchhaltung",
+    "action": "Buchung erfassen",
+    "cols": [
+      "Beleg",
+      "Buchungstag",
+      "Soll / Haben",
+      "Betrag",
+      "Status"
+    ],
+    "tabs": [
+      "Journal",
+      "Konten",
+      "Debitoren",
+      "Kreditoren",
+      "Saldenliste",
+      "Steuern",
+      "Perioden",
+      "Export"
+    ],
+    "title": "Buchhaltung und getrennte Finanzkreise",
+    "path": "Finanzen → Buchhaltung → Journal / Konten",
+    "layout": "Journal mit Beleg, Buchungstag, Soll/Haben, Konto, Objekt, Steuer und Status; Drill-down auf Original; Periodensperre, Stornoassistent und Exportabstimmung.",
+    "example": "Die Hausverwaltung bucht eigenes Honorar getrennt von einer Rechnung der Eigentümergemeinschaft. Die korrespondierenden Geschäftsvorfälle sind verknüpft, nicht vermischt.",
+    "limits": "Unbalancierte Buchung blockieren; keine Löschung endgültiger Buchungen; rechtliche Buchführungsmethode je Rechtsträger."
+  },
+  {
+    "id": "FIN-04",
+    "name": "Bank & Zahlungsverkehr",
+    "action": "Bankimport starten",
+    "cols": [
+      "Bankbewegung",
+      "Buchungskreis",
+      "Betrag",
+      "Zuordnung",
+      "Status"
+    ],
+    "tabs": [
+      "Bankkonten",
+      "Abgleich",
+      "Offene Posten",
+      "Zahlungsläufe",
+      "SEPA",
+      "IBAN-Prüfung"
+    ],
+    "title": "Bank, Zahlungsabgleich und Zahlungsschutz",
+    "path": "Finanzen → Bank → Import / Abgleich / Zahlungen",
+    "layout": "Zwei Spalten Bankbewegungen und offene Posten; Matching-Konfidenz, Restbetrag, Kontostandabstimmung; Zahlungsstapel mit Empfänger und IBAN-Änderungswarnung.",
+    "example": "Ein Handwerker sendet neue Bankdaten. System blockiert Zahlungsvorschlag bis unabhängige Bestätigung und erneute Freigabe; danach wird die Ausführung mit Bankstatus abgeglichen.",
+    "limits": "Export einer Zahlungsdatei ist keine ausgeführte Zahlung; Dedupe und Storno-/Rücklastschriftbehandlung testen."
+  },
+  {
+    "id": "FIN-05",
+    "name": "Eingangsrechnungen",
+    "action": "Rechnung erfassen",
+    "cols": [
+      "Rechnung",
+      "Lieferant",
+      "Objekt",
+      "Brutto",
+      "Status"
+    ],
+    "tabs": [
+      "Posteingang",
+      "Belegprüfung",
+      "Auftragsabgleich",
+      "Freigabe",
+      "Zahlung",
+      "Archiv"
+    ],
+    "title": "Eingangsrechnungen und Vier-Augen-Freigabe",
+    "path": "Finanzen → Rechnungseingang → Prüfarbeitsplatz",
+    "layout": "Original links, Felder/Positionen rechts; Angebots- und Auftragsvergleich, Steuerprüfung, Skonto, Freigabekette, Zahlungsstatus und Belegverknüpfung.",
+    "example": "Eine Rechnung umfasst drei Häuser. Der Mitarbeiter verteilt Positionen auf richtige Buchungskreise mit nachvollziehbarem Schlüssel, statt pauschal alles einem Haus zuzuordnen.",
+    "limits": "Keine Freigabe bei fehlender Leistung oder ungeklärtem Duplikat; Wesentliche Änderung entwertet alte Freigabe."
+  },
+  {
+    "id": "FIN-06",
+    "name": "Betriebskosten & Jahresabrechnung",
+    "action": "Abrechnung starten",
+    "cols": [
+      "Abrechnung",
+      "Objekt",
+      "Periode",
+      "Kostenpool",
+      "Status"
+    ],
+    "tabs": [
+      "Kostenpool",
+      "Umlagefähigkeit",
+      "Schlüssel",
+      "Einzelergebnisse",
+      "Belege",
+      "Versand"
+    ],
+    "title": "Betriebskosten- und Jahresabrechnung",
+    "path": "Finanzen → Abrechnungen → Jahreslauf",
+    "layout": "Abrechnungsassistent mit Kostenpool, nicht umlagefähigen Beträgen, Schlüsselprüfung, Einzelergebnis, Vorjahr, Belegliste und Empfängervorschau.",
+    "example": "Ein Gebäude enthält Wohn- und Gewerbeeinheiten sowie Leerstand. Das System zeigt unterschiedliche Kostenträger und gültige Schlüssel pro Kostenart; Gesamtsummen sind abstimmbar.",
+    "limits": "Keine allgemeine zeitanteilige Aufteilung ohne passende Rechtsgrundlage; keine veröffentlichte Abrechnung still überschreiben."
+  },
+  {
+    "id": "FIN-07",
+    "name": "Heizkosten & Verbrauch",
+    "action": "Ablesung importieren",
+    "cols": [
+      "Messstelle",
+      "Einheit",
+      "Verbrauch",
+      "Quelle",
+      "Status"
+    ],
+    "tabs": [
+      "Messwerte",
+      "Zählerwechsel",
+      "Kostenaufteilung",
+      "Fehlerliste",
+      "Abrechnung"
+    ],
+    "title": "Heiz-, Warmwasser- und Verbrauchsabrechnung",
+    "path": "Finanzen → Verbrauchsabrechnung → Abrechnungsperiode",
+    "layout": "Messwerttabelle mit Quelle, Einheit, Zeit, Qualität; Aufteilung nach Verbrauch/Fläche, Fehlerquote, externe Abrechnung als eigener Nachweis.",
+    "example": "Ein Wärmezähler wird im August ersetzt. Alte und neue Seriennummer samt End-/Startstand bilden eine zusammenhängende Verbrauchsperiode.",
+    "limits": "Schätzwerte kennzeichnen; keine negative Differenz automatisch als realen Verbrauch verbuchen; gesetzliche Anwendbarkeit prüfen."
+  },
+  {
+    "id": "FIN-08",
+    "name": "Rücklagenverwaltung",
+    "action": "Rücklagenplanung öffnen",
+    "cols": [
+      "Objekt",
+      "Bestand",
+      "Monatlicher Beitrag",
+      "Gebunden",
+      "Status"
+    ],
+    "tabs": [
+      "Bestände",
+      "Zuführungen",
+      "Entnahmen",
+      "Mindestregel",
+      "Prognose",
+      "Nachweise"
+    ],
+    "title": "Rücklagenverwaltung",
+    "path": "Finanzen → Rücklagen → Objektübersicht",
+    "layout": "Bestand, verfügbare/gebundene Mittel, Beiträge, Entnahmen, Soll/Ist; Diagramm und Nachweis der gültigen Mindestregel.",
+    "example": "Für eine Dachsanierung sind Mittel gebunden. Das Dashboard unterscheidet Bankguthaben, buchhalterische Rücklage und frei verfügbare Mittel.",
+    "limits": "Keine Verwendung fremder Gemeinschaftsgelder, keine doppelten Zweckbindungen; Ausnahmen begründen."
+  },
+  {
+    "id": "FIN-09",
+    "name": "Wirtschaftsplanung & Vorausschau",
+    "action": "Budget erstellen",
+    "cols": [
+      "Kostenart",
+      "Plan 2026",
+      "Ist 2026",
+      "Forecast",
+      "Status"
+    ],
+    "tabs": [
+      "Budget",
+      "Monatsmatrix",
+      "Forecast",
+      "Darlehen",
+      "Szenarien",
+      "Vorausschau"
+    ],
+    "title": "Wirtschaftsplanung, Vorausschau und Finanzierung",
+    "path": "Finanzen → Budget → Planjahr",
+    "layout": "Monats- und Jahresmatrix nach Kostenart, Ist/Plan/Forecast, Versionen, Warnungen, Darlehensplan und Vorausschau-PDF.",
+    "example": "Nach einem ungeplanten Heizungsschaden aktualisiert sich der Forecast, die genehmigte ursprüngliche Jahresplanung bleibt als Vergleich erhalten.",
+    "limits": "Unbewilligte Förderung oder Kredit nur als Szenario; keine automatische Vorschreibungsänderung."
+  },
+  {
+    "id": "FIN-10",
+    "name": "Mahnwesen & Forderungen",
+    "action": "Mahnlauf vorbereiten",
+    "cols": [
+      "Forderung",
+      "Schuldner",
+      "Restbetrag",
+      "Fällig",
+      "Status"
+    ],
+    "tabs": [
+      "Offene Posten",
+      "Mahnlauf",
+      "Ratenpläne",
+      "Sperren",
+      "Rechtsübergabe"
+    ],
+    "title": "Mahnwesen und Forderungen",
+    "path": "Finanzen → Offene Posten → Mahnlauf",
+    "layout": "Forderungsliste mit Fälligkeit, Rest, Mahnstufe, letzter Zahlung, Vereinbarung und Sperrgrund; Rechtsübergabepaket.",
+    "example": "Eine Zahlung trifft nach Erstellung der Mahnliste ein. Vor Versand wird der Posten erneut geprüft und das Schreiben gestoppt.",
+    "limits": "Zinsen/Gebühren nur nach bestätigter Regel; bei Streit keine ungeprüfte Eskalation."
+  },
+  {
+    "id": "FIN-11",
+    "name": "Kautionen & Sicherheiten",
+    "action": "Kaution erfassen",
+    "cols": [
+      "Mietverhältnis",
+      "Soll",
+      "Ist",
+      "Verwahrort",
+      "Status"
+    ],
+    "tabs": [
+      "Bestände",
+      "Sicherheiten",
+      "Zinsen",
+      "Abzüge",
+      "Rückzahlung",
+      "Historie"
+    ],
+    "title": "Kautionen und Sicherheiten",
+    "path": "Finanzen → Kautionen → Sicherheitenakte",
+    "layout": "Übersicht Soll/Ist, Verwahrort, Zins, Rückzahlungsstatus; Abzüge als einzelne begründete Positionen mit Nachweisen.",
+    "example": "Nach Auszug sind Schäden dokumentiert. Die Kaution wird nicht automatisch einbehalten; Sachbearbeiter prüft Anspruch und gibt zulässige Teilrückzahlung frei.",
+    "limits": "Kautionen nicht als gewöhnliche Mieteinnahme behandeln; strittige Ansprüche transparent dokumentieren."
+  },
+  {
+    "id": "FIN-12",
+    "name": "Verwaltungshonorare",
+    "action": "Honorarlauf vorbereiten",
+    "cols": [
+      "Mandat",
+      "Grundhonorar",
+      "Sonderleistung",
+      "Periode",
+      "Status"
+    ],
+    "tabs": [
+      "Honorare",
+      "Vertragskonditionen",
+      "Sonderleistungen",
+      "Honorarnoten",
+      "Eigenbetrieb"
+    ],
+    "title": "Verwaltungshonorare und Eigenbetrieb",
+    "path": "Unternehmen → Honorare → Vertragsabrechnung",
+    "layout": "Vertragspreise, Perioden, verrechnet/offen, Sonderleistungskandidaten, Rechnungsvorschau, Rentabilitätsverknüpfung.",
+    "example": "Ein zusätzliches Sanierungsprojekt wird als separat vergütbare Leistung erkannt. Die Vertragsklausel und Zeitaufzeichnungen sind im Honorarvorschlag sichtbar.",
+    "limits": "Keine doppelte Verrechnung bereits pauschal abgegoltener Leistungen; eigene und fremde Buchungskreise trennen."
+  },
+  {
+    "id": "TEC-01",
+    "name": "Anlagen & Bauteile",
+    "action": "Anlage erfassen",
+    "cols": [
+      "Anlage",
+      "Standort",
+      "Baujahr",
+      "Nächste Wartung",
+      "Status"
+    ],
+    "tabs": [
+      "Anlagenpass",
+      "Wartungen",
+      "Störungen",
+      "Kosten",
+      "Ersatzteile",
+      "QR-Code"
+    ],
+    "title": "Technische Anlagen und Bauteile",
+    "path": "Technik → Anlagenregister → Anlage",
+    "layout": "Anlagenpass mit Stammdaten, Kosten, Wartungen, Störungen, Ersatzteilen, Prüfungen, Fotos und Lebenszyklus; Liste nach Gewerk und Zustand.",
+    "example": "Die zentrale Wärmepumpe versorgt zwei Gebäude. Ein gemeinsamer Anlagenpass verlinkt beide Versorgungsbereiche, Wartungsvertrag und Rechnungen.",
+    "limits": "Unbekanntes Baujahr als unbekannt, nicht geschätzt; keine freigegebenen privaten Daten über öffentlichen QR-Code."
+  },
+  {
+    "id": "TEC-02",
+    "name": "Wartung & Prüfungen",
+    "action": "Wartung planen",
+    "cols": [
+      "Prüfung",
+      "Anlage",
+      "Dienstleister",
+      "Fällig",
+      "Status"
+    ],
+    "tabs": [
+      "Kalender",
+      "Prüfpflichten",
+      "Nachweise",
+      "Mängel",
+      "Eskalation"
+    ],
+    "title": "Wartung, Prüfungen und Betreiberpflichten",
+    "path": "Technik → Wartungskalender → Fälligkeit",
+    "layout": "Kalender und Liste Fällig, Beauftragt, Erledigt ohne Nachweis, Geprüft, Mangel; Pflichtquelle, Dienstleister, verantwortliche Person und Eskalationsstatus.",
+    "example": "Liftwartung ist durchgeführt, Bericht fehlt. Sie bleibt als Nachweis offen; bei Fristüberschreitung wird die zuständige Person informiert.",
+    "limits": "Intervall und Pflicht nicht pauschal für alle Gebäude setzen; fehlender Bericht darf nicht grün werden."
+  },
+  {
+    "id": "TEC-03",
+    "name": "Begehungen & Sicherheit",
+    "action": "Rundgang starten",
+    "cols": [
+      "Begehung",
+      "Objekt",
+      "Fortschritt",
+      "Mängel",
+      "Status"
+    ],
+    "tabs": [
+      "Rundgänge",
+      "Checkliste",
+      "Planmarker",
+      "Fotos",
+      "Protokolle",
+      "Nachkontrolle"
+    ],
+    "title": "Objektbegehungen und Sicherheit",
+    "path": "Technik → Begehungen → Mobile Prüfung",
+    "layout": "Mobiler Rundgang mit Fortschritt, Prüfpunkten, Ja/Nein/Nicht anwendbar und Begründung; Planmarker, Protokollvorschau, Nachkontrollliste.",
+    "example": "Bei einer Begehung fällt ein beschädigtes Geländer auf. Mitarbeiter dokumentiert Sicherung, legt einen Folgeauftrag an und verfolgt Nachkontrolle bis zum Nachweis.",
+    "limits": "Keine automatische Sicherheitszertifizierung; Offline-Konflikte sichtbar lösen; lizenzierte Norminhalte beachten."
+  },
+  {
+    "id": "TEC-04",
+    "name": "Schäden & Ursachenakte",
+    "action": "Schaden melden",
+    "cols": [
+      "Schaden",
+      "Objekt / Einheit",
+      "Ursache",
+      "Kosten",
+      "Status"
+    ],
+    "tabs": [
+      "Schadensakte",
+      "Maßnahmen",
+      "Aufträge",
+      "Versicherung",
+      "Kosten",
+      "Nachkontrolle"
+    ],
+    "title": "Schäden, Mängel und Ursachenakte",
+    "path": "Technik → Schäden → Neue Meldung",
+    "layout": "Schadensakte mit Chronik, betroffenen Einheiten, Maßnahmen, Aufträgen, Kosten, Versicherung, offenen Nachweisen und Kundenstatus.",
+    "example": "Drei Wohnungen melden Feuchtigkeit; die Vorgänge bleiben einzeln sichtbar und werden mit gemeinsamer Ursachenakte verknüpft.",
+    "limits": "Akute Maßnahmen nicht von Versicherungs- oder Kostenzuordnung abhängig machen; Abschluss erst mit erforderlichen Nachweisen."
+  },
+  {
+    "id": "TEC-05",
+    "name": "Notfälle & Bereitschaft",
+    "action": "Notfall erfassen",
+    "cols": [
+      "Meldung",
+      "Objekt",
+      "Bereitschaft",
+      "Letzte Aktion",
+      "Status"
+    ],
+    "tabs": [
+      "Notfallzentrale",
+      "Bereitschaft",
+      "Kontakte",
+      "Eskalation",
+      "Zeitlinie"
+    ],
+    "title": "Notfälle und Bereitschaft",
+    "path": "Start → Notfallzentrale / Bereitschaft",
+    "layout": "Reduzierte mobile Notfallansicht mit Objektadresse, relevanten Kontakten, Absperr-/Notfallinformationen für berechtigte Personen, Eskalationsstatus und Zeitlinie.",
+    "example": "Bei einem gemeldeten akuten Wasserrohrbruch wird die Bereitschaft verständigt; bei fehlender Bestätigung greift der nächste Kontakt. Fachkräfte bestimmen weitere Maßnahmen.",
+    "limits": "Bei Gefahr keine KI- oder Verwaltungsfreigabe abwarten; Ausfallplan und offline zugängliche freigegebene Notfallkontakte."
+  },
+  {
+    "id": "TEC-06",
+    "name": "Sanierungen & Projekte",
+    "action": "Projekt anlegen",
+    "cols": [
+      "Projekt",
+      "Objekt",
+      "Budget",
+      "Fortschritt",
+      "Status"
+    ],
+    "tabs": [
+      "Cockpit",
+      "Gantt",
+      "Budget",
+      "Angebote",
+      "Nachträge",
+      "Abnahme",
+      "Gewährleistung"
+    ],
+    "title": "Sanierungen und Bauprojekte",
+    "path": "Projekte → Sanierungen → Projektcockpit",
+    "layout": "Projektcockpit mit Meilensteinen, Budget gebunden/verbraucht/prognostiziert, Gantt, Entscheidungsliste, Nachträge, Baufortschritt, Abnahme und Garantie.",
+    "example": "Eine Fassadensanierung erhält drei Angebote, Beschluss und freigegebenes Budget. Ein Nachtrag erhöht die Prognose, aber erst nach Freigabe die Auftragsbindung.",
+    "limits": "Keine Vergabe ohne Mandat/Freigabe; Nachträge getrennt versionieren; keine Schlusszahlung allein wegen Fortschrittsanzeige."
+  },
+  {
+    "id": "TEC-07",
+    "name": "Schlüssel & Zutritt",
+    "action": "Schlüssel ausgeben",
+    "cols": [
+      "Schlüssel",
+      "Typ",
+      "Inhaber",
+      "Rückgabe",
+      "Status"
+    ],
+    "tabs": [
+      "Schließplan",
+      "Inventar",
+      "Ausgaben",
+      "Rückgaben",
+      "Verlust",
+      "Digitale Rechte"
+    ],
+    "title": "Schlüssel, Schließsysteme und Zutritt",
+    "path": "Technik → Schlüssel → Ausgabe/Rückgabe",
+    "layout": "Schließplan, Inventarliste, ausgegebene Schlüssel, fällige Rückgaben und Protokolle; digitale Rechte mit Ablauf und Widerrufsstatus.",
+    "example": "Ein Installateur erhält einen Technikraumschlüssel für einen Auftrag. Nach Auftragserledigung wird die Rückgabe nachverfolgt.",
+    "limits": "Generalschlüssel und Schließdaten besonders schützen; digitaler Zutritt nur mit genehmigter Integration, keine pauschalen Bewohnerrechte."
+  },
+  {
+    "id": "TEC-08",
+    "name": "Energie, Zähler & IoT",
+    "action": "Zählerstand erfassen",
+    "cols": [
+      "Zähler",
+      "Typ",
+      "Letzter Wert",
+      "Trend",
+      "Status"
+    ],
+    "tabs": [
+      "Verbrauch",
+      "Zähler",
+      "Eichfristen",
+      "Energieausweise",
+      "PV",
+      "IoT",
+      "Energiegemeinschaft"
+    ],
+    "title": "Zähler, Energie, PV und IoT",
+    "path": "Technik → Energie & Zähler → Messpunkt",
+    "layout": "Zeitreihen, Verbrauch je Zeitraum, Datenlücken, Zählerwechsel, Eich-/Prüffristen, Energieausweis, PV-Erträge und Energiegemeinschaften soweit konfiguriert.",
+    "example": "Ein Wasserzähler zeigt ungewöhnlichen Nachtverbrauch. System erstellt Prüfhinweis mit Zeitraum und Datenqualität; keine automatische Absperrung.",
+    "limits": "Messwertfehler und fehlende Daten sichtbar; keine personenbezogene Überwachung oder sicherheitskritische Fernsteuerung."
+  },
+  {
+    "id": "SUP-01",
+    "name": "Dienstleister & Lieferanten",
+    "action": "Dienstleister anlegen",
+    "cols": [
+      "Unternehmen",
+      "Gewerk",
+      "Region",
+      "Reaktionszeit",
+      "Status"
+    ],
+    "tabs": [
+      "Firmen",
+      "Gewerke",
+      "Konditionen",
+      "Aufträge",
+      "Nachweise",
+      "Bewertungen"
+    ],
+    "title": "Dienstleister- und Lieferantenakte",
+    "path": "Einkauf → Dienstleister → Firmenakte",
+    "layout": "Liste nach Gewerk, Region, Vertrag und Verfügbarkeit; Firmenakte mit Aufträgen, Rechnungen, Reaktionszeiten, Reklamationen und ablaufenden Nachweisen.",
+    "example": "Bei einem Heizungsschaden stehen nur passende und berechtigte Fachfirmen zur Auswahl; ein abgelaufener Versicherungsnachweis erscheint als Warnung.",
+    "limits": "Bankdatenänderungen gesondert verifizieren; Bewertungen anhand nachweisbarer Aufträge, keine versteckten Provisionen."
+  },
+  {
+    "id": "SUP-02",
+    "name": "Ausschreibung & Vergabe",
+    "action": "Ausschreibung erstellen",
+    "cols": [
+      "Ausschreibung",
+      "Objekt",
+      "Angebote",
+      "Budget",
+      "Status"
+    ],
+    "tabs": [
+      "Anfragen",
+      "Angebote",
+      "Positionsvergleich",
+      "Kriterien",
+      "Vergabe",
+      "Beschluss"
+    ],
+    "title": "Ausschreibung, Angebotsvergleich und Vergabe",
+    "path": "Einkauf → Ausschreibungen → Neue Anfrage",
+    "layout": "Matrix mit Position, Menge, Einheit, Preis, enthalten/fehlend, Lieferzeit, Garantie und Kriterien; Angebotsversionen und Entscheidungsvorlage.",
+    "example": "Das nominell billigste Angebot enthält keine Entsorgung. Vergleich zeigt die Lücke und fordert Klärung vor Vergabe an.",
+    "limits": "Fehlende Position nie als null rechnen; anwendbare Angebotseinholungspflichten und Ausnahmen dokumentieren."
+  },
+  {
+    "id": "SUP-03",
+    "name": "Auftragsmanagement",
+    "action": "Auftrag vorbereiten",
+    "cols": [
+      "Auftrag",
+      "Firma",
+      "Termin",
+      "Wert",
+      "Status"
+    ],
+    "tabs": [
+      "Aufträge",
+      "Termine",
+      "Nachträge",
+      "Leistungsnachweise",
+      "Rechnungen",
+      "Handwerkerportal"
+    ],
+    "title": "Auftragsabwicklung und Handwerkerportal",
+    "path": "Aufträge → Arbeitsauftrag → Portalansicht",
+    "layout": "Interne Auftragsakte mit Freigabe, Status, Auftragswert, Nachträgen, Termin und Rechnung; externe mobile Ansicht nur mit freigegebenem Leistungsumfang und Kontakt.",
+    "example": "Der Installateur meldet zusätzliche Arbeit; der Verwalter prüft Mehrkosten und genehmigt einen Nachtrag, bevor die Rechnung den höheren Preis enthält.",
+    "limits": "Keine Zugriffsmöglichkeit auf andere Aufträge; Auftragsannahme, Leistungserbringung und Abnahme getrennt führen."
+  },
+  {
+    "id": "SUP-04",
+    "name": "Versicherungen & Erstattung",
+    "action": "Versicherungsfall anlegen",
+    "cols": [
+      "Schadenfall",
+      "Polizze",
+      "Gemeldet",
+      "Erstattet",
+      "Status"
+    ],
+    "tabs": [
+      "Polizzen",
+      "Schadensfälle",
+      "Gutachten",
+      "Erstattungen",
+      "Selbstbehalt",
+      "Fristen"
+    ],
+    "title": "Versicherungen und Schadenerstattung",
+    "path": "Versicherungen → Polizzen / Schäden",
+    "layout": "Schadenerstattungsakte mit Schaden, Polizze, Fotos, Rechnungen, Gutachten, gemeldetem/anerkanntem/bezahlt­em Betrag, Selbstbehalt und Wiedervorlage.",
+    "example": "Von einer Reparaturrechnung werden zunächst nur Teile erstattet. System zeigt erwarteten offenen Rest getrennt von bestätigter Leistung.",
+    "limits": "Keine Deckungszusage aus KI; tatsächlicher Zahlungseingang über Bankabgleich."
+  },
+  {
+    "id": "LEG-01",
+    "name": "Eigentümer & Anteile",
+    "action": "Eigentümerwechsel erfassen",
+    "cols": [
+      "Eigentümer",
+      "Einheit",
+      "Anteil",
+      "Stichtag",
+      "Status"
+    ],
+    "tabs": [
+      "Eigentümer",
+      "Anteile",
+      "Vollmachten",
+      "Mandate",
+      "Wechsel",
+      "Historie"
+    ],
+    "title": "Eigentümer, Anteile und Mandate",
+    "path": "Recht → Eigentümergemeinschaften → Eigentümerliste",
+    "layout": "Stichtagsbezogene Eigentümerliste mit Anteilen, Vollmachten, Stimmrecht, offenen Fällen und Historie; Rechtsträger und Mandat separat.",
+    "example": "Ein Eigentümerwechsel wird zum bestätigten Stichtag eingetragen. Vergangene Versammlungsstimmen bleiben unverändert, zukünftige Portalrechte werden angepasst.",
+    "limits": "Unklare Anteile oder Vertretung zur Klärung markieren; keine pauschale Rückdatierung."
+  },
+  {
+    "id": "LEG-02",
+    "name": "Versammlungen & Beschlüsse",
+    "action": "Versammlung planen",
+    "cols": [
+      "Versammlung / Beschluss",
+      "Objekt",
+      "Termin",
+      "Stimmanteile",
+      "Status"
+    ],
+    "tabs": [
+      "Einladungen",
+      "Tagesordnung",
+      "Vollmachten",
+      "Abstimmung",
+      "Protokoll",
+      "Anfechtung",
+      "Maßnahmen"
+    ],
+    "title": "Versammlungen, Beschlüsse und Umsetzung",
+    "path": "Recht → Versammlungen → Neue Versammlung",
+    "layout": "Versammlungsassistent mit Fristen, Teilnehmern, Stimmanteilen, Beschlussstatus, Protokoll, Nachweisen, Anfechtungsfrist und Maßnahmenliste.",
+    "example": "Eine Heizungssanierung wird zur Abstimmung gestellt. Die geprüfte Mehrheitslogik zeigt beide maßgeblichen Alternativen; nach Voraussetzungen wird ein Projekt angelegt.",
+    "limits": "Stimmen nach gültigem Recht und Zeitpunkt, nicht nach Kopfzahl; unklare Vollmachten blockieren Ergebnisfreigabe; digitale Abstimmung nur zulässig konfigurieren."
+  },
+  {
+    "id": "LEG-03",
+    "name": "Rechtliche Fristen",
+    "action": "Frist anlegen",
+    "cols": [
+      "Frist",
+      "Objekt",
+      "Quelle",
+      "Fällig",
+      "Status"
+    ],
+    "tabs": [
+      "Kalender",
+      "Rechtsregister",
+      "Vorfristen",
+      "Zustellung",
+      "Nachweise"
+    ],
+    "title": "Fristen, Zustellung und Rechtsregister",
+    "path": "Recht → Fristenkalender → Fristakte",
+    "layout": "Kalender mit Rechtsfrist, interner Vorfrist und Eskalation; Quelle, Berechnungsweg, Nachweis und Verantwortlicher; Filter ungeklärt/überfällig.",
+    "example": "Nach Bekanntgabe eines Beschlusses erfasst der Verwalter das relevante Ereignis und dessen Nachweis. System berechnet die passende Frist nach freigegebener Regel.",
+    "limits": "Keine Frist aus bloßer E-Mail-Sendezeit ableiten, wenn anderes Ereignis maßgeblich ist; Rechtsprüfung bei Sonderfällen."
+  },
+  {
+    "id": "LEG-04",
+    "name": "Rechtsfälle & Beweise",
+    "action": "Rechtsfall anlegen",
+    "cols": [
+      "Fall",
+      "Objekt",
+      "Forderung",
+      "Nächste Frist",
+      "Status"
+    ],
+    "tabs": [
+      "Chronologie",
+      "Schriftsätze",
+      "Beweise",
+      "Fristen",
+      "Kosten",
+      "Export"
+    ],
+    "title": "Rechtsfälle und Beweismappe",
+    "path": "Recht → Rechtsfälle → Fallakte",
+    "layout": "Chronologie, Forderungsentwicklung, Fristen, Beweismittel, Kosten, Rückstellungen, Schriftsätze und Zugriffskontrolle.",
+    "example": "Eine strittige Forderung wird an den Rechtsanwalt übergeben. Freigegebene Unterlagen werden geordnet mit Quellen und Zeitpunkten exportiert.",
+    "limits": "Nur erforderliche Beweismittel exportieren; keine automatische Rechtsentscheidung oder unkontrollierter Versand."
+  },
+  {
+    "id": "LEG-05",
+    "name": "Compliance-Matrix",
+    "action": "Pflicht prüfen",
+    "cols": [
+      "Objekt",
+      "Liftprüfung",
+      "Brandschutz",
+      "Abrechnung",
+      "Status"
+    ],
+    "tabs": [
+      "Pflichtenmatrix",
+      "Quellen",
+      "Nachweise",
+      "Ausnahmen",
+      "Risiken"
+    ],
+    "title": "Compliance-Matrix und Betreiberpflichten",
+    "path": "Recht → Compliance → Objektpflichten",
+    "layout": "Matrix Objekte × Pflichten mit Status erfüllt, offen, überfällig, nicht anwendbar, ungeklärt; Detail mit Regel, Quelle, Prüfbericht und Historie.",
+    "example": "Eine überfällige Prüfung erzeugt eine Eskalation. Ein nicht anwendbarer Prüfpunkt wird mit begründeter Ausnahme und Gültigkeit gespeichert.",
+    "limits": "Keine grüne Gesamtbewertung bei unbekannter Rechtslage; sicherheitskritische Punkte separat eskalieren."
+  },
+  {
+    "id": "RENT-01",
+    "name": "Vermietung & Leerstand",
+    "action": "Interessent anlegen",
+    "cols": [
+      "Einheit",
+      "Interessent",
+      "Leerstand",
+      "Mietzins",
+      "Status"
+    ],
+    "tabs": [
+      "Leerstand",
+      "Pipeline",
+      "Exposés",
+      "Besichtigungen",
+      "Unterlagen",
+      "Mietvertrag"
+    ],
+    "title": "Leerstand und Vermietung",
+    "path": "Vermietung → Leerstand → Interessentenpipeline",
+    "layout": "Pipeline Interessiert, Besichtigung, Unterlagen, Entscheidung, Vertragsentwurf, Vermietet; Leerstandstage, entgangene Miete, Renovierung und Veröffentlichung.",
+    "example": "Wohnung wird in sechs Wochen frei. Renovierung und Besichtigungen werden geplant, Exposé nach Freigabe veröffentlicht und nach Vermietung deaktiviert.",
+    "limits": "Keine automatisierte Bewerberselektion anhand sensibler Merkmale; personenbezogene Daten minimieren und löschen, wenn zulässig."
+  },
+  {
+    "id": "RENT-02",
+    "name": "Übergaben & Rücknahmen",
+    "action": "Übergabe starten",
+    "cols": [
+      "Übergabe",
+      "Einheit",
+      "Termin",
+      "Räume",
+      "Status"
+    ],
+    "tabs": [
+      "Raumcheck",
+      "Fotovergleich",
+      "Zähler",
+      "Schlüssel",
+      "Unterschrift",
+      "Kaution"
+    ],
+    "title": "Übergabe, Rücknahme und Wohnungszustand",
+    "path": "Vermietung → Übergaben → Mobiles Protokoll",
+    "layout": "Raumliste mit Fotovergleich, Pflichtprüfpunkten, Zähler- und Schlüsselübersicht, Signatur, offenen Maßnahmen und Kautionsprüflink.",
+    "example": "Beim Auszug wird eine dokumentierte alte Beschädigung vom neuen Zustand getrennt. Der KI-Fotovergleich markiert Veränderungen für menschliche Prüfung.",
+    "limits": "Normale Abnutzung nicht automatisch als Schaden bewerten; Unterschrift und Version nachvollziehbar; fehlende Unterschrift markieren."
+  },
+  {
+    "id": "PORT-01",
+    "name": "Mieterportal",
+    "action": "Schaden melden",
+    "cols": [
+      "Mein Anliegen",
+      "Einheit",
+      "Termin",
+      "Letzte Nachricht",
+      "Status"
+    ],
+    "tabs": [
+      "Startseite",
+      "Meine Anliegen",
+      "Vertrag",
+      "Vorschreibungen",
+      "Dokumente",
+      "Zähler",
+      "Mitteilungen",
+      "Profil"
+    ],
+    "title": "Mieterportal",
+    "path": "Portal → Meine Wohnung / Anliegen",
+    "layout": "Mobile Startansicht mit Notfallkontakt, Dokumenten, offenen Anliegen, Zahlstatus, Mitteilungen, Terminen, persönlichen Daten und Sprache.",
+    "example": "Ein Mieter meldet einen tropfenden Wasserhahn. Er sieht Bearbeitungsstatus, bestätigten Termin und Rückfragen, nicht interne Kostenverhandlungen.",
+    "limits": "Historische Zugriffe nur berechtigt; keine fremden Mieterdaten, internen Notizen oder kompletten Objektkontostände."
+  },
+  {
+    "id": "PORT-02",
+    "name": "Eigentümerportal",
+    "action": "Anfrage stellen",
+    "cols": [
+      "Meine Information",
+      "Objekt",
+      "Datum",
+      "Wert",
+      "Status"
+    ],
+    "tabs": [
+      "Startseite",
+      "Beiträge",
+      "Abrechnungen",
+      "Belege",
+      "Rücklagen",
+      "Projekte",
+      "Beschlüsse",
+      "Abstimmen"
+    ],
+    "title": "Eigentümerportal",
+    "path": "Portal → Meine Liegenschaften → Finanzen / Beschlüsse",
+    "layout": "Kacheln für eigene Beiträge, freigegebene Objektkennzahlen, Projekte, Abrechnungen, Beschlüsse, Versammlung und Dokumente; eigener Anteil klar vom Gesamtbestand getrennt.",
+    "example": "Eigentümer prüft die geplante Dachsanierung und sieht seinen nach freigegebenem Schlüssel berechneten Kostenanteil in einem Szenario.",
+    "limits": "Keine Einsicht in unzulässige Personendaten; Szenario nicht als verbindliche Vorschreibung ausgeben."
+  },
+  {
+    "id": "PORT-03",
+    "name": "Handwerkerportal",
+    "action": "Auftrag annehmen",
+    "cols": [
+      "Auftrag",
+      "Objekt",
+      "Termin",
+      "Leistung",
+      "Status"
+    ],
+    "tabs": [
+      "Aufträge",
+      "Termine",
+      "Nachträge",
+      "Fotos",
+      "Regiebericht",
+      "Rechnung"
+    ],
+    "title": "Handwerkerportal und Hausbetreuer-App",
+    "path": "Externe App → Meine Aufträge / Mein Rundgang",
+    "layout": "Zwei rollenspezifische Startansichten: Handwerker mit Auftrags-, Nachtrags- und Rechnungsupload; Hausbetreuer mit Rundgang, Checkliste, Zeit und Materialbedarf.",
+    "example": "Hausbetreuer scannt QR im Stiegenhaus und meldet defekte Beleuchtung; der Verwalter erstellt Auftrag an Elektriker, der nur die notwendigen Angaben erhält.",
+    "limits": "Keine versteckte Standortüberwachung; temporäre Rechte nach Auftrag entziehen; keine Rechnung aus bloßem Häkchen."
+  },
+  {
+    "id": "PORT-04",
+    "name": "Hausbetreuer-App",
+    "action": "Rundgang starten",
+    "cols": [
+      "Aufgabe",
+      "Objekt",
+      "Fällig",
+      "Checkpunkte",
+      "Status"
+    ],
+    "tabs": [
+      "Tagesaufgaben",
+      "Rundgang",
+      "Mängel",
+      "Zeit",
+      "Material",
+      "Offline"
+    ],
+    "title": "Handwerkerportal und Hausbetreuer-App",
+    "path": "Externe App → Meine Aufträge / Mein Rundgang",
+    "layout": "Zwei rollenspezifische Startansichten: Handwerker mit Auftrags-, Nachtrags- und Rechnungsupload; Hausbetreuer mit Rundgang, Checkliste, Zeit und Materialbedarf.",
+    "example": "Hausbetreuer scannt QR im Stiegenhaus und meldet defekte Beleuchtung; der Verwalter erstellt Auftrag an Elektriker, der nur die notwendigen Angaben erhält.",
+    "limits": "Keine versteckte Standortüberwachung; temporäre Rechte nach Auftrag entziehen; keine Rechnung aus bloßem Häkchen."
+  },
+  {
+    "id": "PORT-05",
+    "name": "Digitale Haustafel",
+    "action": "Aushang erstellen",
+    "cols": [
+      "Aushang",
+      "Objekt",
+      "Anzeige von",
+      "Anzeige bis",
+      "Status"
+    ],
+    "tabs": [
+      "Aushänge",
+      "Vorlagen",
+      "Zeitplan",
+      "Displays",
+      "Druckvorschau"
+    ],
+    "title": "Digitale Haustafel und Bewohnerinformationen",
+    "path": "Kommunikation → Aushänge → Veröffentlichung",
+    "layout": "Aushangeditor, Zeitplan, Displaystatus, Vorlagen für Wasserabschaltung, Liftwartung, Mülltermine und Notfallkontakte; Druckansicht.",
+    "example": "Wasserabschaltung am Dienstag wird vorab auf Haustafel und Portal veröffentlicht; danach verschwindet die Mitteilung automatisch.",
+    "limits": "Gesetzlich notwendige Bekanntmachungsformen separat erfüllen; öffentliche Displays ohne private Daten."
+  },
+  {
+    "id": "ENT-01",
+    "name": "Mitarbeiter & Zeiterfassung",
+    "action": "Zeit buchen",
+    "cols": [
+      "Mitarbeiter",
+      "Rolle",
+      "Offene Aufgaben",
+      "Zeit diese Woche",
+      "Status"
+    ],
+    "tabs": [
+      "Team",
+      "Zeiten",
+      "Auslastung",
+      "Urlaub",
+      "Vertretung",
+      "Wissen"
+    ],
+    "title": "Mitarbeiter, Zeit und Wissen",
+    "path": "Unternehmen → Team → Mitarbeiter / Zeiterfassung",
+    "layout": "Teamkalender, Arbeitslast nach Vorgängen, Zeitbuchungen, offene Übergaben, Schulungs- und Wissensartikel.",
+    "example": "Ein Mitarbeiter wird krank. Teamleitung sieht kritische Aufgaben und kann Vertretungen mit befristetem Zugriff bestätigen.",
+    "limits": "Keine pauschale Überwachung oder automatische Leistungsbewertung einzelner Personen; Zeiterfassung nur zweckgebunden."
+  },
+  {
+    "id": "ENT-02",
+    "name": "Vertriebs-CRM",
+    "action": "Vertriebschance anlegen",
+    "cols": [
+      "Verwaltungsmandat",
+      "Einheiten",
+      "Honorar/Monat",
+      "Nächster Schritt",
+      "Status"
+    ],
+    "tabs": [
+      "Pipeline",
+      "Interessenten",
+      "Kalkulation",
+      "Angebote",
+      "Wiedervorlage"
+    ],
+    "title": "Neukundenakquise und Verwaltungsangebote",
+    "path": "Vertrieb → Mandatspipeline → Neues Angebot",
+    "layout": "Pipeline Erstkontakt, Besichtigung, Kalkulation, Angebot, Verhandlung, Gewonnen/Verloren; Honorarrechner und Wiedervorlage.",
+    "example": "Ein Objekt mit 45 Einheiten wird besichtigt; zusätzliche Anlagen und erwartete Serviceaufgaben fließen in die Honorarplanung ein.",
+    "limits": "Kein aktives Mandat ohne bestätigten Vertrag; Marketingkontakte zweckgebunden behandeln."
+  },
+  {
+    "id": "ENT-03",
+    "name": "Objektübernahme & Übergabe",
+    "action": "Übernahme starten",
+    "cols": [
+      "Objekt",
+      "Datengruppen",
+      "Fortschritt",
+      "Offene Fehler",
+      "Status"
+    ],
+    "tabs": [
+      "Checkliste",
+      "Stammdaten",
+      "Dokumente",
+      "Salden",
+      "Schlüssel",
+      "Export",
+      "Rechteentzug"
+    ],
+    "title": "Objektübernahme und Verwaltungsende",
+    "path": "Immobilien → Übernahme / Übergabe → Checkliste",
+    "layout": "Übernahme-Cockpit mit Fortschritt je Datengruppe, Fehlern, Saldenabstimmung und Verantwortlichen; Übergabeexport mit Manifest und Rechteentzug.",
+    "example": "Bei Verwalterwechsel fehlen zwei Prüfberichte und ein Rücklagennachweis. Checkliste dokumentiert offene Übergabepunkte statt diese als vorhanden zu markieren.",
+    "limits": "Keine produktive Migration ohne Abgleich und Freigabe; historische Daten und Rechte bei Verwaltungsende korrekt behandeln."
+  },
+  {
+    "id": "ENT-04",
+    "name": "Controlling & Berichte",
+    "action": "Bericht erstellen",
+    "cols": [
+      "Bericht",
+      "Zeitraum",
+      "Kennzahl",
+      "Wert",
+      "Status"
+    ],
+    "tabs": [
+      "Kennzahlen",
+      "Berichtsdesigner",
+      "Vergleiche",
+      "Zeitverlauf",
+      "Export"
+    ],
+    "title": "Controlling und Berichtsdesigner",
+    "path": "Unternehmen → Reports → Portfolio",
+    "layout": "Kennzahlen Umsatz, Deckungsbeitrag, Kosten/m², Leerstand, Rückstände, Schäden, SLA, Rücklagen und Budget; Filter, Vergleich, Datenstand und Abdeckung.",
+    "example": "Geschäftsführung sieht drei unrentable Mandate und öffnet Zeit-, Honorar- und Kostendetails, um mögliche Ursachen zu prüfen.",
+    "limits": "Keine Vermischung eigener und fremder Gelder; keine scheinpräzise Kennzahl aus unvollständigen Daten."
+  },
+  {
+    "id": "INT-01",
+    "name": "Digitaler Gebäudezwilling",
+    "action": "Bauteil hinzufügen",
+    "cols": [
+      "Bauteil",
+      "Standort",
+      "Alter",
+      "Lebenszyklus",
+      "Status"
+    ],
+    "tabs": [
+      "Gebäudeplan",
+      "Anlagen",
+      "Schäden",
+      "Wartungen",
+      "Kosten",
+      "Risiken"
+    ],
+    "title": "Digitaler Gebäudezwilling",
+    "path": "Intelligence → Gebäudezwilling → Objekt / Ebene",
+    "layout": "Interaktiver Gebäudeplan oder Baum mit Filter Technik, Schäden, Wartung, Kosten und Risiken; Klick auf Bauteil öffnet Anlagenpass, Kosten und verbundene Einheiten. Optional IFC/BIM mit geeignetem Adapter.",
+    "example": "Ein Verwalter klickt im Grundriss auf die zentrale Heizung und sieht alle versorgten Wohnungen, Kostenhistorie, letzte Prüfung, Wartungsvertrag und offene Sanierungsvorschläge.",
+    "limits": "3D nicht voraussetzen; keine erfundenen Leitungsverläufe; unvollständige Pläne und fehlende Daten sichtbar kennzeichnen."
+  },
+  {
+    "id": "INT-02",
+    "name": "Gebäude-Gesundheitsindex",
+    "action": "Bewertung öffnen",
+    "cols": [
+      "Liegenschaft",
+      "Score",
+      "Datenabdeckung",
+      "Trend",
+      "Status"
+    ],
+    "tabs": [
+      "Portfolio",
+      "Dimensionen",
+      "Risiken",
+      "Historie",
+      "Gewichtung"
+    ],
+    "title": "Gebäude-Gesundheitsindex",
+    "path": "Intelligence → Gebäudezustand → Portfolio",
+    "layout": "Score je Objekt mit Datenabdeckung, Trends und Teildimensionen Technik, Finanzen, Compliance, Energie, Dokumente; kritische Risiken separat, Gewichtung mit Version.",
+    "example": "Haus A hat gute Finanzen, aber einen ungeklärten Brandschutzbefund. Ein guter Gesamtwert verdeckt die kritische Warnung nicht.",
+    "limits": "Unbekannte Daten sind kein positiver Befund; Index nicht als behördliche Sicherheitszertifizierung ausgeben."
+  },
+  {
+    "id": "INT-03",
+    "name": "Vorausschauende Instandhaltung",
+    "action": "Prüfaufgabe erstellen",
+    "cols": [
+      "Anlage",
+      "Alter",
+      "Risikofaktor",
+      "Prognose",
+      "Status"
+    ],
+    "tabs": [
+      "Risikorangliste",
+      "Kostenkurve",
+      "Lebensdauer",
+      "Evidenz",
+      "Maßnahmen"
+    ],
+    "title": "Vorausschauende Instandhaltung",
+    "path": "Intelligence → Anlagenprognosen → Handlungsvorschläge",
+    "layout": "Rangliste nach nachvollziehbarem Risiko und Datenqualität, Zeitlinie, Kostenkurve, erwartete Restnutzungsdauer als Bandbreite, Ursachen und Prüfaufgaben.",
+    "example": "Ein 24 Jahre alter Lift verursacht wiederholt Störungen. Das System vergleicht dokumentierte Reparaturkosten und mögliche Modernisierung, ohne Ausfalltermin zu behaupten.",
+    "limits": "Prognose nie als sichere Vorhersage; Fachprüfung und Notfallmeldungen haben Vorrang."
+  },
+  {
+    "id": "INT-04",
+    "name": "Sanierungs- & Rücklagensimulator",
+    "action": "Szenario speichern",
+    "cols": [
+      "Variante",
+      "Investition",
+      "Zeitpunkt",
+      "Finanzierungslücke",
+      "Status"
+    ],
+    "tabs": [
+      "Szenarien",
+      "Annahmen",
+      "Finanzierung",
+      "Anteile",
+      "Beschlussvorlage"
+    ],
+    "title": "Sanierungs- und Rücklagensimulator",
+    "path": "Intelligence → Sanierungssimulator → Szenario",
+    "layout": "Zwei bis vier Varianten nebeneinander, interaktive Zeitachse, Mindestbestand, Finanzierungslücke, Eigentümeranteil, Annahmen und PDF-Export für Beschlussvorbereitung.",
+    "example": "85.000 € Rücklage plus 2.000 € monatlich über 36 Monate ergibt ohne sonstige Bewegungen 157.000 €; bei 180.000 € Kosten fehlen 23.000 €. Varianten zeigen Alternativen, Aufteilung nach gültigem Schlüssel.",
+    "limits": "Simulation niemals direkt buchen; nicht bewilligte Förderung separat; Parameter und Modellstand speichern."
+  },
+  {
+    "id": "INT-05",
+    "name": "Gesetzes- & Compliance-Radar",
+    "action": "Regelwirkung prüfen",
+    "cols": [
+      "Änderung",
+      "Quelle",
+      "Betroffene Verträge",
+      "Unklar",
+      "Status"
+    ],
+    "tabs": [
+      "Quellenfeed",
+      "Versionsdiff",
+      "Betroffene Objekte",
+      "Auswirkungen",
+      "Umsetzung"
+    ],
+    "title": "Gesetzes-Radar mit Bestandswirkung",
+    "path": "Intelligence → Rechtsänderungen → Impact-Analyse",
+    "layout": "Quellenfeed, Versionsdiff, Trefferliste mit betroffen/nicht betroffen/unklar, finanzielle Differenzen, Vertragsbezug, Frist und Fortschrittsstatus.",
+    "example": "Neue Mietzinsregel betrifft zwei von fünf Testverträgen; ein Vertrag bleibt mangels Klassifizierung ungeklärt. Erst nach Fachfreigabe entstehen konkrete Aufgaben.",
+    "limits": "Keine ungeprüfte automatische Rechtsauslegung, Regelaktivierung, Rückbuchung oder Vertragsnachricht; amtliche Quelle und Stand hinterlegen."
+  },
+  {
+    "id": "INT-06",
+    "name": "KI-Telefonservice",
+    "action": "Anruf prüfen",
+    "cols": [
+      "Anruf",
+      "Anliegen",
+      "Sprache",
+      "Vorgang",
+      "Status"
+    ],
+    "tabs": [
+      "Anrufliste",
+      "Zusammenfassung",
+      "Identität",
+      "Tickets",
+      "Rückrufe",
+      "Eskalation"
+    ],
+    "title": "KI-Telefonservice",
+    "path": "Intelligence → Telefonzentrale → Anrufakte",
+    "layout": "Anrufliste mit Uhrzeit, Sprache, Anliegen, Identitätsstatus, Rückruf, Ticket und Notfalleskalation; Transkript nur wenn rechtlich zulässig.",
+    "example": "Ein Bewohner fragt erneut nach Liftreparatur. Nach geeigneter Identitätsprüfung bekommt er den freigegebenen Status; der Anruf wird dem bestehenden Ticket zugeordnet.",
+    "limits": "Notfälle an Menschen/geeignete Notrufstellen; keine vertrauliche Auskunft anhand Rufnummer allein; manueller Fallback bei Providerausfall."
+  },
+  {
+    "id": "INT-07",
+    "name": "Zuständigkeit & Kostenträger",
+    "action": "Prüfung starten",
+    "cols": [
+      "Prüffall",
+      "Bauteil",
+      "Organisation",
+      "Kostenhypothese",
+      "Status"
+    ],
+    "tabs": [
+      "Fälle",
+      "Vertragsklauseln",
+      "Erhaltung",
+      "Kostenträger",
+      "Versicherung",
+      "Entscheidung"
+    ],
+    "title": "Zuständigkeits- und Kostenträgerprüfung",
+    "path": "Schaden → Prüfung → Zuständigkeit",
+    "layout": "Vier getrennte Felder: Wer organisiert, wer ist erhaltungspflichtig, wer trägt möglicherweise Kosten, welche Versicherung kommt in Betracht. Originalklauseln daneben.",
+    "example": "Beschädigtes Fenster: Mietvertrag, Wohnungseigentumsvertrag und Schadensursache lassen keine eindeutige Antwort zu. System zeigt offene Fragen und verweist an Fachperson.",
+    "limits": "Keine verbindliche Rechtsentscheidung durch KI; Sofortmaßnahmen bei Gefahren nicht verzögern."
+  },
+  {
+    "id": "INT-08",
+    "name": "KI-Angebots- & Rechnungsprüfer",
+    "action": "Vergleich starten",
+    "cols": [
+      "Prüfung",
+      "Lieferant",
+      "Abweichung",
+      "Fundstelle",
+      "Status"
+    ],
+    "tabs": [
+      "Angebotsmatrix",
+      "Rechnungsprüfung",
+      "Original",
+      "Abweichungen",
+      "Freigabe"
+    ],
+    "title": "Angebots- und Rechnungsprüfer",
+    "path": "Einkauf / Finanzen → Prüfhinweise → Vergleich",
+    "layout": "Vergleichsmatrix nach Position, Umfang und Einheit; Originalfundstelle, Abweichung absolut/relativ, Ampel nach dokumentierter Toleranz, Entscheidung und Freigabe.",
+    "example": "Angebot B ist 2.300 € billiger als A, enthält aber Entsorgung und Inbetriebnahme nicht. Das System verweigert eine unqualifizierte Rangfolge und erstellt Rückfragen.",
+    "limits": "Fehlende Preise nicht als 0 €; historische Preise nur vergleichbar normalisieren; keine automatische Ablehnung eines Lieferanten."
+  },
+  {
+    "id": "INT-09",
+    "name": "Betriebskosten-Benchmarking",
+    "action": "Vergleichsgruppe anlegen",
+    "cols": [
+      "Objekt",
+      "Kosten/m²/Jahr",
+      "Vergleichsmedian",
+      "Abweichung",
+      "Status"
+    ],
+    "tabs": [
+      "Vergleichsgruppen",
+      "Kostenarten",
+      "Trend",
+      "Datengrundlage",
+      "Maßnahmen"
+    ],
+    "title": "Betriebskosten-Benchmarking",
+    "path": "Intelligence → Kostenvergleich → Vergleichsgruppe",
+    "layout": "Box-/Balkendiagramm und Trend, Gruppenmerkmale, Stichprobengröße, €/m², Kostenarten-Treiber und Vergleich mit Vorjahr.",
+    "example": "Objekt C hat 39,40 €/m² gegenüber 26,80 €/m² Median. Erst nach Vergleichbarkeit der Gruppe wird der Unterschied als Prüfhinweis gewertet.",
+    "limits": "Keine unzulässigen mandantenübergreifenden Rohdaten; Mindeststichprobe, Netto/Brutto und einmalige Kosten berücksichtigen."
+  },
+  {
+    "id": "INT-10",
+    "name": "Mandatsrentabilität",
+    "action": "Mandat analysieren",
+    "cols": [
+      "Mandat",
+      "Honorar/Monat",
+      "Kosten",
+      "Deckungsbeitrag",
+      "Status"
+    ],
+    "tabs": [
+      "Mandate",
+      "Zeitaufwand",
+      "Kostenarten",
+      "Marge",
+      "Szenarien"
+    ],
+    "title": "Mandatsrentabilität",
+    "path": "Unternehmen → Intelligence → Mandatswirtschaftlichkeit",
+    "layout": "Deckungsbeitrag, Marge, Kosten je Einheit, Aufwandsarten, Datenabdeckung und Trend, Detail bis zur Leistungszeit. Eigene und fremde Gelder klar getrennt.",
+    "example": "650 € Honorar abzüglich 17 Stunden à 38 € und 80 € Gemeinkosten ergibt im vereinfachten Beispiel −76 € im Monat.",
+    "limits": "Nicht erfasste Zeit offen anzeigen; keine automatische Kündigung oder Honorarerhöhung."
+  },
+  {
+    "id": "INT-11",
+    "name": "Sonderhonorar-Radar",
+    "action": "Vorschlag prüfen",
+    "cols": [
+      "Leistung",
+      "Mandat",
+      "Vertragsbezug",
+      "Vorschlag",
+      "Status"
+    ],
+    "tabs": [
+      "Kandidaten",
+      "Klauseln",
+      "Leistungsnachweise",
+      "Freigabe",
+      "Honorarnote"
+    ],
+    "title": "Sonderhonorar-Erkennung",
+    "path": "Unternehmen → Honorarpotenziale → Prüfliste",
+    "layout": "Kandidatenliste mit Begründung, Klauselfundstelle, Umfang, Vorschlagsbetrag, Duplikatwarnung, abgelehnt/freigegeben/verrechnet.",
+    "example": "Zusatzversammlung wurde dokumentiert. System erkennt eine mögliche vertragliche Sonderleistung und schlägt einen Entwurf vor, sofern nicht bereits in Pauschale enthalten.",
+    "limits": "Keine Rechnung allein aufgrund eines KI-Vorschlags; bei unklarer Vereinbarung fachlich prüfen."
+  },
+  {
+    "id": "INT-12",
+    "name": "Liquiditäts- & Erstattungsradar",
+    "action": "Prognose erstellen",
+    "cols": [
+      "Objekt / Fall",
+      "Aktuell",
+      "Minimum / Rest",
+      "Zeitpunkt",
+      "Status"
+    ],
+    "tabs": [
+      "Liquidität",
+      "Basis / Stress",
+      "Zuflüsse",
+      "Erstattungen",
+      "Maßnahmen"
+    ],
+    "title": "Liquiditäts- und Erstattungsradar",
+    "path": "Intelligence → Finanzradar → Objektprognose",
+    "layout": "Prognosekurve mit Basis-/Stressszenario, erwarteten vs. gesicherten Zuflüssen, Warnschwelle, Zeitpunkt des Minimums, offene Versicherungsreste.",
+    "example": "Eine Dachrechnung ist im April fällig, Erstattung noch nicht bestätigt. Das Stressszenario zeigt möglichen Engpass und die zuständige Person erhält einen Prüfauftrag.",
+    "limits": "Zuflüsse nicht als sicher behandeln; keine Übertragung zwischen Gemeinschaften, keine automatische Kreditaufnahme."
+  },
+  {
+    "id": "INT-13",
+    "name": "Gewährleistungsradar",
+    "action": "Anspruch prüfen",
+    "cols": [
+      "Anlage / Schaden",
+      "Einbau",
+      "Lieferant",
+      "Nachweis",
+      "Status"
+    ],
+    "tabs": [
+      "Kandidaten",
+      "Fristen",
+      "Originalbelege",
+      "Ansprüche",
+      "Korrespondenz"
+    ],
+    "title": "Gewährleistungs- und Garantieradar",
+    "path": "Technik → Schaden / Anlage → Anspruchsprüfung",
+    "layout": "Kandidaten mit Originalbeleg, Fristtyp, Ausgangsdatum, Geltungsbereich, zuständigem Lieferanten, Status geprüft/ungeklärt/abgeschlossen.",
+    "example": "Pumpe wurde vor 14 Monaten ersetzt. System zeigt Rechnung und Abnahme und erinnert an Prüfung eines möglichen Anspruchs vor kostenpflichtiger Beauftragung.",
+    "limits": "Garantie und Gewährleistung nicht gleichsetzen; kein behaupteter Anspruch ohne Fachprüfung."
+  },
+  {
+    "id": "INT-14",
+    "name": "Schadensmuster & Ursachen",
+    "action": "Cluster prüfen",
+    "cols": [
+      "Muster",
+      "Objekt",
+      "Meldungen",
+      "Hypothese",
+      "Status"
+    ],
+    "tabs": [
+      "Cluster",
+      "Gebäudeplan",
+      "Zeitachse",
+      "Hypothesen",
+      "Gegenbelege",
+      "Maßnahmen"
+    ],
+    "title": "Gebäudeweites Schadensmuster-Management",
+    "path": "Intelligence → Schadensmuster → Ursachencluster",
+    "layout": "Grundriss/Objektbaum mit Ereignispunkten, Zeitlinie, Cluster, Hypothesen, Gegenbelege, Maßnahmen und Wiederholungsrate.",
+    "example": "Mehrere Schimmelmeldungen an derselben Fassadenseite werden markiert. Ursache bleibt eine Hypothese, bis fachliche Untersuchung erfolgt.",
+    "limits": "Keine automatische Schuldzuweisung an Bewohner; Einzelfälle und akute Maßnahmen erhalten; Datenqualität dokumentieren."
+  },
+  {
+    "id": "INT-15",
+    "name": "KI-Objektübernahme",
+    "action": "Unterlagen importieren",
+    "cols": [
+      "Quelle",
+      "Extrahierte Daten",
+      "Konfidenz",
+      "Unklar",
+      "Status"
+    ],
+    "tabs": [
+      "Quellen",
+      "Mapping",
+      "Dubletten",
+      "Validierung",
+      "Saldenabgleich",
+      "Importfreigabe"
+    ],
+    "title": "KI-Objektübernahme-Assistent",
+    "path": "Immobilien → Übernahme → Dokumentenimport",
+    "layout": "Importcockpit mit Quellenvorschau, Mapping, Konfidenz, Dubletten, ungeklärten Werten und Vollständigkeitsgrad je Kategorie.",
+    "example": "Mehrere Excel-Dateien und gescannte Nutzwertgutachten enthalten abweichende Top-Bezeichnungen. Assistent schlägt Mapping vor und verlangt Entscheidung bei Konflikten.",
+    "limits": "Keine erfundenen Stammdaten oder automatische Produktivübernahme; Herkunft jeder Information erhalten."
+  },
+  {
+    "id": "INT-16",
+    "name": "Dienstleistervergleich",
+    "action": "Kriterien anpassen",
+    "cols": [
+      "Dienstleister",
+      "Qualität",
+      "Reaktion",
+      "Dokumentation",
+      "Status"
+    ],
+    "tabs": [
+      "Vergleich",
+      "Gewichte",
+      "Kriterien",
+      "Datenabdeckung",
+      "Auftragsverlauf"
+    ],
+    "title": "Intelligenter Dienstleistervergleich",
+    "path": "Einkauf → Dienstleistervergleich → Auswahlassistent",
+    "layout": "Vergleich nach Preis, Qualität, Reaktion, Termintreue, Reklamationen und Dokumentation; Datenabdeckung, Mindestkriterien und Rankingbegründung.",
+    "example": "Eine Firma ist günstig, reagiert aber langsam bei Notfällen. Für einen dringenden Auftrag priorisiert ein freigegebenes Kriterienprofil Verfügbarkeit und Eignung.",
+    "limits": "Keine willkürlichen Bewertungen, keine versteckten Provisionen, kein automatischer Zuschlag."
+  },
+  {
+    "id": "INT-17",
+    "name": "Service-Frühwarnsystem",
+    "action": "Prozess analysieren",
+    "cols": [
+      "Prozess",
+      "Objekt",
+      "Wiederholungen",
+      "SLA",
+      "Status"
+    ],
+    "tabs": [
+      "Heatmap",
+      "SLA-Trend",
+      "Wiedereröffnungen",
+      "Cluster",
+      "Maßnahmen"
+    ],
+    "title": "Service- und Beschwerde-Frühwarnsystem",
+    "path": "Intelligence → Servicequalität → Auffälligkeiten",
+    "layout": "Heatmap je Prozess/Objekt, SLA-Trend, Dublettencluster, Stichproben und Eskalation; kein personenbezogener Beschwerdeführer-Score.",
+    "example": "Zu einer Liftstörung kommen fünf Nachfragen, weil kein bestätigter Termin vorliegt. System erkennt das Serviceproblem und schlägt eine Statusmitteilung vor.",
+    "limits": "Nicht den Mieter als problematisch bewerten; sachliche Prozessmetriken und Rechte prüfen."
+  },
+  {
+    "id": "INT-18",
+    "name": "Förderungsradar",
+    "action": "Förderfähigkeit prüfen",
+    "cols": [
+      "Programm (Beispiel)",
+      "Projekt",
+      "Potenzial",
+      "Nachweise",
+      "Status"
+    ],
+    "tabs": [
+      "Programme",
+      "Eignung",
+      "Unterlagen",
+      "Fristen",
+      "Anträge",
+      "Auszahlung"
+    ],
+    "title": "Förderungsradar",
+    "path": "Intelligence → Förderungen → Programm / Antrag",
+    "layout": "Programmübersicht mit Quelle, Stand, Eignungskriterien, fehlenden Nachweisen, Fristen, erwarteter/bewilligter/ausbezahlter Förderung und Verantwortlichem.",
+    "example": "Eine geplante thermische Sanierung passt möglicherweise zu einem Förderprogramm. System zeigt fehlende Energieunterlagen und Frist, Finanzierung bleibt bis Bescheid unsicher.",
+    "limits": "Keine Zusage oder Antragseinreichung ohne Freigabe; aktuelle Programme und Kumulierbarkeit fachlich prüfen."
+  },
+  {
+    "id": "INT-19",
+    "name": "Unternehmensgedächtnis",
+    "action": "Wissensfrage stellen",
+    "cols": [
+      "Wissensartikel",
+      "Objektbezug",
+      "Quelle",
+      "Review",
+      "Status"
+    ],
+    "tabs": [
+      "Wissenschat",
+      "Quellen",
+      "Artikel",
+      "Versionen",
+      "Feedback"
+    ],
+    "title": "Unternehmensgedächtnis",
+    "path": "Wissen → Assistent → Quellenbasierte Frage",
+    "layout": "Chat mit Quellenpanel, Datums- und Versionsstand, Objektfilter, Berechtigungen, Feedback; Wissensartikel mit Eigentümer, Reviewdatum und Status.",
+    "example": "Neue Mitarbeiterin fragt nach Besonderheiten der Jahresabrechnung eines Objekts. Antwort verweist auf dokumentierte Sonderregel und aktuelle genehmigte Arbeitsanweisung.",
+    "limits": "Keine erfundenen Quellen, keine fremden Mandanten, keine unberechtigten internen Notizen; bei fehlender Evidenz keine Antwort behaupten."
+  },
+  {
+    "id": "INT-20",
+    "name": "Intelligente Vertretung",
+    "action": "Übergabe vorbereiten",
+    "cols": [
+      "Aufgabe",
+      "Abwesend",
+      "Vertretung",
+      "Fällig",
+      "Status"
+    ],
+    "tabs": [
+      "Übergabe",
+      "Aufgaben",
+      "Fristen",
+      "Berechtigungen",
+      "Rückkehrbericht"
+    ],
+    "title": "Urlaubs- und Ausfallvertretung",
+    "path": "Unternehmen → Vertretungsplanung → Übergabecockpit",
+    "layout": "Übergabeliste mit Fristen, Status, letzter Kommunikation, nächstem Schritt und Freigaberechten; Konfliktwarnung bei fehlender Zuständigkeit.",
+    "example": "Ein Mitarbeiter fällt kurzfristig aus. Drei fällige Rechtsfristen werden hervorgehoben, zulässige Vertretung bestätigt, nach Rückkehr Rechte wieder entzogen.",
+    "limits": "Keine unkontrollierte Rechteausweitung oder selbständige Weitergabe sensibler Fälle."
+  },
+  {
+    "id": "INT-21",
+    "name": "Datenqualitätsprüfer",
+    "action": "Prüflauf starten",
+    "cols": [
+      "Fehler",
+      "Objekt",
+      "Datensatz",
+      "Risiko",
+      "Status"
+    ],
+    "tabs": [
+      "Prüfregeln",
+      "Fehlerliste",
+      "Korrektur",
+      "Ausnahmen",
+      "Verlauf"
+    ],
+    "title": "Datenqualitäts- und Fehlerprüfer",
+    "path": "Intelligence → Datenqualität → Fehlerarbeitsplatz",
+    "layout": "Prüfliste mit kritisch/wichtig/Hinweis, Status offen/zugewiesen/behoben/akzeptierte Ausnahme, Vorher/Nachher, Datenabdeckung.",
+    "example": "Ein aktiver Mietvertrag hat keine Vorschreibung und ein Aufteilungsschlüssel summiert sich nicht korrekt. System markiert beide und verhindert betroffene verbindliche Läufe.",
+    "limits": "Keine erfundenen Werte zum Schließen von Lücken; genehmigte Ausnahmen mit Ablauf, Historie und Verantwortlichem."
+  },
+  {
+    "id": "INT-22",
+    "name": "Geschäftsführungsassistent",
+    "action": "Analyse anfordern",
+    "cols": [
+      "Analyse",
+      "Datenstand",
+      "Ergebnis",
+      "Quellen",
+      "Status"
+    ],
+    "tabs": [
+      "Assistenzchat",
+      "Berichte",
+      "Kennzahlen",
+      "Evidenz",
+      "Entscheidungen"
+    ],
+    "title": "Geschäftsführungsassistent",
+    "path": "Intelligence → Management-Assistent",
+    "layout": "Chat/Report mit Kennzahlen aus fachlichen Services, Definition, Stichtag, Quellen, Unsicherheit und Links; Entscheidungen speichern.",
+    "example": "Auf die Frage nach gefährdeten Rücklagen zeigt das System konkrete Objekte, Berechnungsgrundlage und offene Maßnahmen statt einer generischen Antwort.",
+    "limits": "Kein freies SQL, keine Rechteüberschreitung, keine erfundenen Finanzwerte oder autonome Entscheidungen."
+  },
+  {
+    "id": "INT-23",
+    "name": "Portfolio-Einkauf",
+    "action": "Bündelung anlegen",
+    "cols": [
+      "Bündel",
+      "Gewerk",
+      "Objekte",
+      "Vertragsvolumen",
+      "Status"
+    ],
+    "tabs": [
+      "Bündelungsboard",
+      "Verträge",
+      "Teilnehmer",
+      "Konditionen",
+      "Vergaben"
+    ],
+    "title": "Portfolioübergreifender Einkauf",
+    "path": "Einkauf → Bündelungspotenziale → Sammelausschreibung",
+    "layout": "Bündelungsboard mit Verträgen, Fristen, Leistungsumfang, möglichen Konditionen, genehmigten Teilnehmern und getrennten Vergaben.",
+    "example": "Vier Liftwartungsverträge enden innerhalb von sechs Monaten. System erstellt gemeinsame Vergleichsanfrage, die einzelnen Eigentümergemeinschaften entscheiden getrennt.",
+    "limits": "Keine Vermischung der Gemeinschaftsgelder oder Verpflichtungen; keine automatische Teilnahme."
+  },
+  {
+    "id": "INT-24",
+    "name": "Gebäude- & Anlagen-QR",
+    "action": "QR-Code erstellen",
+    "cols": [
+      "QR-Code",
+      "Ziel",
+      "Sichtbarkeit",
+      "Letzte Prüfung",
+      "Status"
+    ],
+    "tabs": [
+      "QR-Register",
+      "Druck",
+      "Zielseite",
+      "Rechte",
+      "Versionen"
+    ],
+    "title": "QR-System für Gebäude und Anlagen",
+    "path": "Technik → QR-Codes → Etiketten / Meldeseite",
+    "layout": "QR-Register mit Ziel, Sichtbarkeit, Version, letzter Prüfung, Druckvorlage; öffentliche Seite nur minimaler Standort und Meldemaske, interne Ansicht nach Anmeldung.",
+    "example": "Bewohner scannt Code beim Lift und meldet Störung; Standort wird vorausgefüllt, der Handwerker sieht technische Details erst nach Login.",
+    "limits": "Keine privaten Daten im Code oder öffentlicher Zielseite; Missbrauchsschutz, Rate Limit und widerrufbare Links."
+  },
+  {
+    "id": "INT-25",
+    "name": "Workflow-Builder",
+    "action": "Workflow erstellen",
+    "cols": [
+      "Workflow",
+      "Auslöser",
+      "Version",
+      "Letzter Lauf",
+      "Status"
+    ],
+    "tabs": [
+      "Editor",
+      "Variablen",
+      "Testlauf",
+      "Versionen",
+      "Freigabe",
+      "Run-Historie"
+    ],
+    "title": "No-/Low-Code Workflow-Builder",
+    "path": "Automatisierung → Workflows → Designer",
+    "layout": "Visueller Knoten-/Kanteneditor plus zugängliche Listenansicht, Variablenpicker, Rechteprüfung, Dry-run, Versionsvergleich, Run-Historie, Retry und Deaktivierung.",
+    "example": "Rechnung über beispielhaften internen Schwellenwert 1.000 € erhält zusätzliche Freigabe; nach Betragänderung wird die Freigabe neu angefordert; jede Ausführung ist nachvollziehbar.",
+    "limits": "Workflow darf keine globalen Berechtigungen oder gesetzlichen Grenzen umgehen; keine Endlosschleifen, keine Doppelausführung."
+  },
+  {
+    "id": "AI-01",
+    "name": "KI-Agentenzentrale",
+    "action": "Agent konfigurieren",
+    "cols": [
+      "Agent",
+      "Werkzeuge",
+      "Berechtigung",
+      "Vorschläge",
+      "Status"
+    ],
+    "tabs": [
+      "Agenten",
+      "Vorschläge",
+      "Freigaben",
+      "Quellen",
+      "Kosten",
+      "Qualität",
+      "Protokoll"
+    ],
+    "title": "Spezialisierte KI-Agenten",
+    "path": "Intelligence → KI-Zentrale → Agentenkatalog",
+    "layout": "Agentenkarten mit Rolle, Werkzeugen, Datenzugriff, Qualität, Kosten und Aktivierungsstatus; zentrale Vorschlags- und Freigabequeue mit Evidenz.",
+    "example": "Dokumentenagent liest Beleg, Rechnungsprüfer erkennt Preisabweichung, Buchhaltungsagent schlägt Kontierung vor; ein gemeinsamer Vorgang und keine parallelen Datenbestände.",
+    "limits": "KI-Ausfall darf manuelle Prozesse nicht blockieren; Agenten dürfen ihre Freigabe- oder Zugriffsrechte nicht selbst ändern."
+  },
+  {
+    "id": "TECH-01",
+    "name": "Integrationszentrale",
+    "action": "Integration hinzufügen",
+    "cols": [
+      "Integration",
+      "Typ",
+      "Letzter Sync",
+      "Umgebung",
+      "Status"
+    ],
+    "tabs": [
+      "Verbindungen",
+      "Mapping",
+      "Testläufe",
+      "Fehlerqueue",
+      "Webhooks",
+      "Import"
+    ],
+    "title": "Schnittstellen und Integrationszentrale",
+    "path": "Einstellungen → Integrationen → Verbindung",
+    "layout": "Karten mit Verbindung, letztem Sync, Status verfügbar/Sandbox/Live/blockiert, Fehlerqueue, Mapping, Testlauf, Protokoll und manuellem Import.",
+    "example": "Bankfeed ist temporär nicht verfügbar. Nutzer importiert einen autorisierten CAMT-Auszug; Dedupe erkennt beim späteren Sync dieselben Transaktionen.",
+    "limits": "Keine Live-Anbindung ohne echten Test und Berechtigung; Secrets nicht im Klartext anzeigen oder protokollieren."
+  },
+  {
+    "id": "TECH-02",
+    "name": "Sicherheit & Datenschutz",
+    "action": "Datenschutzfall anlegen",
+    "cols": [
+      "Kontrolle",
+      "Verantwortlich",
+      "Letzte Prüfung",
+      "Ergebnis",
+      "Status"
+    ],
+    "tabs": [
+      "Sicherheit",
+      "Sitzungen",
+      "Audit",
+      "Datenschutzfälle",
+      "Aufbewahrung",
+      "Legal Hold"
+    ],
+    "title": "Sicherheit und Datenschutz",
+    "path": "Einstellungen → Sicherheit & Datenschutz",
+    "layout": "Sicherheitscockpit mit offenen Risiken, Sessionverwaltung, Auditfilter, Datenschutzfällen, Legal Hold und konfigurierten Speicher-/Löschregeln.",
+    "example": "Ein ehemaliger Mieter verlangt Auskunft. Berechtigte personenbezogene Daten werden zusammengestellt; aufbewahrungspflichtige Belege werden nicht voreilig gelöscht.",
+    "limits": "Mandanten- und Objektgrenzen auch bei Suchindex, KI und Datei-URLs; Datenschutzrecht und Sicherheitsprüfungen vor Betrieb fachlich abnehmen."
+  },
+  {
+    "id": "TECH-03",
+    "name": "Betrieb & Wiederherstellung",
+    "action": "Restore-Test planen",
+    "cols": [
+      "Komponente",
+      "Metrik",
+      "Letzter Test",
+      "Ergebnis",
+      "Status"
+    ],
+    "tabs": [
+      "Health",
+      "Backups",
+      "Restore",
+      "Jobs",
+      "Performance",
+      "Incidents",
+      "Runbooks"
+    ],
+    "title": "Betrieb, Performance und Wiederherstellung",
+    "path": "Administration → Systemstatus → Jobs / Backup / Monitoring",
+    "layout": "Health-Status, Wartungsfenster, Backup-Alter, Restore-Test, Jobqueue, Fehler mit Referenz, Leistungsmetriken, Incident- und Runbook-Link.",
+    "example": "Nach einem fehlgeschlagenen Worker wird der Auftrag erneut verarbeitet. Status und Daten bleiben konsistent; doppelte Rechnung entsteht nicht.",
+    "limits": "Produktivrestore/Deployment nur autorisiert; keine sensiblen Inhalte in Monitoring; keine behauptete Wiederherstellbarkeit ohne Test."
+  }
+]

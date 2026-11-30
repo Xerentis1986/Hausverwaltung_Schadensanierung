@@ -1,0 +1,23 @@
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/*.iml
+android/app/*.iml
+*.apk
+*.aab
+captures/
+
+# Python-Server (Laufzeit, keine Quelltexte)
+server/.venv/
+server/**/__pycache__/
+server/**/*.pyc
+server/data/
+server/backups/
+server/.env
+server/.env.*
+
+# Betriebssystem
+.DS_Store
