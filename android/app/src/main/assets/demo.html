@@ -1,0 +1,2993 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102a49"><title>MasterDesk pro · Portale</title><style>:root{font:15px/1.5 system-ui,-apple-system,sans-serif;color:#152943;background:#f0f4f9;--blue:#1765d3;--navy:#102a49;--muted:#61728a;--line:#dce5ef}*{box-sizing:border-box}body{margin:0}header{position:sticky;top:0;background:var(--navy);color:white;z-index:2;padding:15px max(18px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:8px}.brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;font-size:19px;font-weight:750;line-height:1.2}.brand b{color:#87baff}.brand small{display:block;font-size:9px;font-weight:500;letter-spacing:1.3px;color:#afc5df;margin-top:3px}.mark{font-size:18px;font-weight:850;letter-spacing:-2px;background:#1765d3;border-radius:9px;padding:10px 8px}.connection{font-size:11px;color:#d8e9ff;text-align:right;max-width:140px;overflow-wrap:anywhere}main{max-width:850px;margin:auto;padding:20px 16px 100px}h1,h2,h3{line-height:1.2;margin:0 0 12px}h1{font-size:25px}h2{font-size:19px}h3{font-size:16px}p{margin:7px 0 14px}small,.muted{color:var(--muted)}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #162b4810}.hero{background:linear-gradient(120deg,#12467f,#1765d3);color:white;border:0;padding:23px}.hero small{color:#dbeaff}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}.hero .eyebrow{color:#c9dfff}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;color:#16304e;border-radius:13px;padding:14px;min-height:94px}.tile strong{font-size:15px}.tile small{font-size:12px}.tile .num{font-size:22px;font-weight:750;color:var(--blue)}button,a.button{font:inherit;cursor:pointer;color:var(--blue);border:1px solid #cdddf0;background:white;border-radius:10px;padding:11px 13px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button.primary,.button.primary{color:white;background:var(--blue);border-color:var(--blue);font-weight:650}button.full{width:100%}button:disabled{opacity:.5;cursor:not-allowed}label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}input,textarea,select{font:inherit;width:100%;border:1px solid #cdd9e7;border-radius:9px;background:white;color:#152943;padding:12px;min-height:44px}textarea{min-height:100px;resize:vertical}input[type=file]{padding:8px}nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:7px 7px max(8px,env(safe-area-inset-bottom));z-index:3}nav[hidden]{display:none}nav button{flex:1;max-width:190px;display:block;border:0;font-size:11px;color:#526982;line-height:1.3}nav button strong{display:block;font-size:19px}nav button.active{color:var(--blue);background:#e9f2ff}.tag{display:inline-block;background:#eaf2ff;color:#235da4;padding:4px 9px;border-radius:20px;font-size:12px}.warning{background:#fff5dd;border:1px solid #ead39d;border-radius:10px;padding:11px;color:#6c4c11}.error{color:#aa2336;white-space:pre-wrap}.record{width:100%;display:block;text-align:left;margin:9px 0;padding:14px;color:#152943}.record strong{display:block}.record small{display:block;margin-top:4px}.details{display:grid;grid-template-columns:1fr 1fr;gap:10px}.details div{border-bottom:1px solid #e6edf4;padding:8px 0;overflow-wrap:anywhere}.details small{display:block}.file{display:flex;align-items:center;gap:10px;margin:9px 0}.file img{width:66px;height:66px;object-fit:cover;border-radius:8px}.file span{flex:1;overflow-wrap:anywhere}.file a{font-size:13px}.sign{width:100%;height:150px;background:#fff;border:1px dashed #9db2c9;border-radius:10px;touch-action:none}.signature-wrap{margin-top:10px}#toast{position:fixed;bottom:90px;left:16px;right:16px;max-width:600px;margin:auto;z-index:5;background:#102a49;color:white;border-radius:10px;padding:12px;display:none}#toast.show{display:block}.admin-main{max-width:1150px}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.brandfoot{font-size:12px;color:var(--muted);text-align:center;padding:20px}.files-preview{display:flex;gap:10px;flex-wrap:wrap}.files-preview img{width:100px;height:85px;object-fit:cover;border-radius:8px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px}a{color:var(--blue)}@media(min-width:700px){main{padding:30px 24px 100px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:370px){.grid{grid-template-columns:1fr}.brand{font-size:16px}}
+</style></head><body><header><a class="brand" href="#home"><span class="mark">MD</span><span>MasterDesk <b>pro</b><small>HAUSVERWALTUNG · PORTALE</small></span></a><span id="connection" class="connection"></span></header><main id="root" aria-live="polite"></main><nav id="nav" hidden></nav><div id="toast" role="status"></div><script>globalThis.DEMO_CATALOG={
+  "tenant": {
+    "name": "Mieter",
+    "person": "Thomas Gruber",
+    "context": "Parkresidenz · Haus A · Top 08",
+    "views": [
+      {
+        "id": "tenant-0",
+        "name": "Übersicht",
+        "description": "Alle persönlichen Informationen der zugeordneten Wohnung mit aktuellen Anliegen, Zahlungen und Terminen bündeln.",
+        "action": "Schaden melden",
+        "kind": "damage",
+        "links": "OPS-05 / TEC-04",
+        "fields": [
+          [
+            "subject",
+            "Betreff",
+            "text",
+            "Wasser / Feuchtigkeit"
+          ],
+          [
+            "location",
+            "Ort / betroffene Einheit",
+            "text",
+            "Parkresidenz · Top 08"
+          ],
+          [
+            "category",
+            "Kategorie",
+            "select",
+            "Wasser|Heizung|Elektro|Gebäude|Sonstiges"
+          ],
+          [
+            "priority",
+            "Dringlichkeit",
+            "select",
+            "Normal|Hoch|Akute Gefahr"
+          ],
+          [
+            "description",
+            "Beschreibung",
+            "textarea",
+            ""
+          ],
+          [
+            "access",
+            "Erreichbarkeit / Zutritt",
+            "text",
+            "Nach Vereinbarung"
+          ]
+        ],
+        "cols": [
+          "Mein Anliegen",
+          "Einheit",
+          "Termin",
+          "Letzte Nachricht",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Wasser im Bad",
+            "Top 08",
+            "Heute",
+            "Handwerker bestätigt",
+            "In Arbeit"
+          ],
+          [
+            "Jahresabrechnung",
+            "Top 08",
+            "—",
+            "Dokument verfügbar",
+            "Gelöst"
+          ],
+          [
+            "Zählerstand",
+            "Top 08",
+            "15.12.",
+            "Bitte erfassen",
+            "Offen"
+          ]
+        ]
+      },
+      {
+        "id": "tenant-1",
+        "name": "Meine Anliegen",
+        "description": "Eigene Meldungen verfolgen, Rückfragen beantworten und Fotos zum bestehenden Vorgang ergänzen.",
+        "action": "Anliegen melden",
+        "kind": "damage",
+        "links": "OPS-05 / TEC-04 / OPS-04",
+        "fields": [
+          [
+            "subject",
+            "Betreff",
+            "text",
+            "Wasser / Feuchtigkeit"
+          ],
+          [
+            "location",
+            "Ort / betroffene Einheit",
+            "text",
+            "Parkresidenz · Top 08"
+          ],
+          [
+            "category",
+            "Kategorie",
+            "select",
+            "Wasser|Heizung|Elektro|Gebäude|Sonstiges"
+          ],
+          [
+            "priority",
+            "Dringlichkeit",
+            "select",
+            "Normal|Hoch|Akute Gefahr"
+          ],
+          [
+            "description",
+            "Beschreibung",
+            "textarea",
+            ""
+          ],
+          [
+            "access",
+            "Erreichbarkeit / Zutritt",
+            "text",
+            "Nach Vereinbarung"
+          ]
+        ],
+        "cols": [
+          "Anliegen",
+          "Einheit",
+          "Letzte Aktion",
+          "Status"
+        ],
+        "rows": [
+          [
+            "VG-124 Wasser im Bad",
+            "Top 08",
+            "Termin 11:00 bestätigt",
+            "In Arbeit"
+          ],
+          [
+            "VG-112 Gegensprechanlage",
+            "Top 08",
+            "Reparatur erledigt",
+            "Gelöst"
+          ]
+        ]
+      },
+      {
+        "id": "tenant-2",
+        "name": "Mietvertrag",
+        "description": "Eigenen Mietvertrag und Nachträge mit Laufzeit, Bestandteilen und Dokumentversion einsehen.",
+        "action": "Vertrag ansehen",
+        "kind": "read",
+        "links": "FIN-01 / OPS-07",
+        "fields": [],
+        "cols": [
+          "Vertrag",
+          "Mietbeginn",
+          "Miete",
+          "Datei"
+        ],
+        "rows": [
+          [
+            "MV-081",
+            "01.05.2024",
+            "680 €",
+            "Mietvertrag.pdf"
+          ]
+        ]
+      },
+      {
+        "id": "tenant-3",
+        "name": "Vorschreibungen",
+        "description": "Monatliche Vorschreibung und Zahlungsstatus mit Aufschlüsselung des Mietzinses nachvollziehen.",
+        "action": "Vorschreibung ansehen",
+        "kind": "read",
+        "links": "FIN-02 / FIN-04 / FIN-10",
+        "fields": [],
+        "cols": [
+          "Monat",
+          "Miete",
+          "Akonto",
+          "Gesamt"
+        ],
+        "rows": [
+          [
+            "12/2026",
+            "680 €",
+            "65 €",
+            "745 €"
+          ],
+          [
+            "11/2026",
+            "680 €",
+            "65 €",
+            "745 €"
+          ]
+        ]
+      },
+      {
+        "id": "tenant-4",
+        "name": "Dokumente",
+        "description": "Freigegebene persönliche Unterlagen und Hausinformationen öffnen oder herunterladen.",
+        "action": "Dokument öffnen",
+        "kind": "read",
+        "links": "OPS-06",
+        "fields": [],
+        "cols": [
+          "Datei",
+          "Kategorie",
+          "Datum",
+          "Freigabe"
+        ],
+        "rows": [
+          [
+            "Hausordnung.pdf",
+            "Information",
+            "01.05.2024",
+            "Freigegeben"
+          ],
+          [
+            "BK-Abrechnung_2025.pdf",
+            "Abrechnung",
+            "29.06.2026",
+            "Freigegeben"
+          ]
+        ]
+      },
+      {
+        "id": "tenant-5",
+        "name": "Zählerstände",
+        "description": "Zählernummer, Stand, Ablesedatum und Foto erfassen; Plausibilitätsprüfung gegen letzten Wert.",
+        "action": "Zählerstand melden",
+        "kind": "meter",
+        "links": "TEC-08 / FIN-07",
+        "fields": [
+          [
+            "meter",
+            "Zählernummer",
+            "text",
+            "W-008"
+          ],
+          [
+            "reading",
+            "Neuer Zählerstand",
+            "number",
+            "243"
+          ],
+          [
+            "date",
+            "Ablesedatum",
+            "date",
+            "2026-11-29"
+          ],
+          [
+            "description",
+            "Bemerkung",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Zähler",
+          "Letzter Stand",
+          "Einheit",
+          "Ablesetermin"
+        ],
+        "rows": [
+          [
+            "W-008",
+            "242",
+            "m³",
+            "30.11.2026"
+          ],
+          [
+            "WMZ-008",
+            "4820",
+            "kWh",
+            "30.11.2026"
+          ]
+        ]
+      },
+      {
+        "id": "tenant-6",
+        "name": "Mitteilungen",
+        "description": "Relevante Informationen zur eigenen Stiege mit Gültigkeit und Kontakthinweisen lesen.",
+        "action": "Mitteilung ansehen",
+        "kind": "read",
+        "links": "PORT-05 / OPS-04",
+        "fields": [],
+        "cols": [
+          "Mitteilung",
+          "Datum",
+          "Betroffen",
+          "Details"
+        ],
+        "rows": [
+          [
+            "Wasserabschaltung",
+            "01.12.",
+            "Haus A",
+            "08–10 Uhr"
+          ],
+          [
+            "Winterdienst",
+            "28.11.",
+            "Außenanlage",
+            "Wege freihalten"
+          ]
+        ]
+      },
+      {
+        "id": "tenant-7",
+        "name": "Mein Profil",
+        "description": "Kontaktdaten, Sprache und Benachrichtigungskanäle als überprüfbaren Änderungsantrag übermitteln.",
+        "action": "Kontaktdaten ändern",
+        "kind": "profile",
+        "links": "OPS-04 / BASE-02",
+        "fields": [
+          [
+            "name",
+            "Name / Firma",
+            "text",
+            ""
+          ],
+          [
+            "email",
+            "E-Mail",
+            "email",
+            ""
+          ],
+          [
+            "phone",
+            "Telefon",
+            "tel",
+            ""
+          ],
+          [
+            "address",
+            "Zustelladresse / Änderung",
+            "text",
+            ""
+          ],
+          [
+            "channel",
+            "Benachrichtigungen",
+            "select",
+            "Portal|E-Mail|Postalisch"
+          ],
+          [
+            "lang",
+            "Sprache",
+            "select",
+            "Deutsch|Englisch"
+          ],
+          [
+            "description",
+            "Weitere Änderung (z. B. Bankdaten: nur Prüfantrag)",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Name",
+          "Einheit",
+          "Kontaktkanal",
+          "Sprache"
+        ],
+        "rows": [
+          [
+            "Thomas Gruber",
+            "Parkresidenz 08",
+            "Portal",
+            "DE"
+          ]
+        ]
+      },
+      {
+        "id": "tenant-8",
+        "name": "Termine",
+        "description": "Freigegebene Handwerkertermine, Zutrittsvereinbarung und Terminbestätigung für eigene Anliegen.",
+        "action": "Termin bestätigen",
+        "kind": "appointment",
+        "links": "SUP-03 / TEC-04",
+        "fields": [
+          [
+            "ref",
+            "Auftrags- / Vorgangsnummer",
+            "text",
+            "AU-124"
+          ],
+          [
+            "date",
+            "Wunschtermin",
+            "datetime-local",
+            "2026-12-15T09:00"
+          ],
+          [
+            "status",
+            "Rückmeldung",
+            "select",
+            "Termin vorgeschlagen|Termin bestätigt|Alternativtermin erforderlich"
+          ],
+          [
+            "description",
+            "Zutritts- / Terminhinweis",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Termin",
+          "Vorgang",
+          "Datum / Uhrzeit",
+          "Firma",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Leckortung",
+            "VG-124",
+            "28.11.2026 · 11:00",
+            "Installationen Süd",
+            "Bestätigt"
+          ],
+          [
+            "Feuchtemessung",
+            "VG-124",
+            "15.12.2026 · 09:00",
+            "Trocknungstechnik West",
+            "Vorgeschlagen"
+          ]
+        ]
+      },
+      {
+        "id": "tenant-9",
+        "name": "Abrechnungen",
+        "description": "Eigene Betriebs- und Heizkostenabrechnung inklusive verständlicher Kostenaufteilung einsehen.",
+        "action": "Abrechnung ansehen",
+        "kind": "read",
+        "links": "FIN-06 / FIN-07",
+        "fields": [],
+        "cols": [
+          "Abrechnung",
+          "Zeitraum",
+          "Eigener Anteil",
+          "Saldo"
+        ],
+        "rows": [
+          [
+            "BK-2025-08",
+            "2025",
+            "780,00 €",
+            "0,00 €"
+          ],
+          [
+            "HK-2025-08",
+            "2025",
+            "624,00 €",
+            "24,00 € Guthaben"
+          ]
+        ]
+      },
+      {
+        "id": "tenant-10",
+        "name": "Formulare & Anträge",
+        "description": "Anträge zu Namensschild, Schlüssel, Haustier oder Auskunft einreichen, mit erforderlichen Anlagen.",
+        "action": "Antrag einreichen",
+        "kind": "request",
+        "links": "OPS-05 / OPS-06",
+        "fields": [
+          [
+            "subject",
+            "Betreff",
+            "text",
+            ""
+          ],
+          [
+            "category",
+            "Kategorie",
+            "select",
+            "Allgemeine Anfrage|Namensschild|Schlüssel|Abrechnung|Sanierung|Sonstiges"
+          ],
+          [
+            "description",
+            "Anliegen",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Antrag",
+          "Kategorie",
+          "Datum",
+          "Status"
+        ],
+        "rows": [
+          [
+            "AN-008-01",
+            "Namensschild",
+            "17.11.2026",
+            "Erledigt"
+          ]
+        ]
+      },
+      {
+        "id": "tenant-11",
+        "name": "Nachrichten",
+        "description": "Sichere Rückfragen zu eigenen Vorgängen mit Dateianhängen und Verlauf.",
+        "action": "Nachricht schreiben",
+        "kind": "message",
+        "links": "OPS-04 / OPS-05",
+        "fields": [
+          [
+            "ref",
+            "Bezug / Vorgang",
+            "text",
+            "VG-124"
+          ],
+          [
+            "subject",
+            "Betreff",
+            "text",
+            ""
+          ],
+          [
+            "description",
+            "Nachricht",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Betreff",
+          "Vorgang",
+          "Datum",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Zutritt zur Wohnung",
+            "VG-124",
+            "28.11.2026",
+            "Antwort erwartet"
+          ]
+        ]
+      },
+      {
+        "id": "tenant-12",
+        "name": "Zufriedenheit",
+        "description": "Zufriedenheit zur zugeordneten Akte erfassen, Nachweise übermitteln und Rückmeldungen verfolgen.",
+        "action": "Service bewerten",
+        "kind": "survey",
+        "links": "Vorgänge / Aufträge / Dokumente",
+        "fields": [
+          [
+            "quality",
+            "Arbeitsqualität (1–5)",
+            "number",
+            "5"
+          ],
+          [
+            "service",
+            "Kommunikation (1–5)",
+            "number",
+            "5"
+          ],
+          [
+            "time",
+            "Termintreue (1–5)",
+            "number",
+            "5"
+          ],
+          [
+            "description",
+            "Anmerkung / weiterhin offener Mangel",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Referenz",
+          "Beschreibung",
+          "Status"
+        ],
+        "rows": [
+          [
+            "VG-124",
+            "Zufriedenheit · Parkresidenz",
+            "Offen"
+          ]
+        ]
+      }
+    ]
+  },
+  "owner": {
+    "name": "Eigentümerin",
+    "person": "Anna Huber",
+    "context": "Parkresidenz · Top 08 · 83/2400 Anteile",
+    "views": [
+      {
+        "id": "owner-0",
+        "name": "Übersicht",
+        "description": "Eigene Beiträge, Rücklagen der Gemeinschaft, offene Entscheidungen und Sanierungen getrennt darstellen.",
+        "action": "Anfrage stellen",
+        "kind": "request",
+        "links": "FIN-02 / FIN-08 / LEG-02",
+        "fields": [
+          [
+            "subject",
+            "Betreff",
+            "text",
+            ""
+          ],
+          [
+            "category",
+            "Kategorie",
+            "select",
+            "Allgemeine Anfrage|Namensschild|Schlüssel|Abrechnung|Sanierung|Sonstiges"
+          ],
+          [
+            "description",
+            "Anliegen",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Meine Information",
+          "Objekt",
+          "Datum",
+          "Wert",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Vorschreibung Dezember",
+            "Parkresidenz",
+            "01.12.",
+            "248,50 €",
+            "Offen"
+          ],
+          [
+            "Heizungssanierung",
+            "Parkresidenz",
+            "2029",
+            "65 %",
+            "In Arbeit"
+          ],
+          [
+            "Eigentümerversammlung",
+            "Parkresidenz",
+            "15.12.",
+            "—",
+            "Einladung"
+          ]
+        ]
+      },
+      {
+        "id": "owner-1",
+        "name": "Beiträge",
+        "description": "Eigene Vorschreibungspositionen, Zahlungsreferenz und Zahlstatus transparent darstellen.",
+        "action": "Beitrag ansehen",
+        "kind": "read",
+        "links": "FIN-02 / FIN-04",
+        "fields": [],
+        "cols": [
+          "Periode",
+          "Betrieb",
+          "Rücklage",
+          "Gesamt"
+        ],
+        "rows": [
+          [
+            "12/2026",
+            "165,50 €",
+            "83 €",
+            "248,50 €"
+          ],
+          [
+            "11/2026",
+            "165,50 €",
+            "83 €",
+            "248,50 €"
+          ]
+        ]
+      },
+      {
+        "id": "owner-2",
+        "name": "Abrechnungen",
+        "description": "Freigegebene Jahresabrechnung mit eigenem Anteil, Rechenweg und Belegverzeichnis öffnen.",
+        "action": "Abrechnung ansehen",
+        "kind": "read",
+        "links": "FIN-06 / OPS-06",
+        "fields": [],
+        "cols": [
+          "Jahr",
+          "Akonti",
+          "Anteil",
+          "Saldo"
+        ],
+        "rows": [
+          [
+            "2025",
+            "2.880 €",
+            "2.950 €",
+            "70 € Nachzahlung"
+          ],
+          [
+            "2024",
+            "2.760 €",
+            "2.650 €",
+            "110 € Guthaben"
+          ]
+        ]
+      },
+      {
+        "id": "owner-3",
+        "name": "Belege",
+        "description": "Rechtlich zugängliche, freigegebene Belege mit Leistungsdaten und geschwärzter Dokumentansicht einsehen.",
+        "action": "Beleg ansehen",
+        "kind": "read",
+        "links": "FIN-05 / FIN-06",
+        "fields": [],
+        "cols": [
+          "Beleg",
+          "Leistung",
+          "Betrag",
+          "Datum"
+        ],
+        "rows": [
+          [
+            "RE-173",
+            "Reinigung Oktober",
+            "850 €",
+            "31.10.2026"
+          ],
+          [
+            "RE-2025-142",
+            "Pumpe",
+            "1.850 €",
+            "15.09.2025"
+          ]
+        ]
+      },
+      {
+        "id": "owner-4",
+        "name": "Rücklagen",
+        "description": "Buchbestand, liquide Mittel und geplante Entnahmen mit Stichtag unterscheiden.",
+        "action": "Rücklage ansehen",
+        "kind": "read",
+        "links": "FIN-08 / FIN-09",
+        "fields": [],
+        "cols": [
+          "Stichtag",
+          "Bestand",
+          "Zuführung pro Monat",
+          "Geplant"
+        ],
+        "rows": [
+          [
+            "28.11.2026",
+            "84.250 €",
+            "2.000 €",
+            "Heizung 2029"
+          ]
+        ]
+      },
+      {
+        "id": "owner-5",
+        "name": "Projekte",
+        "description": "Freigegebene Sanierungsvorhaben mit Budget, Meilensteinen, Angeboten und Kostenanteil verfolgen.",
+        "action": "Projekt ansehen",
+        "kind": "read",
+        "links": "TEC-06 / INT-04",
+        "fields": [],
+        "cols": [
+          "Projekt",
+          "Budget",
+          "Phase",
+          "Nächster Schritt"
+        ],
+        "rows": [
+          [
+            "Heizungsmodernisierung",
+            "180.000 €",
+            "Planung",
+            "Versammlung 15.12."
+          ]
+        ]
+      },
+      {
+        "id": "owner-6",
+        "name": "Beschlüsse",
+        "description": "Beschlusssammlung mit Bekanntgabe, Unterlagen und Umsetzungsstatus einsehen.",
+        "action": "Beschluss ansehen",
+        "kind": "read",
+        "links": "LEG-02 / LEG-03",
+        "fields": [],
+        "cols": [
+          "Beschluss",
+          "Thema",
+          "Datum",
+          "Stand"
+        ],
+        "rows": [
+          [
+            "BS-2025-14",
+            "Pumpe erneuern",
+            "10.09.2025",
+            "Umgesetzt"
+          ],
+          [
+            "BS-2026-21",
+            "Heizungsmodernisierung",
+            "15.12.2026",
+            "Vorlage"
+          ]
+        ]
+      },
+      {
+        "id": "owner-7",
+        "name": "Abstimmen",
+        "description": "Stimmoption zu einer freigegebenen Vorlage erfassen; eine Stimme pro berechtigtem Stimmrecht.",
+        "action": "Stimme abgeben",
+        "kind": "vote",
+        "links": "LEG-01 / LEG-02",
+        "fields": [
+          [
+            "decision",
+            "Stimme",
+            "select",
+            "Ja|Nein|Enthaltung"
+          ],
+          [
+            "description",
+            "Bemerkung",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Vorlage",
+          "Eigene Anteile",
+          "Auswahl",
+          "Status"
+        ],
+        "rows": [
+          [
+            "BS-2026-21",
+            "83/2400",
+            "Noch keine",
+            "Demo, nicht rechtswirksam"
+          ]
+        ]
+      },
+      {
+        "id": "owner-8",
+        "name": "Angebote",
+        "description": "Für die Eigentümergemeinschaft freigegebene Angebote mit Leistungspositionen, Vergleich und Gültigkeit prüfen.",
+        "action": "Angebot einsehen",
+        "kind": "read",
+        "links": "SUP-02 / TEC-06",
+        "fields": [],
+        "cols": [
+          "Angebot",
+          "Projekt",
+          "Anbieter",
+          "Brutto",
+          "Gültig bis"
+        ],
+        "rows": [
+          [
+            "ANG-A-042",
+            "Heizungsmodernisierung",
+            "Wärmebau A",
+            "180.000 €",
+            "31.01.2027"
+          ],
+          [
+            "ANG-B-042",
+            "Heizungsmodernisierung",
+            "Wärmebau B",
+            "172.000 €",
+            "31.01.2027"
+          ],
+          [
+            "ANG-C-042",
+            "Heizungsmodernisierung",
+            "Wärmebau C",
+            "184.500 €",
+            "31.01.2027"
+          ]
+        ]
+      },
+      {
+        "id": "owner-9",
+        "name": "Aufträge",
+        "description": "Freigegebene gemeinschaftliche Aufträge mit Leistungsumfang, Auftragssumme und Fortschritt einsehen.",
+        "action": "Auftrag einsehen",
+        "kind": "read",
+        "links": "SUP-03 / TEC-06",
+        "fields": [],
+        "cols": [
+          "Auftrag",
+          "Leistung",
+          "Firma",
+          "Auftragssumme",
+          "Status"
+        ],
+        "rows": [
+          [
+            "AU-124",
+            "Leckortung Gemeinschaftsleitung",
+            "Installationen Süd",
+            "1.850 €",
+            "In Arbeit"
+          ],
+          [
+            "AU-101-07",
+            "Dachrinnenreinigung",
+            "Dachservice West",
+            "960 €",
+            "Abgeschlossen"
+          ]
+        ]
+      },
+      {
+        "id": "owner-10",
+        "name": "Versammlungen",
+        "description": "Einladung, Tagesordnung, Unterlagen und Teilnahmebestätigung zur Eigentümerversammlung verwalten.",
+        "action": "Teilnahme melden",
+        "kind": "attendance",
+        "links": "LEG-02",
+        "fields": [
+          [
+            "ref",
+            "Versammlung",
+            "text",
+            "EV-101"
+          ],
+          [
+            "status",
+            "Teilnahme",
+            "select",
+            "Ich nehme teil|Vertretung geplant|Ich nehme nicht teil"
+          ],
+          [
+            "description",
+            "Hinweis",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Versammlung",
+          "Datum",
+          "Ort",
+          "Status"
+        ],
+        "rows": [
+          [
+            "EV-101",
+            "15.12.2026 · 18:00",
+            "Gemeinschaftsraum Haus A",
+            "Einladung erhalten"
+          ]
+        ]
+      },
+      {
+        "id": "owner-11",
+        "name": "Vollmachten",
+        "description": "Vertreter, Geltungsbereich und Nachweis einer Vollmacht zur Prüfung einreichen.",
+        "action": "Vollmacht einreichen",
+        "kind": "proxy",
+        "links": "LEG-01 / LEG-02",
+        "fields": [
+          [
+            "ref",
+            "Versammlung",
+            "text",
+            "EV-101"
+          ],
+          [
+            "representative",
+            "Vertretung",
+            "text",
+            "Eva Huber"
+          ],
+          [
+            "description",
+            "Geltungsbereich",
+            "textarea",
+            "Stimmabgabe zur Versammlung EV-101"
+          ]
+        ],
+        "cols": [
+          "Vollmacht",
+          "Vertreter",
+          "Gültigkeit",
+          "Status"
+        ],
+        "rows": [
+          [
+            "VM-101-08",
+            "Eva Huber",
+            "EV-101",
+            "Entwurf"
+          ]
+        ]
+      },
+      {
+        "id": "owner-12",
+        "name": "Dokumente",
+        "description": "Freigegebene Vorausschau, Protokolle und Projektunterlagen der berechtigten Gemeinschaft einsehen.",
+        "action": "Dokument öffnen",
+        "kind": "read",
+        "links": "OPS-06 / FIN-09",
+        "fields": [],
+        "cols": [
+          "Datei",
+          "Kategorie",
+          "Stand",
+          "Freigabe"
+        ],
+        "rows": [
+          [
+            "Vorausschau_2027.pdf",
+            "Wirtschaftsplanung",
+            "28.11.2026",
+            "Freigegeben"
+          ],
+          [
+            "Protokoll_2025.pdf",
+            "Versammlung",
+            "10.09.2025",
+            "Freigegeben"
+          ]
+        ]
+      },
+      {
+        "id": "owner-13",
+        "name": "Anliegen & Fotos",
+        "description": "Objektbezogene Anfrage oder Schaden mit Fotos und gewünschter Rückmeldung einreichen.",
+        "action": "Anliegen melden",
+        "kind": "damage",
+        "links": "OPS-05 / TEC-04",
+        "fields": [
+          [
+            "subject",
+            "Betreff",
+            "text",
+            "Wasser / Feuchtigkeit"
+          ],
+          [
+            "location",
+            "Ort / betroffene Einheit",
+            "text",
+            "Parkresidenz · Top 08"
+          ],
+          [
+            "category",
+            "Kategorie",
+            "select",
+            "Wasser|Heizung|Elektro|Gebäude|Sonstiges"
+          ],
+          [
+            "priority",
+            "Dringlichkeit",
+            "select",
+            "Normal|Hoch|Akute Gefahr"
+          ],
+          [
+            "description",
+            "Beschreibung",
+            "textarea",
+            ""
+          ],
+          [
+            "access",
+            "Erreichbarkeit / Zutritt",
+            "text",
+            "Nach Vereinbarung"
+          ]
+        ],
+        "cols": [
+          "Anliegen",
+          "Objekt",
+          "Datum",
+          "Status"
+        ],
+        "rows": [
+          [
+            "VG-126 Dachentwässerung",
+            "Parkresidenz",
+            "24.11.2026",
+            "In Prüfung"
+          ]
+        ]
+      },
+      {
+        "id": "owner-14",
+        "name": "Nachrichten",
+        "description": "Rückfragen zu Abrechnungen, Angeboten, Beschlüssen oder eigenen Anliegen mit Anlagen senden.",
+        "action": "Nachricht schreiben",
+        "kind": "message",
+        "links": "OPS-04 / OPS-05",
+        "fields": [
+          [
+            "ref",
+            "Bezug / Vorgang",
+            "text",
+            "VG-124"
+          ],
+          [
+            "subject",
+            "Betreff",
+            "text",
+            ""
+          ],
+          [
+            "description",
+            "Nachricht",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Betreff",
+          "Bezug",
+          "Datum",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Frage zum Sanierungsangebot",
+            "AS-042",
+            "27.11.2026",
+            "Beantwortet"
+          ]
+        ]
+      },
+      {
+        "id": "owner-15",
+        "name": "Mein Profil",
+        "description": "Kontakt- und Zustellinformationen sowie Benachrichtigungseinstellungen als Änderungsantrag verwalten.",
+        "action": "Kontaktdaten ändern",
+        "kind": "profile",
+        "links": "LEG-01 / BASE-02",
+        "fields": [
+          [
+            "name",
+            "Name / Firma",
+            "text",
+            ""
+          ],
+          [
+            "email",
+            "E-Mail",
+            "email",
+            ""
+          ],
+          [
+            "phone",
+            "Telefon",
+            "tel",
+            ""
+          ],
+          [
+            "address",
+            "Zustelladresse / Änderung",
+            "text",
+            ""
+          ],
+          [
+            "channel",
+            "Benachrichtigungen",
+            "select",
+            "Portal|E-Mail|Postalisch"
+          ],
+          [
+            "lang",
+            "Sprache",
+            "select",
+            "Deutsch|Englisch"
+          ],
+          [
+            "description",
+            "Weitere Änderung (z. B. Bankdaten: nur Prüfantrag)",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Name",
+          "Einheit",
+          "Kontaktkanal",
+          "Sprache"
+        ],
+        "rows": [
+          [
+            "Anna Huber",
+            "Top 08",
+            "Portal",
+            "DE"
+          ]
+        ]
+      }
+    ]
+  },
+  "contractor": {
+    "name": "Handwerker",
+    "person": "Installationen Süd",
+    "context": "Auftragsbezogener Firmenzugang",
+    "views": [
+      {
+        "id": "contractor-0",
+        "name": "Aufträge",
+        "description": "Nur an die eigene Firma freigegebene Aufträge mit Leistungsumfang, Adresse, Termin, Ansprechpartner, Positionen und Dokumenten bearbeiten.",
+        "action": "Auftragsakte öffnen",
+        "kind": "order",
+        "links": "SUP-03 / TEC-04",
+        "fields": [
+          [
+            "decision",
+            "Auftrag",
+            "select",
+            "Annehmen|Ablehnen|Rückfrage"
+          ],
+          [
+            "description",
+            "Rückmeldung",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Auftrag",
+          "Objekt",
+          "Termin",
+          "Leistung",
+          "Status"
+        ],
+        "rows": [
+          [
+            "AU-124",
+            "Parkresidenz",
+            "Heute",
+            "Leckortung",
+            "Offen"
+          ],
+          [
+            "AU-126",
+            "Sonnenhof",
+            "01.12.",
+            "Reparatur",
+            "Bestätigt"
+          ],
+          [
+            "AU-120",
+            "Stadtblick",
+            "24.11.",
+            "Wartung",
+            "Erledigt"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-1",
+        "name": "Termine",
+        "description": "Terminangebote oder bestätigte Einsätze zum ausgewählten Auftrag verwalten.",
+        "action": "Termin vorschlagen",
+        "kind": "appointment",
+        "links": "SUP-03 / OPS-05",
+        "fields": [
+          [
+            "ref",
+            "Auftrags- / Vorgangsnummer",
+            "text",
+            "AU-124"
+          ],
+          [
+            "date",
+            "Wunschtermin",
+            "datetime-local",
+            "2026-12-15T09:00"
+          ],
+          [
+            "status",
+            "Rückmeldung",
+            "select",
+            "Termin vorgeschlagen|Termin bestätigt|Alternativtermin erforderlich"
+          ],
+          [
+            "description",
+            "Zutritts- / Terminhinweis",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Auftrag",
+          "Termin",
+          "Kontakt",
+          "Bestätigung"
+        ],
+        "rows": [
+          [
+            "AU-124",
+            "28.11. 11:00",
+            "Thomas Gruber",
+            "Bestätigt"
+          ],
+          [
+            "AU-119",
+            "03.12. 08:30",
+            "Hausbetreuung",
+            "Offen"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-2",
+        "name": "Nachträge",
+        "description": "Zusatzleistungen mit Begründung, Nettobetrag, Steuer, Nachweis und Freigabestatus beantragen.",
+        "action": "Nachtrag beantragen",
+        "kind": "change",
+        "links": "SUP-03 / FIN-05",
+        "fields": [
+          [
+            "ref",
+            "Auftrag",
+            "text",
+            "AU-124"
+          ],
+          [
+            "subject",
+            "Zusatzleistung",
+            "text",
+            "Dichtung zusätzlich"
+          ],
+          [
+            "net",
+            "Nettobetrag (€)",
+            "number",
+            "85"
+          ],
+          [
+            "vat",
+            "USt (%)",
+            "select",
+            "20|10|0"
+          ],
+          [
+            "description",
+            "Begründung / Auswirkungen",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Auftrag",
+          "Leistung",
+          "Mehrkosten",
+          "Entscheidung"
+        ],
+        "rows": [
+          [
+            "AU-124",
+            "Dichtung zusätzlich",
+            "85 €",
+            "Offen"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-3",
+        "name": "Fotos & Nachweise",
+        "description": "Vorher-, Nachher- und Mängelfotos mit Auftrag, Aufnahmezeit und Beschreibung hochladen.",
+        "action": "Fotos hochladen",
+        "kind": "photo",
+        "links": "SUP-03 / OPS-06",
+        "fields": [
+          [
+            "ref",
+            "Auftrag / Aufgabe / Mangel",
+            "text",
+            "AU-124"
+          ],
+          [
+            "category",
+            "Art des Nachweises",
+            "select",
+            "Vorher|Nachher|Mangel|Leistungsnachweis"
+          ],
+          [
+            "description",
+            "Beschreibung / Standort",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Auftrag",
+          "Bildreferenz",
+          "Beschreibung",
+          "Zeit"
+        ],
+        "rows": [
+          [
+            "AU-124",
+            "FOTO-AU-01",
+            "Leitung vor Reparatur",
+            "11:10"
+          ],
+          [
+            "AU-124",
+            "FOTO-AU-02",
+            "Leckstelle markiert",
+            "11:25"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-4",
+        "name": "Regieberichte",
+        "description": "Tätigkeit, Arbeitsstunden, Material, Leistungsdatum und Unterschrift dokumentieren.",
+        "action": "Regiebericht erfassen",
+        "kind": "report",
+        "links": "SUP-03 / ENT-01",
+        "fields": [
+          [
+            "ref",
+            "Auftrag",
+            "text",
+            "AU-124"
+          ],
+          [
+            "date",
+            "Leistungsdatum",
+            "date",
+            "2026-11-29"
+          ],
+          [
+            "description",
+            "Tätigkeit",
+            "textarea",
+            ""
+          ],
+          [
+            "hours",
+            "Arbeitsstunden",
+            "number",
+            "2.5"
+          ],
+          [
+            "material",
+            "Material / Menge",
+            "text",
+            "Dichtung · 1 Stk."
+          ],
+          [
+            "signature",
+            "Bestätigt durch (Name; keine qualifizierte Signatur)",
+            "text",
+            ""
+          ]
+        ],
+        "cols": [
+          "Auftrag",
+          "Tätigkeit",
+          "Zeitaufwand",
+          "Material"
+        ],
+        "rows": [
+          [
+            "AU-124",
+            "Leckortung",
+            "2,5 h",
+            "Dichtung"
+          ],
+          [
+            "AU-124",
+            "Dichtheitsprüfung",
+            "0,5 h",
+            "Kein"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-5",
+        "name": "Rechnungen",
+        "description": "Eigene Rechnung mit Rechnungsnummer, Auftragsreferenz, Beträgen, Leistungszeitraum und PDF zur Prüfung einreichen.",
+        "action": "Rechnung einreichen",
+        "kind": "invoice",
+        "links": "FIN-05 / SUP-03",
+        "fields": [
+          [
+            "ref",
+            "Auftrag",
+            "text",
+            "AU-124"
+          ],
+          [
+            "number",
+            "Rechnungsnummer",
+            "text",
+            "RE-185"
+          ],
+          [
+            "date",
+            "Rechnungsdatum",
+            "date",
+            "2026-11-29"
+          ],
+          [
+            "period",
+            "Leistungszeitraum",
+            "text",
+            "28.11.2026"
+          ],
+          [
+            "net",
+            "Nettobetrag (€)",
+            "number",
+            "1541.67"
+          ],
+          [
+            "vat",
+            "USt (%)",
+            "select",
+            "20|10|0"
+          ],
+          [
+            "description",
+            "Leistungsbeschreibung",
+            "textarea",
+            "Leckortung und Reparatur"
+          ]
+        ],
+        "cols": [
+          "Auftrag",
+          "Datei",
+          "Betrag",
+          "Status"
+        ],
+        "rows": [
+          [
+            "AU-124",
+            "RE-185.pdf",
+            "1.850 €",
+            "Entwurf"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-6",
+        "name": "Angebotsanfragen",
+        "description": "Nur an die Firma gerichtete Ausschreibungen und Leistungsverzeichnisse mit Frist einsehen und beantworten.",
+        "action": "Angebot erstellen",
+        "kind": "bid",
+        "links": "SUP-02",
+        "fields": [
+          [
+            "ref",
+            "Anfrage",
+            "text",
+            "AS-051"
+          ],
+          [
+            "number",
+            "Angebotsnummer",
+            "text",
+            "ANG-IS-051"
+          ],
+          [
+            "subject",
+            "Leistungsposition",
+            "text",
+            "Austausch Absperrventile"
+          ],
+          [
+            "quantity",
+            "Menge",
+            "number",
+            "2"
+          ],
+          [
+            "unitprice",
+            "Einzelpreis netto (€)",
+            "number",
+            "600"
+          ],
+          [
+            "vat",
+            "USt (%)",
+            "select",
+            "20|10|0"
+          ],
+          [
+            "date",
+            "Gültig bis",
+            "date",
+            "2026-12-31"
+          ],
+          [
+            "description",
+            "Leistungsumfang / Ausschlüsse",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Anfrage",
+          "Objekt",
+          "Leistung",
+          "Angebotsfrist",
+          "Status"
+        ],
+        "rows": [
+          [
+            "AS-051",
+            "Parkresidenz",
+            "Austausch Absperrventile",
+            "09.12.2026",
+            "Offen"
+          ],
+          [
+            "AS-054",
+            "Stadtblick",
+            "Wartung Druckerhöhung",
+            "16.12.2026",
+            "Offen"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-7",
+        "name": "Meine Angebote",
+        "description": "Eigene Angebotsentwürfe und eingereichte Angebote mit Positionen, Preis, Gültigkeit und Entscheidung verfolgen.",
+        "action": "Angebot erstellen",
+        "kind": "bid",
+        "links": "SUP-02 / SUP-03",
+        "fields": [
+          [
+            "ref",
+            "Anfrage",
+            "text",
+            "AS-051"
+          ],
+          [
+            "number",
+            "Angebotsnummer",
+            "text",
+            "ANG-IS-051"
+          ],
+          [
+            "subject",
+            "Leistungsposition",
+            "text",
+            "Austausch Absperrventile"
+          ],
+          [
+            "quantity",
+            "Menge",
+            "number",
+            "2"
+          ],
+          [
+            "unitprice",
+            "Einzelpreis netto (€)",
+            "number",
+            "600"
+          ],
+          [
+            "vat",
+            "USt (%)",
+            "select",
+            "20|10|0"
+          ],
+          [
+            "date",
+            "Gültig bis",
+            "date",
+            "2026-12-31"
+          ],
+          [
+            "description",
+            "Leistungsumfang / Ausschlüsse",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Angebot",
+          "Anfrage",
+          "Brutto",
+          "Gültig bis",
+          "Status"
+        ],
+        "rows": [
+          [
+            "ANG-IS-051",
+            "AS-051",
+            "1.440,00 €",
+            "31.12.2026",
+            "Entwurf"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-8",
+        "name": "Fertigstellungen",
+        "description": "Erbrachte Leistungen, Nachweise und offene Mängel dokumentieren und zur Abnahme melden.",
+        "action": "Fertigstellung melden",
+        "kind": "complete",
+        "links": "SUP-03 / TEC-04",
+        "fields": [
+          [
+            "ref",
+            "Auftrag",
+            "text",
+            "AU-124"
+          ],
+          [
+            "date",
+            "Fertigstellung am",
+            "date",
+            "2026-11-29"
+          ],
+          [
+            "description",
+            "Erledigte Arbeiten / Restmängel",
+            "textarea",
+            ""
+          ],
+          [
+            "signature",
+            "Ausführende Person",
+            "text",
+            "Michael Bauer"
+          ]
+        ],
+        "cols": [
+          "Auftrag",
+          "Leistung",
+          "Datum",
+          "Status"
+        ],
+        "rows": [
+          [
+            "AU-124",
+            "Leckortung und Reparatur",
+            "28.11.2026",
+            "Nachweis offen"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-9",
+        "name": "Auftragsdokumente",
+        "description": "Freigegebene Pläne, Auftragsschreiben, Arbeitsanweisungen und Sicherheitsinformationen einsehen.",
+        "action": "Dokument öffnen",
+        "kind": "read",
+        "links": "OPS-06 / SUP-03",
+        "fields": [],
+        "cols": [
+          "Datei",
+          "Auftrag",
+          "Kategorie",
+          "Freigabe"
+        ],
+        "rows": [
+          [
+            "AU-124_Auftrag.pdf",
+            "AU-124",
+            "Auftragsschreiben",
+            "Freigegeben"
+          ],
+          [
+            "Leitungsplan_A.pdf",
+            "AU-124",
+            "Plan",
+            "Freigegeben"
+          ],
+          [
+            "Sicherheitsblatt.pdf",
+            "AU-124",
+            "Arbeitsanweisung",
+            "Freigegeben"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-10",
+        "name": "Nachrichten",
+        "description": "Auftragsbezogene Rückfragen und Anlagen an die Verwaltung senden, ohne interne Akten einzusehen.",
+        "action": "Nachricht schreiben",
+        "kind": "message",
+        "links": "OPS-04 / SUP-03",
+        "fields": [
+          [
+            "ref",
+            "Bezug / Vorgang",
+            "text",
+            "VG-124"
+          ],
+          [
+            "subject",
+            "Betreff",
+            "text",
+            ""
+          ],
+          [
+            "description",
+            "Nachricht",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Betreff",
+          "Auftrag",
+          "Datum",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Absperrung bestätigt",
+            "AU-124",
+            "28.11.2026",
+            "Gelesen"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-11",
+        "name": "Firmenprofil",
+        "description": "Ansprechpartner, Gewerke, Versicherung und Bankdatenänderung als überprüfbaren Antrag einreichen.",
+        "action": "Firmendaten ändern",
+        "kind": "profile",
+        "links": "SUP-01 / BASE-02",
+        "fields": [
+          [
+            "name",
+            "Name / Firma",
+            "text",
+            ""
+          ],
+          [
+            "email",
+            "E-Mail",
+            "email",
+            ""
+          ],
+          [
+            "phone",
+            "Telefon",
+            "tel",
+            ""
+          ],
+          [
+            "address",
+            "Zustelladresse / Änderung",
+            "text",
+            ""
+          ],
+          [
+            "channel",
+            "Benachrichtigungen",
+            "select",
+            "Portal|E-Mail|Postalisch"
+          ],
+          [
+            "lang",
+            "Sprache",
+            "select",
+            "Deutsch|Englisch"
+          ],
+          [
+            "description",
+            "Weitere Änderung (z. B. Bankdaten: nur Prüfantrag)",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Firma",
+          "Ansprechpartner",
+          "Gewerk",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Installationen Süd",
+            "Michael Bauer",
+            "Sanitär / Heizung",
+            "Aktiv"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-12",
+        "name": "Einsatzanforderungen",
+        "description": "Einsatzanforderungen zur zugeordneten Akte erfassen, Nachweise übermitteln und Rückmeldungen verfolgen.",
+        "action": "Einsatz bestätigen",
+        "kind": "accept",
+        "links": "Vorgänge / Aufträge / Dokumente",
+        "fields": [
+          [
+            "decision",
+            "Entscheidung",
+            "select",
+            "Annehmen|Ablehnen"
+          ],
+          [
+            "description",
+            "Rückmeldung",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Referenz",
+          "Beschreibung",
+          "Status"
+        ],
+        "rows": [
+          [
+            "AU-124",
+            "Einsatzanforderungen · Parkresidenz",
+            "Offen"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-13",
+        "name": "Arbeitsberichte",
+        "description": "Arbeitsberichte zur zugeordneten Akte erfassen, Nachweise übermitteln und Rückmeldungen verfolgen.",
+        "action": "Arbeitsbericht erstellen",
+        "kind": "report",
+        "links": "Vorgänge / Aufträge / Dokumente",
+        "fields": [
+          [
+            "ref",
+            "Auftrag",
+            "text",
+            "AU-124"
+          ],
+          [
+            "date",
+            "Leistungsdatum",
+            "date",
+            "2026-11-29"
+          ],
+          [
+            "description",
+            "Tätigkeit",
+            "textarea",
+            ""
+          ],
+          [
+            "hours",
+            "Arbeitsstunden",
+            "number",
+            "2.5"
+          ],
+          [
+            "material",
+            "Material / Menge",
+            "text",
+            "Dichtung · 1 Stk."
+          ],
+          [
+            "signature",
+            "Bestätigt durch (Name; keine qualifizierte Signatur)",
+            "text",
+            ""
+          ],
+          [
+            "result",
+            "Prüfergebnis / Restarbeiten",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Referenz",
+          "Beschreibung",
+          "Status"
+        ],
+        "rows": [
+          [
+            "AU-124",
+            "Arbeitsberichte · Parkresidenz",
+            "Offen"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-14",
+        "name": "Abnahmeprotokolle",
+        "description": "Abnahmeprotokolle zur zugeordneten Akte erfassen, Nachweise übermitteln und Rückmeldungen verfolgen.",
+        "action": "Abnahme dokumentieren",
+        "kind": "acceptance",
+        "links": "Vorgänge / Aufträge / Dokumente",
+        "fields": [
+          [
+            "date",
+            "Abnahme am",
+            "date",
+            "2026-11-29"
+          ],
+          [
+            "description",
+            "Erbrachte Leistung / Restmängel",
+            "textarea",
+            ""
+          ],
+          [
+            "signature",
+            "Name der abnehmenden Person",
+            "text",
+            ""
+          ]
+        ],
+        "cols": [
+          "Referenz",
+          "Beschreibung",
+          "Status"
+        ],
+        "rows": [
+          [
+            "AU-124",
+            "Abnahmeprotokolle · Parkresidenz",
+            "Offen"
+          ]
+        ]
+      },
+      {
+        "id": "contractor-15",
+        "name": "Reklamationen",
+        "description": "Reklamationen zur zugeordneten Akte erfassen, Nachweise übermitteln und Rückmeldungen verfolgen.",
+        "action": "Korrektur übermitteln",
+        "kind": "reply",
+        "links": "Vorgänge / Aufträge / Dokumente",
+        "fields": [
+          [
+            "description",
+            "Stellungnahme / Korrektur",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Referenz",
+          "Beschreibung",
+          "Status"
+        ],
+        "rows": [
+          [
+            "AU-124",
+            "Reklamationen · Parkresidenz",
+            "Offen"
+          ]
+        ]
+      }
+    ]
+  },
+  "caretaker": {
+    "name": "Hausbetreuer",
+    "person": "Martin Leitner",
+    "context": "Zugeordnete Objekte: Parkresidenz, Sonnenhof, Stadtblick",
+    "views": [
+      {
+        "id": "caretaker-0",
+        "name": "Tagesaufgaben",
+        "description": "Priorisierte Aufgaben mit Objekt, Fälligkeit, Checklistenfortschritt und Nachweisen bearbeiten.",
+        "action": "Aufgabe öffnen",
+        "kind": "check",
+        "links": "OPS-05 / TEC-03",
+        "fields": [
+          [
+            "check1",
+            "Kontrollpunkt ausgeführt",
+            "select",
+            "Ja|Nein"
+          ],
+          [
+            "check2",
+            "Mängel geprüft",
+            "select",
+            "Ja|Nein"
+          ],
+          [
+            "description",
+            "Ergebnis / Nachweis",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Aufgabe",
+          "Objekt",
+          "Fällig",
+          "Checkpunkte",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Winterdienstkontrolle",
+            "Parkresidenz",
+            "Heute",
+            "4/6",
+            "In Arbeit"
+          ],
+          [
+            "Stiegenhaus",
+            "Sonnenhof",
+            "Heute",
+            "0/5",
+            "Offen"
+          ],
+          [
+            "Müllraum",
+            "Stadtblick",
+            "Morgen",
+            "0/3",
+            "Geplant"
+          ]
+        ]
+      },
+      {
+        "id": "caretaker-1",
+        "name": "Rundgang",
+        "description": "Kontrollpunkte vor Ort mit Ergebnis, Bemerkung und erforderlichem Foto dokumentieren.",
+        "action": "Kontrolle erfassen",
+        "kind": "inspection",
+        "links": "TEC-03 / TEC-04",
+        "fields": [
+          [
+            "location",
+            "Kontrollort",
+            "text",
+            "Stiege 1"
+          ],
+          [
+            "subject",
+            "Kontrollpunkt",
+            "text",
+            "Handlauf"
+          ],
+          [
+            "status",
+            "Ergebnis",
+            "select",
+            "In Ordnung|Mangel festgestellt|Sofortmaßnahme nötig"
+          ],
+          [
+            "description",
+            "Maßnahme / Bemerkung",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Ort",
+          "Kontrollpunkt",
+          "Ergebnis",
+          "Nächste Aktion"
+        ],
+        "rows": [
+          [
+            "Stiege 1",
+            "Handlauf",
+            "Locker",
+            "Mangel melden"
+          ],
+          [
+            "Keller",
+            "Fluchtweg",
+            "Frei",
+            "Abhaken"
+          ]
+        ]
+      },
+      {
+        "id": "caretaker-2",
+        "name": "Mängel",
+        "description": "Mangel mit Standort, Priorität, Beschreibung und Bildnachweis an die Verwaltung melden.",
+        "action": "Mangel melden",
+        "kind": "damage",
+        "links": "TEC-04 / OPS-05",
+        "fields": [
+          [
+            "subject",
+            "Betreff",
+            "text",
+            "Wasser / Feuchtigkeit"
+          ],
+          [
+            "location",
+            "Ort / betroffene Einheit",
+            "text",
+            "Parkresidenz · Top 08"
+          ],
+          [
+            "category",
+            "Kategorie",
+            "select",
+            "Wasser|Heizung|Elektro|Gebäude|Sonstiges"
+          ],
+          [
+            "priority",
+            "Dringlichkeit",
+            "select",
+            "Normal|Hoch|Akute Gefahr"
+          ],
+          [
+            "description",
+            "Beschreibung",
+            "textarea",
+            ""
+          ],
+          [
+            "access",
+            "Erreichbarkeit / Zutritt",
+            "text",
+            "Nach Vereinbarung"
+          ]
+        ],
+        "cols": [
+          "Ort",
+          "Mangel",
+          "Priorität",
+          "Foto"
+        ],
+        "rows": [
+          [
+            "Stiege 1",
+            "Handlauf locker",
+            "Hoch",
+            "FOTO-BG-01"
+          ],
+          [
+            "Hof",
+            "Lampe defekt",
+            "Normal",
+            "FOTO-BG-03"
+          ]
+        ]
+      },
+      {
+        "id": "caretaker-3",
+        "name": "Arbeitszeiten",
+        "description": "Arbeitsbeginn, Ende, Pause, Tätigkeit und Auftragsbezug nachvollziehbar erfassen.",
+        "action": "Arbeitszeit erfassen",
+        "kind": "time",
+        "links": "ENT-01 / SUP-03",
+        "fields": [
+          [
+            "date",
+            "Datum",
+            "date",
+            "2026-11-29"
+          ],
+          [
+            "subject",
+            "Tätigkeit",
+            "text",
+            "Winterkontrolle"
+          ],
+          [
+            "start",
+            "Beginn",
+            "time",
+            "08:00"
+          ],
+          [
+            "end",
+            "Ende",
+            "time",
+            "09:00"
+          ],
+          [
+            "break",
+            "Pause (Minuten)",
+            "number",
+            "0"
+          ],
+          [
+            "description",
+            "Bemerkung",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Datum",
+          "Objekt",
+          "Aufgabe",
+          "Dauer"
+        ],
+        "rows": [
+          [
+            "28.11.",
+            "Parkresidenz",
+            "Winterkontrolle",
+            "45 min"
+          ],
+          [
+            "28.11.",
+            "Stadtblick",
+            "Rundgang",
+            "30 min"
+          ]
+        ]
+      },
+      {
+        "id": "caretaker-4",
+        "name": "Material",
+        "description": "Materialbedarf mit Menge, Einheit, Begründung und Dringlichkeit beantragen.",
+        "action": "Material anfordern",
+        "kind": "material",
+        "links": "SUP-01 / OPS-05",
+        "fields": [
+          [
+            "subject",
+            "Artikel",
+            "text",
+            "Streusalz"
+          ],
+          [
+            "quantity",
+            "Menge",
+            "number",
+            "25"
+          ],
+          [
+            "unit",
+            "Einheit",
+            "select",
+            "kg|Stk.|l|m"
+          ],
+          [
+            "description",
+            "Verwendungszweck",
+            "textarea",
+            "Winterdienst"
+          ]
+        ],
+        "cols": [
+          "Artikel",
+          "Menge",
+          "Objekt",
+          "Grund"
+        ],
+        "rows": [
+          [
+            "Streusalz",
+            "25 kg",
+            "Parkresidenz",
+            "Winterdienst"
+          ],
+          [
+            "LED Leuchtmittel",
+            "2",
+            "Stadtblick",
+            "Austausch"
+          ]
+        ]
+      },
+      {
+        "id": "caretaker-5",
+        "name": "Offline-Entwürfe",
+        "description": "Vor Ort gespeicherte Nachweise und Entwürfe verwalten; Synchronisationsstatus sichtbar machen.",
+        "action": "Demo synchronisieren",
+        "kind": "sync",
+        "links": "TEC-03 / BASE-03",
+        "fields": [],
+        "cols": [
+          "Entwurf",
+          "Gerät",
+          "Letzte Speicherung",
+          "Sync"
+        ],
+        "rows": [
+          [
+            "Rundgang BG-042",
+            "Tablet",
+            "28.11. 09:30",
+            "Ausstehend"
+          ],
+          [
+            "Foto BG-03",
+            "Tablet",
+            "28.11. 09:35",
+            "Ausstehend"
+          ]
+        ]
+      },
+      {
+        "id": "caretaker-6",
+        "name": "Reinigung",
+        "description": "Reinigungsplan mit Ort, Sollintervall, Checkliste und Leistungsnachweis abarbeiten.",
+        "action": "Reinigung bestätigen",
+        "kind": "check",
+        "links": "TEC-02 / OPS-05",
+        "fields": [
+          [
+            "check1",
+            "Kontrollpunkt ausgeführt",
+            "select",
+            "Ja|Nein"
+          ],
+          [
+            "check2",
+            "Mängel geprüft",
+            "select",
+            "Ja|Nein"
+          ],
+          [
+            "description",
+            "Ergebnis / Nachweis",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Aufgabe",
+          "Ort",
+          "Intervall",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Reinigung Stiege A",
+            "Haus A",
+            "Mo / Mi / Fr",
+            "Offen"
+          ],
+          [
+            "Reinigung Lift",
+            "Haus B",
+            "Täglich",
+            "Offen"
+          ]
+        ]
+      },
+      {
+        "id": "caretaker-7",
+        "name": "Winterdienst",
+        "description": "Kontrollroute, Wetterbeobachtung, Maßnahmen und Streumittel dokumentieren.",
+        "action": "Winterdienst dokumentieren",
+        "kind": "inspection",
+        "links": "TEC-03 / OPS-05",
+        "fields": [
+          [
+            "location",
+            "Kontrollort",
+            "text",
+            "Stiege 1"
+          ],
+          [
+            "subject",
+            "Kontrollpunkt",
+            "text",
+            "Handlauf"
+          ],
+          [
+            "status",
+            "Ergebnis",
+            "select",
+            "In Ordnung|Mangel festgestellt|Sofortmaßnahme nötig"
+          ],
+          [
+            "description",
+            "Maßnahme / Bemerkung",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Kontrolle",
+          "Ort",
+          "Datum",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Rutschgefahr prüfen",
+            "Haupteingang",
+            "28.11.2026",
+            "Offen"
+          ]
+        ]
+      },
+      {
+        "id": "caretaker-8",
+        "name": "Fotoarchiv",
+        "description": "Eigene Fotobelege zu Aufgaben, Rundgängen und Mängeln nach Standort einsehen oder hinzufügen.",
+        "action": "Fotos hochladen",
+        "kind": "photo",
+        "links": "OPS-06 / TEC-03",
+        "fields": [
+          [
+            "ref",
+            "Auftrag / Aufgabe / Mangel",
+            "text",
+            "AU-124"
+          ],
+          [
+            "category",
+            "Art des Nachweises",
+            "select",
+            "Vorher|Nachher|Mangel|Leistungsnachweis"
+          ],
+          [
+            "description",
+            "Beschreibung / Standort",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Nachweis",
+          "Ort",
+          "Beschreibung",
+          "Datum"
+        ],
+        "rows": [
+          [
+            "FOTO-BG-01",
+            "Stiege 1",
+            "Handlauf locker",
+            "28.11.2026"
+          ]
+        ]
+      },
+      {
+        "id": "caretaker-9",
+        "name": "Anlagen & QR",
+        "description": "Anlage über eine bekannte Kennung auswählen und freigegebene Anlagendaten öffnen.",
+        "action": "Anlage suchen",
+        "kind": "asset",
+        "links": "TEC-01 / INT-24",
+        "fields": [],
+        "cols": [
+          "Kennung",
+          "Anlage",
+          "Ort",
+          "Nächste Prüfung"
+        ],
+        "rows": [
+          [
+            "LFT-001",
+            "Personenlift",
+            "Haus A",
+            "12.12.2026"
+          ],
+          [
+            "P-02",
+            "Heizungspumpe",
+            "Heizraum",
+            "15.12.2026"
+          ]
+        ]
+      },
+      {
+        "id": "caretaker-10",
+        "name": "Schlüssel",
+        "description": "Überlassene Schlüssel und dokumentierte Rückgabe ausschließlich für eigenen Einsatz nachvollziehen.",
+        "action": "Rückgabe melden",
+        "kind": "key",
+        "links": "TEC-07",
+        "fields": [
+          [
+            "ref",
+            "Schlüsselnummer",
+            "text",
+            "S-101-K"
+          ],
+          [
+            "date",
+            "Rückgabedatum",
+            "date",
+            "2026-11-29"
+          ],
+          [
+            "description",
+            "Übergabe an / Bemerkung",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Schlüssel",
+          "Ort",
+          "Ausgabe",
+          "Status"
+        ],
+        "rows": [
+          [
+            "S-101-K",
+            "Heizraum",
+            "01.11.2026",
+            "Ausgegeben"
+          ]
+        ]
+      },
+      {
+        "id": "caretaker-11",
+        "name": "Nachrichten",
+        "description": "Rückfragen zur Aufgabe mit Bildanhang an zuständigen Hausverwalter senden.",
+        "action": "Nachricht schreiben",
+        "kind": "message",
+        "links": "OPS-04 / OPS-05",
+        "fields": [
+          [
+            "ref",
+            "Bezug / Vorgang",
+            "text",
+            "VG-124"
+          ],
+          [
+            "subject",
+            "Betreff",
+            "text",
+            ""
+          ],
+          [
+            "description",
+            "Nachricht",
+            "textarea",
+            ""
+          ]
+        ],
+        "cols": [
+          "Betreff",
+          "Bezug",
+          "Datum",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Handlauf überprüfen",
+            "BG-042",
+            "28.11.2026",
+            "Offen"
+          ]
+        ]
+      }
+    ]
+  },
+  "notice": {
+    "name": "Aushang-Redaktion",
+    "person": "Julia Berger",
+    "context": "Parkresidenz · Öffentliche Hausinformationen",
+    "views": [
+      {
+        "id": "notice-0",
+        "name": "Aushänge",
+        "description": "Objekt, Zielgruppe, Kategorie, Sprache, Gültigkeit und Freigabe für öffentliche Informationen verwalten.",
+        "action": "Aushang erstellen",
+        "kind": "notice",
+        "links": "OPS-04 / PORT-01 / PORT-02",
+        "fields": [
+          [
+            "subject",
+            "Titel",
+            "text",
+            "Wasserabschaltung"
+          ],
+          [
+            "target",
+            "Zielgruppe",
+            "select",
+            "Haus A|Haus B|Gesamte Liegenschaft"
+          ],
+          [
+            "from",
+            "Gültig von",
+            "datetime-local",
+            "2026-12-01T08:00"
+          ],
+          [
+            "to",
+            "Gültig bis",
+            "datetime-local",
+            "2026-12-01T10:00"
+          ],
+          [
+            "lang",
+            "Sprache",
+            "select",
+            "Deutsch|Englisch"
+          ],
+          [
+            "description",
+            "Öffentlicher Mitteilungstext (keine personenbezogenen Daten)",
+            "textarea",
+            "Wegen Wartungsarbeiten wird die Wasserversorgung vorübergehend unterbrochen."
+          ]
+        ],
+        "cols": [
+          "Aushang",
+          "Objekt",
+          "Anzeige von",
+          "Anzeige bis",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Wasserabschaltung",
+            "Parkresidenz",
+            "01.12.",
+            "03.12.",
+            "Geplant"
+          ],
+          [
+            "Liftwartung",
+            "Stadtblick",
+            "28.11.",
+            "03.12.",
+            "Aktiv"
+          ],
+          [
+            "Müllabfuhr",
+            "Sonnenhof",
+            "01.11.",
+            "31.12.",
+            "Aktiv"
+          ]
+        ]
+      },
+      {
+        "id": "notice-1",
+        "name": "Vorlagen",
+        "description": "Wiederverwendbare Aushangtexte für Wasser, Lift, Müll und Notfall bearbeiten.",
+        "action": "Vorlage bearbeiten",
+        "kind": "template",
+        "links": "OPS-06",
+        "fields": [
+          [
+            "subject",
+            "Vorlagenname",
+            "text",
+            "Wasserabschaltung"
+          ],
+          [
+            "description",
+            "Vorlagentext",
+            "textarea",
+            "Am [Datum] von [Uhrzeit] wird in [Stiege] das Wasser abgestellt."
+          ]
+        ],
+        "cols": [
+          "Vorlage",
+          "Titel",
+          "Platzhalter",
+          "Format"
+        ],
+        "rows": [
+          [
+            "Wasserabschaltung",
+            "Wichtige Information",
+            "Datum, Uhrzeit, Stiege",
+            "A4 / Display"
+          ],
+          [
+            "Liftwartung",
+            "Lift außer Betrieb",
+            "Termin, Dauer",
+            "Display"
+          ]
+        ]
+      },
+      {
+        "id": "notice-2",
+        "name": "Zeitplan",
+        "description": "Anzeigezeitraum und Zielgerät planen; abgelaufene Informationen ausblenden.",
+        "action": "Anzeige planen",
+        "kind": "schedule",
+        "links": "PORT-05",
+        "fields": [
+          [
+            "subject",
+            "Aushang",
+            "text",
+            "Wasserabschaltung"
+          ],
+          [
+            "from",
+            "Anzeigen ab",
+            "datetime-local",
+            "2026-12-01T00:00"
+          ],
+          [
+            "to",
+            "Anzeigen bis",
+            "datetime-local",
+            "2026-12-01T10:00"
+          ],
+          [
+            "target",
+            "Ziel",
+            "select",
+            "Haus A|Haus B|Gesamte Liegenschaft"
+          ]
+        ],
+        "cols": [
+          "Aushang",
+          "Start",
+          "Ende",
+          "Ziel"
+        ],
+        "rows": [
+          [
+            "Wasserabschaltung",
+            "01.12. 00:00",
+            "03.12. 12:00",
+            "Haus A"
+          ],
+          [
+            "Liftwartung",
+            "02.12.",
+            "03.12.",
+            "Stadtblick"
+          ]
+        ]
+      },
+      {
+        "id": "notice-3",
+        "name": "Displays",
+        "description": "Zugeordnete Anzeigegeräte mit Standort, Status und Vorschau verwalten.",
+        "action": "Display konfigurieren",
+        "kind": "display",
+        "links": "BASE-02",
+        "fields": [
+          [
+            "ref",
+            "Gerätekennung",
+            "text",
+            "DISPLAY-101-A"
+          ],
+          [
+            "location",
+            "Standort",
+            "text",
+            "Stiege 1 EG"
+          ],
+          [
+            "description",
+            "Anzeigeprofil",
+            "textarea",
+            "Öffentliche Hausinformationen"
+          ]
+        ],
+        "cols": [
+          "Display",
+          "Ort",
+          "Letzte Aktualisierung",
+          "Status"
+        ],
+        "rows": [
+          [
+            "DISPLAY-101-A",
+            "Stiege 1 EG",
+            "28.11. 09:00",
+            "Demo online"
+          ],
+          [
+            "DISPLAY-103",
+            "Stadtblick Eingang",
+            "28.11. 08:00",
+            "Demo online"
+          ]
+        ]
+      },
+      {
+        "id": "notice-4",
+        "name": "Druckvorschau",
+        "description": "Freigegebenen Aushang im druckbaren A4-Layout anzeigen und exportieren.",
+        "action": "Aushang drucken",
+        "kind": "print",
+        "links": "OPS-06 / LEG-03",
+        "fields": [],
+        "cols": [
+          "Aushang",
+          "Papier",
+          "Sprache",
+          "Version"
+        ],
+        "rows": [
+          [
+            "Wasserabschaltung",
+            "A4 Hochformat",
+            "DE",
+            "1"
+          ],
+          [
+            "Winterdienst",
+            "A4 Hochformat",
+            "DE",
+            "2"
+          ]
+        ]
+      },
+      {
+        "id": "notice-5",
+        "name": "Öffentliche Vorschau",
+        "description": "Öffentliche Vorschau der freigegebenen, geplanten Informationen ohne personenbezogene Daten darstellen.",
+        "action": "Vorschau aktualisieren",
+        "kind": "public",
+        "links": "PORT-01 / PORT-02",
+        "fields": [],
+        "cols": [
+          "Mitteilung",
+          "Zielgruppe",
+          "Gültig",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Wasserabschaltung",
+            "Haus A",
+            "01.12.2026 · 08–10 Uhr",
+            "Freigegeben"
+          ],
+          [
+            "Liftwartung",
+            "Haus B",
+            "02.12.2026 · 09–11 Uhr",
+            "Freigegeben"
+          ]
+        ]
+      },
+      {
+        "id": "notice-6",
+        "name": "Archiv & Nachweise",
+        "description": "Veröffentlichte und beendete Mitteilungen mit Zeitraum und Freigabeprotokoll einsehen.",
+        "action": "Nachweis ansehen",
+        "kind": "read",
+        "links": "OPS-06 / LEG-03",
+        "fields": [],
+        "cols": [
+          "Mitteilung",
+          "Veröffentlichung",
+          "Kanal",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Liftprüfung Oktober",
+            "10.10.2026",
+            "Display / Portal",
+            "Archiviert"
+          ]
+        ]
+      }
+    ]
+  }
+};</script><script>'use strict';
+const root=document.getElementById('root'),nav=document.getElementById('nav'),conn=document.getElementById('connection');
+const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+let catalog=globalThis.DEMO_CATALOG||null,demo=false,state=null,viewId=null,activeItem=null,screen='login',draftFiles=[],signature=null,signatureDirty=false,submissionId=null,timer=null,filter='';const sessionDemo={};const demoNames={tenant:'mieter',owner:'eigentuemer',contractor:'professionist',caretaker:'hausbetreuer',notice:'haustafel'};const roleNames={tenant:'Mieter',owner:'Eigentümer',contractor:'Professionist',caretaker:'Hausbetreuer',notice:'Haustafel-Redaktion'};
+function tell(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),4000)}
+async function api(path,method='GET',body){const r=await fetch('/api/mobile/'+path,{method,credentials:'same-origin',headers:{'Content-Type':'application/json',...(state?.user?.csrf?{'X-CSRF-Token':state.user.csrf}:{})},...(body?{body:JSON.stringify(body)}:{})});let j;try{j=await r.json()}catch{throw Error('Keine kompatible MasterDesk-API erreicht.')}if(!r.ok)throw Error(j.detail||'Serverfehler '+r.status);return j}
+function domain(s){s=s.trim();if(!s.includes('://'))s='https://'+s;let u=new URL(s);if(u.protocol!=='https:'||u.username||u.password||u.pathname!=='/'||u.search||u.hash)throw Error('Bitte nur eine HTTPS-Domain eingeben, z. B. verwaltung.example.at');return u.origin}
+function logofoot(){return '<div class="brandfoot">Entwickelt von Codekreativ · www.codekreativ.at</div>'}
+function setup(){screen='setup';nav.hidden=true;conn.textContent='Verbindung einrichten';root.innerHTML=`<div class="card hero"><div class="eyebrow">Ersteinrichtung</div><h1>Ihre Hausverwaltung verbinden</h1><p>Geben Sie die Domain Ihrer Hausverwaltung ein. Ihre Zugangsdaten werden erst auf dem zugehörigen Server eingegeben.</p></div><form class="card" id="domainform"><h2>Serveradresse</h2><label for="domain">Domain</label><input id="domain" name="domain" placeholder="verwaltung.example.at" required inputmode="url" autocomplete="url"><p class="muted">Die Domain muss MasterDesk pro mit Portal-API bereitstellen. Nur HTTPS-Verbindungen.</p><button class="primary full">Verbindung öffnen</button><p class="error" id="err"></p></form><div class="card"><h2>Produktdemo</h2><p>Alle Rollen und Funktionen mit fiktiven Daten testen. Keine Verbindung zur Hausverwaltung.</p><button class="full" data-act="demo">Offline-Demo öffnen</button></div>${logofoot()}`}
+function login(){screen='login';nav.hidden=true;conn.textContent=demo?'Offline-Demo':location.host;root.innerHTML=`<div class="card hero"><div class="eyebrow">${demo?'Produktdemo':'Verbundene Hausverwaltung'}</div><h1>Willkommen bei MasterDesk pro</h1><p>Ihr persönlicher Zugang für Anliegen, Dokumente und Aufträge.</p></div><form class="card" id="loginform"><h2>Portal-Anmeldung</h2>${demo?`<label>Rolle auswählen</label><select name="role">${Object.entries(roleNames).map(([k,v])=>`<option value="${k}">${E(v)}</option>`).join('')}</select>`:''}<label>Benutzername / E-Mail</label><input name="email" required autocomplete="username" value="${demo?'mieter':''}"><label>Passwort</label><input type="password" name="password" required autocomplete="current-password" value="${demo?'demo':''}"><button class="primary full">Anmelden</button><p class="error" id="err"></p><p class="muted">${demo?'Demo: Rollenbenutzer / Passwort demo.':'Die Rolle wird vom Server festgelegt; Zugang erhalten Sie von Ihrer Hausverwaltung.'}</p></form>${demo?'<button data-act="setup">Domain verbinden</button>':''}${logofoot()}`}
+function demoLogin(role){let r=catalog[role];if(!r)throw Error('Rolle nicht vorhanden');if(!sessionDemo[role])sessionDemo[role]=r.views.flatMap(v=>v.rows.map((row,j)=>({id:id(),view:v.id,title:String(row[0]),fields:Object.fromEntries(v.cols.map((c,i)=>[c,row[i]||''])),status:'Demo-Datensatz',origin:'verwaltung',files:[],replies:[],updated:'2026-11-29',created:'2026-11-29'})));state={user:{role,name:r.person,context:r.context,email:'demo'},views:r.views,items:sessionDemo[role],server_time:null}}
+function home(){screen='home';activeItem=null;nav.hidden=false;conn.textContent=demo?'Offline-Demo':location.host;nav.innerHTML=`<button data-act="home" class="active"><strong>⌂</strong>Start</button><button data-act="all"><strong>▦</strong>Funktionen</button><button data-act="sync"><strong>↻</strong>Abgleich</button><button data-act="logout"><strong>↪</strong>Abmelden</button>`;let u=state.user,n=state.items.filter(x=>x.origin==='portal').length;root.innerHTML=`<div class="hero card"><div class="eyebrow">${E(roleNames[u.role])} · ${demo?'Demo':'Online'}</div><h1>Hallo, ${E(u.name)}</h1><small>${E(u.context)}</small></div><div class="grid"><div class="card"><small>Freigegebene Akten</small><h1>${state.items.filter(x=>x.origin==='verwaltung').length}</h1></div><div class="card"><small>Meine Einreichungen</small><h1>${n}</h1></div></div><div class="section-title"><h2>Meine Funktionen</h2></div><input id="filter" placeholder="Funktion suchen" value="${E(filter)}"><div class="grid" id="tiles">${tiles()}</div><p class="muted">${demo?'Demo-Daten bleiben nur in dieser Sitzung.':'Letzter Serverabgleich: '+E(state.server_time)}</p>${logofoot()}`}
+function tiles(){return state.views.filter(v=>v.name.toLowerCase().includes(filter.toLowerCase())).map(v=>`<button class="tile" data-view="${E(v.id)}"><span class="num">${state.items.filter(x=>x.view===v.id).length}</span><strong>${E(v.name)}</strong><small>${E(v.action)}</small></button>`).join('')}
+const V=()=>state.views.find(x=>x.id===viewId);const record=i=>state.items.find(x=>x.id===i);
+function list(vid){viewId=vid;screen='list';activeItem=null;const v=V();root.innerHTML=`<div class="row spread"><button data-act="home">‹ Übersicht</button><button data-act="scope">Sollumfang</button></div><div class="card"><div class="eyebrow">${E(roleNames[state.user.role])}</div><h1>${E(v.name)}</h1><p>${E(v.description)}</p>${v.fields.length?`<button class="primary full" data-act="new">${E(v.action)}</button>`:v.kind==='sync'?'<button class="primary full" data-act="sync">Serverabgleich</button>':''}</div><h2>Akten und Einreichungen</h2>${state.items.filter(x=>x.view===vid).map(x=>`<button class="record" data-item="${x.id}"><div class="row spread"><strong>${E(x.title)}</strong><span class="tag">${E(x.status)}</span></div><small>${E(x.origin==='portal'?'Meine Einreichung':'Von der Hausverwaltung')} · ${E(x.updated)}</small><small>${E(Object.values(x.fields).slice(1,3).join(' · '))}</small></button>`).join('')||'<div class="card muted">Noch keine freigegebenen Akten oder Einreichungen.</div>'}`}
+function details(i){activeItem=i;screen='detail';let x=record(i),v=V();if(!x)return list(viewId);root.innerHTML=`<div class="row spread"><button data-act="back">‹ ${E(v.name)}</button><button data-act="scope">Sollumfang</button></div><div class="card"><div class="eyebrow">${E(x.origin)}</div><h1>${E(x.title)}</h1><span class="tag">${E(x.status)}</span><div class="details">${Object.entries(x.fields).map(([k,a])=>`<div><small>${E(v.fields.find(f=>f[0]===k)?.[1]||k)}</small>${E(a)}</div>`).join('')}</div>${x.erp_id?`<p>ERP-Referenz ${E(x.erp_id)}</p>`:''}</div><div class="card"><h2>Unterlagen und Fotos</h2>${(x.files||[]).map(f=>`<div class="file">${f.mime?.startsWith('image/')?`<img src="${E(demo?f.url:'/api/mobile/file/'+f.id)}" alt="${E(f.name)}">`: ''}<span>${E(f.name)}</span><button data-file="${E(f.id)}">Öffnen</button></div>`).join('')||'<p class="muted">Keine Dateien vorhanden.</p>'}<button data-act="download">Akte exportieren</button></div><div class="card"><h2>Rückmeldungen</h2>${x.replies.map(r=>`<p><small>${E(r.author)} · ${E(r.created)}</small><br>${E(r.body)}</p>`).join('')||'<p class="muted">Noch keine Rückmeldung.</p>'}${v.fields.length?`<button class="primary full" data-act="respond">${E(v.action)}</button>`:''}</div>`}
+function scope(){screen='scope';let v=V();root.innerHTML=`<button data-act="back">‹ Zur Funktion</button><div class="card"><div class="eyebrow">Fachlicher Sollumfang</div><h1>${E(v.name)}</h1><p>${E(v.description)}</p><h2>Bedienablauf</h2><p>Freigegebene Akte öffnen, ${v.fields.length?'die entsprechenden Felder erfassen, Nachweise auswählen und an die Hausverwaltung übermitteln. Rückmeldungen über den Abgleich abrufen.':'Unterlagen und Angaben prüfen und bei Fragen die Nachrichtenfunktion nutzen.'}</p><h2>Datenfelder</h2><p>${E((v.fields.length?v.fields.map(f=>f[1]):v.cols).join(' · '))}</p><h2>Verknüpfungen</h2><p>${E(v.links)}</p><h2>Berechtigung und Prüfung</h2><p>Nur dem Konto ausdrücklich zugeordnete Inhalte. Eingereichte Informationen werden zur Bearbeitung bereitgestellt. Rechtlich verbindliche Freigaben und automatische Fachbuchungen sind gesondert umzusetzen.</p></div>`}
+function field(f){let [key,l,t,v]=f;let val=demo?v:(t==='date'?new Date().toISOString().slice(0,10):t==='number'?'0':'');if(t==='select')return `<label>${E(l)}</label><select name="${key}">${v.split('|').map(a=>`<option>${E(a)}</option>`).join('')}</select>`;if(t==='textarea')return `<label>${E(l)}</label><textarea name="${key}" ${key==='description'?'required':''}>${E(val)}</textarea>`;return `<label>${E(l)}</label><input name="${key}" type="${E(t)}" value="${E(val)}" ${t==='number'?'step="any" min="0"':''} ${['subject','number','ref'].includes(key)?'required':''}>`}
+function form(parent=null){let v=V();screen='form';activeItem=parent;draftFiles=[];signatureDirty=false;submissionId=id();root.innerHTML=`<button data-act="back">‹ Abbrechen</button><form class="card" id="entry"><h1>${E(v.action)}</h1>${v.kind==='damage'?'<p class="warning">Bei akuter Gefahr geeignete Notfallstellen direkt kontaktieren. Keine ständig besetzte Notfallannahme.</p>':''}<label>Bezug / freigegebene Akte</label><select name="parent"><option value="">Ohne Bezug</option>${state.items.filter(x=>x.origin==='verwaltung'||x.origin==='portal').map(x=>`<option value="${x.id}" ${x.id===parent?'selected':''}>${E(x.title)} · ${E(state.views.find(v=>v.id===x.view)?.name||'')}</option>`).join('')}</select>${v.fields.map(field).join('')}<label>Fotos und Dokumente (max. 5 MB je Datei)</label><input type="file" id="files" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain"><div id="previews" class="files-preview"></div>${['report','acceptance'].includes(v.kind)?'<div class="signature-wrap"><label>Unterschrift (einfacher Nachweis, keine qualifizierte Signatur)</label><canvas id="signature" class="sign" width="640" height="180"></canvas><button type="button" data-act="clear-sign">Unterschrift löschen</button></div>':''}<p id="total" class="muted"></p><p class="error" id="err"></p><button class="primary full" id="send">${demo?'In Demo speichern':'An Hausverwaltung senden'}</button></form>`;signature=document.getElementById('signature');if(signature){let ctx=signature.getContext('2d'),down=false;ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#102a49';const point=e=>{let r=signature.getBoundingClientRect();return [(e.clientX-r.left)*signature.width/r.width,(e.clientY-r.top)*signature.height/r.height]};signature.onpointerdown=e=>{down=true;signature.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...point(e))};signature.onpointermove=e=>{if(down){ctx.lineTo(...point(e));ctx.stroke();signatureDirty=true}};signature.onpointerup=signature.onpointercancel=()=>down=false}}
+function readfile(f){return new Promise((res,rej)=>{let r=new FileReader();r.onerror=rej;r.onload=()=>res({id:id(),name:f.name,mime:f.type,base64:r.result.split(',')[1],url:r.result});r.readAsDataURL(f)})}
+function download(name,text){let a=document.createElement('a');let url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function refresh(quiet=false){if(!state)return;if(demo){if(!quiet)tell('Lokale Demo – kein Serverabgleich');return}try{state=await api('me');conn.textContent=location.host+' · online';if(!quiet)tell('Abgleich erfolgreich');if(screen==='list')list(viewId);else if(screen==='detail')details(activeItem);else if(screen==='home')home()}catch(e){conn.textContent='Verbindung prüfen';if(!quiet)tell(e.message)}}
+root.addEventListener('input',e=>{if(e.target.id==='filter'){filter=e.target.value;document.getElementById('tiles').innerHTML=tiles()}if(e.target.closest('#entry')){const f=new FormData(e.target.closest('#entry'));if(f.has('net')||f.has('quantity')&&f.has('unitprice')){let n=f.has('net')?Number(f.get('net')):Number(f.get('quantity'))*Number(f.get('unitprice'));document.getElementById('total').textContent='Brutto: '+(n*(1+Number(f.get('vat'))/100)).toLocaleString('de-AT',{style:'currency',currency:'EUR'})}}});
+root.addEventListener('change',async e=>{if(e.target.name==='role'&&demo){e.target.form.elements.email.value=demoNames[e.target.value];return}if(e.target.id!=='files')return;try{let a=[...e.target.files];if(a.length>8||a.some(f=>f.size>5*1024*1024)||a.reduce((s,f)=>s+f.size,0)>9*1024*1024)throw Error('Max. 8 Dateien, 5 MB pro Datei, 9 MB insgesamt');draftFiles=await Promise.all(a.map(readfile));document.getElementById('previews').innerHTML=draftFiles.map(f=>f.mime.startsWith('image/')?`<div><img src="${E(f.url)}" alt="${E(f.name)}"><small>${E(f.name)}</small></div>`:`<span class="tag">${E(f.name)}</span>`).join('')}catch(x){draftFiles=[];tell(x.message)}});
+root.addEventListener('submit',async e=>{e.preventDefault();let f=e.target,d=Object.fromEntries(new FormData(f));const error=document.getElementById('err');try{if(f.id==='domainform'){location.assign(domain(d.domain)+'/mobile');return}if(f.id==='loginform'){if(demo){if(![demoNames[d.role],'demo'].includes(d.email)||d.password!=='demo')throw Error('Demo-Zugang: '+demoNames[d.role]+' / demo');demoLogin(d.role)}else{await api('login','POST',{email:d.email,password:d.password});state=await api('me')}home();return}if(f.id==='entry'){let b=f.querySelector('#send');b.disabled=true;let parent=d.parent||null;delete d.parent;let files=draftFiles.slice();if(signatureDirty)files.push({id:id(),name:'Unterschrift.png',mime:'image/png',base64:signature.toDataURL().split(',')[1],url:signature.toDataURL()});let v=V();if(demo){if(['photo','invoice','proxy','complete','check','acceptance'].includes(v.kind)&&!files.length)throw Error('Bitte Nachweis auswählen');if(['bid','change','invoice'].includes(v.kind)){let net=v.kind==='bid'?Number(d.quantity)*Number(d.unitprice):Number(d.net);d['Netto (EUR)']=net.toFixed(2);d['Brutto (EUR)']=(net*(1+Number(d.vat)/100)).toFixed(2)}let item={id:submissionId,view:v.id,title:d.subject||d.number||v.name,fields:d,status:'Eingereicht (Demo)',origin:'portal',parent,files,replies:[],created:new Date().toISOString(),updated:new Date().toISOString()};state.items.unshift(item);sessionDemo[state.user.role]=state.items}else{await api('items','POST',{id:submissionId,view:v.id,fields:d,parent,files:files.map(({name,mime,base64})=>({name,mime,base64}))});state=await api('me')}tell(demo?'Demo-Einreichung gespeichert':'Erfolgreich an Server übermittelt');list(v.id)}}catch(x){if(error)error.textContent=x.message;f.querySelector('#send')?.removeAttribute('disabled')}});
+async function action(e){let b=e.target.closest('button');if(!b)return;try{if(b.dataset.view){list(b.dataset.view);return}if(b.dataset.item){details(b.dataset.item);return}if(b.dataset.file){let x=record(activeItem)?.files.find(f=>f.id===b.dataset.file);if(!x)return;if(demo){let a=document.createElement('a');a.href=x.url;a.download=x.name;a.click()}else location.href='/api/mobile/file/'+encodeURIComponent(x.id);return}switch(b.dataset.act){case 'setup':setup();break;case 'demo':if(!catalog)catalog=await (await fetch('/static/mobile/catalog.json')).json();demo=true;login();break;case 'home':case 'all':home();break;case 'back':list(viewId);break;case 'scope':scope();break;case 'new':form();break;case 'respond':form(activeItem);break;case 'clear-sign':signature.getContext('2d').clearRect(0,0,signature.width,signature.height);signatureDirty=false;break;case 'download':{let x=record(activeItem);download('MasterDesk_Akte.txt',x.title+'\n'+Object.entries(x.fields).map(([k,v])=>k+': '+v).join('\n'));break}case 'sync':await refresh();break;case 'logout':if(!demo)await api('logout','POST',{});state=null;login();break}}catch(x){tell(x.message)}}
+root.addEventListener('click',action);nav.addEventListener('click',action);document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();if(state)home()});
+(async()=>{if(globalThis.DEMO_CATALOG){if(location.hash==='#offline'){demo=true;login()}else setup();return}try{let d=await api('discovery');if(d.portal_api!==1)throw Error('API nicht kompatibel');try{state=await api('me');home()}catch{login()}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/mobile-sw.js',{scope:'/mobile'}).catch(()=>{});}catch(e){root.innerHTML='<div class="card"><h1>Verbindung nicht möglich</h1><p>'+E(e.message)+'</p><button data-act="setup">Domain ändern</button></div>'}})();setInterval(()=>{if(state&&!demo&&screen!=='form')refresh(true)},30000);
+</script></body></html>

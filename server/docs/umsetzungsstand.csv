@@ -1,0 +1,83 @@
+﻿Modul-ID;Modul;Status;Aktuell implementiert;Offen
+BASE-01;Mandanten & Rechtsträger;TEILIMPLEMENTIERT;Rechtsträger;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+BASE-02;Rollen & Freigaben;TEILIMPLEMENTIERT;Interne Rollen, Benutzeranlage;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+BASE-03;Ereignisse & Audit;TEILIMPLEMENTIERT;Audit-Protokoll, Versionsprüfung;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+BASE-04;Navigation & Ansichten;TEILIMPLEMENTIERT;"Listenfilter, Detaildrawer, Kanban, Navigation; kein vollständiges Designsystem";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+BASE-05;Import, Export & Suche;TEILIMPLEMENTIERT;CSV-Importvorschau ausgewählter Typen, Export, Suche, Dateien;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+BASE-06;Rechtsregel-Engine;TEILIMPLEMENTIERT;Rechtsregel-Entwurf;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+OPS-01;Arbeitszentrale;TEILIMPLEMENTIERT;Neue Arbeitszentrale mit realen Kennzahlen, Aufgaben, Vorgangszahlen, Pflichtenterminen;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+OPS-02;Liegenschaften & Einheiten;TEILIMPLEMENTIERT;"Liegenschaft; Einheit";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+OPS-03;Kontakte & CRM;TEILIMPLEMENTIERT;Kontakt;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+OPS-04;Kommunikationszentrale;TEILIMPLEMENTIERT;Manuelles Kommunikationsjournal mit 3-Spalten-Ansicht und atomarer Vorgangserstellung;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+OPS-05;Vorgänge & Aufgaben;TEILIMPLEMENTIERT;Vorgänge und Aufgaben mit Kanban, Statuswechsel und Listenfilter;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+OPS-06;Dokumente & DMS;TEILIMPLEMENTIERT;Dokument;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+OPS-07;Vertragsmanagement;TEILIMPLEMENTIERT;Vertrag;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+FIN-01;Mietverwaltung & Wertsicherung;TEILIMPLEMENTIERT;Mietverhältnis;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+FIN-02;Vorschreibungen;TEILIMPLEMENTIERT;Forderung / Vorschreibung · Monatliche Entwürfe und interne Bestätigung;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+FIN-03;Buchhaltung;TEILIMPLEMENTIERT;Sachkonto · Einfache ausgeglichene Bruttojournale, manuelle Kontenwahl;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+FIN-04;Bank & Zahlungsverkehr;TEILIMPLEMENTIERT;"Bankkonto; Bankbewegung · CSV-Bankimport und Einzelzuordnung, keine Live-Anbindung";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+FIN-05;Eingangsrechnungen;TEILIMPLEMENTIERT;Eingangsrechnung · Dublettenprüfung, Vier-Augen-Freigabe, manuelle Buchung;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+FIN-06;Betriebskosten & Jahresabrechnung;TEILIMPLEMENTIERT;Abrechnungskosten · Nicht bindende Flächenverteilung mit Centausgleich;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+FIN-07;Heizkosten & Verbrauch;TEILIMPLEMENTIERT;"Differenz vorhandener Zählerstände; keine Heizkostenabrechnung";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+FIN-08;Rücklagenverwaltung;TEILIMPLEMENTIERT;Rücklagenplanung;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+FIN-09;Wirtschaftsplanung & Vorausschau;TEILIMPLEMENTIERT;Budgetpositionen und vereinfachtes Rücklagenszenario;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+FIN-10;Mahnwesen & Forderungen;TEILIMPLEMENTIERT;Offene bestätigte Forderungen minus geprüfte Eingänge;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+FIN-11;Kautionen & Sicherheiten;TEILIMPLEMENTIERT;Kaution;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+FIN-12;Verwaltungshonorare;TEILIMPLEMENTIERT;Verwaltungshonorar;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+TEC-01;Anlagen & Bauteile;TEILIMPLEMENTIERT;Anlage;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+TEC-02;Wartung & Prüfungen;TEILIMPLEMENTIERT;Wartung / Prüfung;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+TEC-03;Begehungen & Sicherheit;TEILIMPLEMENTIERT;Begehung;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+TEC-04;Schäden & Ursachenakte;TEILIMPLEMENTIERT;Schaden · Atomare Vorgangserstellung;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+TEC-05;Notfälle & Bereitschaft;TEILIMPLEMENTIERT;Notfallprotokoll;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+TEC-06;Sanierungen & Projekte;TEILIMPLEMENTIERT;Projekt;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+TEC-07;Schlüssel & Zutritt;TEILIMPLEMENTIERT;Schlüssel;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+TEC-08;Energie, Zähler & IoT;TEILIMPLEMENTIERT;"Zähler; Zählerstand · Zählerstanddifferenzen";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+SUP-01;Dienstleister & Lieferanten;TEILIMPLEMENTIERT;Dienstleisterprofil;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+SUP-02;Ausschreibung & Vergabe;TEILIMPLEMENTIERT;"Ausschreibung; Angebot · Angebotspreisvergleich";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+SUP-03;Auftragsmanagement;TEILIMPLEMENTIERT;Auftrag;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+SUP-04;Versicherungen & Erstattung;TEILIMPLEMENTIERT;"Versicherungspolizze; Versicherungsfall";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+LEG-01;Eigentümer & Anteile;TEILIMPLEMENTIERT;Eigentumsverhältnis;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+LEG-02;Versammlungen & Beschlüsse;TEILIMPLEMENTIERT;"Eigentümerversammlung; Beschlussakte";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+LEG-03;Rechtliche Fristen;TEILIMPLEMENTIERT;Frist;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+LEG-04;Rechtsfälle & Beweise;TEILIMPLEMENTIERT;Rechtsfall;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+LEG-05;Compliance-Matrix;TEILIMPLEMENTIERT;Pflichtennachweis · Manuelle Nachweisdaten und überfällige Termine;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+RENT-01;Vermietung & Leerstand;TEILIMPLEMENTIERT;Interessentenakte und Liste erfasster Leerstände;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+RENT-02;Übergaben & Rücknahmen;TEILIMPLEMENTIERT;Übergabe;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+PORT-01;Mieterportal;TEILIMPLEMENTIERT;Separates lokales Portal, zugeordnete aktive Einheiten, eigene Schadensmeldungen, getrennte Anmeldung und Deaktivierung;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+PORT-02;Eigentümerportal;TEILIMPLEMENTIERT;Separates lokales Portal, zugeordnete aktive Einheiten, eigene Schadensmeldungen, getrennte Anmeldung und Deaktivierung;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+PORT-03;Handwerkerportal;OFFEN;Nur Sollumfang und Navigation;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+PORT-04;Hausbetreuer-App;OFFEN;Nur Sollumfang und Navigation;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+PORT-05;Digitale Haustafel;TEILIMPLEMENTIERT;Haustafel-Aushang;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+ENT-01;Mitarbeiter & Zeiterfassung;TEILIMPLEMENTIERT;"Mitarbeiterprofil; Zeitaufzeichnung";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+ENT-02;Vertriebs-CRM;TEILIMPLEMENTIERT;Vertriebschance;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+ENT-03;Objektübernahme & Übergabe;TEILIMPLEMENTIERT;Objektübernahme;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+ENT-04;Controlling & Berichte;TEILIMPLEMENTIERT;Budgetabweichung;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-01;Digitaler Gebäudezwilling;TEILIMPLEMENTIERT;"Objektübersicht mit referenzierten Datensätzen; kein BIM";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-02;Gebäude-Gesundheitsindex;TEILIMPLEMENTIERT;"Dokumentierte Risiken je Objekt; kein numerischer Gesundheitsindex";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-03;Vorausschauende Instandhaltung;TEILIMPLEMENTIERT;"Anlagenalter und Prüftermine; keine Ausfallvorhersage";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-04;Sanierungs- & Rücklagensimulator;TEILIMPLEMENTIERT;Vereinfachte Sanierungs-/Rücklagensimulation;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-05;Gesetzes- & Compliance-Radar;TEILIMPLEMENTIERT;"Offene dokumentierte Pflichten; keine Gesetzesüberwachung";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-06;KI-Telefonservice;OFFEN;Nur Sollumfang und Navigation;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-07;Zuständigkeit & Kostenträger;OFFEN;Nur Sollumfang und Navigation;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-08;KI-Angebots- & Rechnungsprüfer;TEILIMPLEMENTIERT;"Bruttopreisvergleich erfasster Angebote; keine KI";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-09;Betriebskosten-Benchmarking;TEILIMPLEMENTIERT;Interner Kostenvergleich je Abrechnungsperiode und Fläche;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-10;Mandatsrentabilität;TEILIMPLEMENTIERT;"Jahreshonorare versus erfasste direkte Personalkosten; keine vollständige Rentabilität";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-11;Sonderhonorar-Radar;TEILIMPLEMENTIERT;"Vorgangsbezogene Zeiten als Prüfliste; keine Vertragsprüfung";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-12;Liquiditäts- & Erstattungsradar;TEILIMPLEMENTIERT;"Kontosalden und offene Erstattungsbeträge; keine Prognose";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-13;Gewährleistungsradar;TEILIMPLEMENTIERT;"Dokumentierte Garantieenden; keine Anspruchsprüfung";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-14;Schadensmuster & Ursachen;TEILIMPLEMENTIERT;"Anzahl offener Schäden je Objekt; keine Ursachenanalyse";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-15;KI-Objektübernahme;OFFEN;Nur Sollumfang und Navigation;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-16;Dienstleistervergleich;TEILIMPLEMENTIERT;Auftragsstatistik je Dienstleister;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-17;Service-Frühwarnsystem;TEILIMPLEMENTIERT;"Überfällige Termine; keine SLA-Analyse";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-18;Förderungsradar;TEILIMPLEMENTIERT;Förderprogramm-Notiz;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-19;Unternehmensgedächtnis;TEILIMPLEMENTIERT;Wissensartikel;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-20;Intelligente Vertretung;OFFEN;Nur Sollumfang und Navigation;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-21;Datenqualitätsprüfer;TEILIMPLEMENTIERT;Objekt ohne Einheiten / Anlage ohne Prüftermin;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-22;Geschäftsführungsassistent;TEILIMPLEMENTIERT;Managementübersicht aus vier deterministischen Auswertungen, kein KI-Chat;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-23;Portfolio-Einkauf;TEILIMPLEMENTIERT;Kündigungsfristen übergreifend, keine automatisierte Vergabe;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-24;Gebäude- & Anlagen-QR;OFFEN;Nur Sollumfang und Navigation;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+INT-25;Workflow-Builder;OFFEN;Nur Sollumfang und Navigation;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+AI-01;KI-Agentenzentrale;OFFEN;Nur Sollumfang und Navigation;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+TECH-01;Integrationszentrale;BLOCKED_EXTERNAL;"Speicherbare Provider-Metadaten und Secret-Referenzen; keine Live-Adapter";Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+TECH-02;Sicherheit & Datenschutz;OFFEN;Nur Sollumfang und Navigation;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
+TECH-03;Betrieb & Wiederherstellung;TEILIMPLEMENTIERT;Backup und nichtdestruktiver Datenbankimport in neue Installation;Vollständige Fachanforderungen gemäß Masterprompt und Detailkonzept noch nicht abgenommen
